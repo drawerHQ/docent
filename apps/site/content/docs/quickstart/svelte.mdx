@@ -1,0 +1,71 @@
+---
+title: Svelte
+description: You call setDocent from a SvelteKit layout, tag two controls, and refresh help after a client navigation.
+---
+
+```text
+npm install @drawerhq/docent-core @drawerhq/docent-svelte @drawerhq/docent-theme
+npm install -D @drawerhq/docent-cli
+npx docent init
+```
+
+Import `@drawerhq/docent-theme/theme.css` from the root layout. `setDocent` owns the help instance for the page.
+
+`docent init` writes `src/help/registry.ts`. That file default-exports `defineHelp` with two seed entries: `app.home` (a screen) and `app.help` (a control). Replace those entries, and import the file as `content`.
+
+If you leave `app.help` and no control is tagged `data-help="app.help"`, `docent check` warns `Potentially stale definition "app.help"`. Delete that seed entry, or tag a control with the id. The warning fails the command only with `--strict`.
+
+```ts path="help/registry.ts" also="vue,svelte" id="svelte-registry"
+import { defineHelp } from "@drawerhq/docent-core";
+
+export default defineHelp({
+  "slips.add": {
+    title: "Add slip",
+    summary: "Add a slip to the inbox.",
+  },
+  "slip-list.sort": {
+    title: "Sort",
+    summary: "Sort the list of slips.",
+  },
+});
+```
+
+In SvelteKit, render `DocentButton`, `DocentPanel`, and `DocentOverlay` after the layout mounts. The server HTML would otherwise include those custom elements, and hydration upgrades them before `defineElements` has registered them.
+
+```svelte path="routes/+layout.svelte" context="sveltekit.d.ts" id="svelte-layout"
+<script lang="ts">
+  import { DocentButton, DocentOverlay, DocentPanel, setDocent } from "@drawerhq/docent-svelte";
+  import { sveltekitAdapter } from "@drawerhq/docent-svelte/kit";
+  import { onMount } from "svelte";
+  import { afterNavigate, goto } from "$app/navigation";
+  import { page } from "$app/state";
+  import content from "../help/registry";
+
+  setDocent({
+    content,
+    adapter: sveltekitAdapter({ page, goto, afterNavigate }),
+  });
+
+  let mounted = $state(false);
+
+  onMount(() => {
+    mounted = true;
+  });
+</script>
+
+{#if mounted}
+  <button type="button" data-help="slips.add">Add</button>
+  <button type="button" data-help="slip-list.sort">Sort</button>
+  <DocentButton>Help</DocentButton>
+  <DocentPanel />
+  <DocentOverlay />
+{/if}
+```
+
+`sveltekitAdapter` accepts SvelteKit's `page` state, `goto`, and `afterNavigate`. The package never imports `$app`. Pass `afterNavigate` and call `setDocent` while the root layout sets up, so route-matched guides follow every navigation. Without it, the help index keeps the first route.
+
+```text
+npx docent check
+```
+
+The worked example is [svelte](https://github.com/drawerHQ/docent/tree/main/examples/svelte). Open it on [StackBlitz](https://stackblitz.com/github/drawerHQ/docent/tree/main/examples/svelte).

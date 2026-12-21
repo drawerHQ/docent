@@ -1,0 +1,12 @@
+---
+title: Translations and RTL
+description: You replace UI strings with createMessages, and the writing direction follows the locale unless you set dir.
+---
+
+You replace the panel's English strings with `createMessages`. A key you omit keeps the English string, and that is silent. `onMissing` is different: it reports an unknown key once and the translator returns the key.
+
+Counts stay inside one string. The English catalogue uses a count token in `count.instances`, `count.rendered`, and `search.results`. `announce.highlighted` names the title only. It has no count token.
+
+`textDirection(locale)` asks `Intl.Locale` first. When that has no direction, it falls back to a short list. These languages are right to left: `ar`, `arc`, `dv`, `fa`, `he`, `khw`, `ks`, `ps`, `sd`, `ur`, and `yi`. These scripts are too: Arab, Hebr, Thaa, and Syrc. Pass `dir` on the provider when you want to override that result. The theme uses logical properties, so the panel flips with the writing direction.
+
+The help text for your controls is not in this catalogue. Write a registry per locale and serve it with a [provider](/docs/concepts/providers). `createShellMessages` covers the two strings the button can show before help mode loads: `panel.title` and `helpLink.default`.

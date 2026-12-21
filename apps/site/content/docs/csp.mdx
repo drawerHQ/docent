@@ -1,0 +1,28 @@
+---
+title: Strict CSP
+description: docent runs under a Content-Security-Policy that disallows inline scripts and eval.
+---
+
+docent does not call `eval`, does not inject inline scripts, and does not need a nonce. Positions are written through the CSSOM (`element.style`), which `style-src` does not restrict, so you do not need `'unsafe-inline'`. The theme is an external stylesheet, `@drawerhq/docent-theme/theme.css`, so `style-src` must allow that origin if you do not bundle the file yourself.
+
+`e2e/security.spec.ts` checks a strict policy on the React UI, on one route (`/modal/native-closedby`): help opens, a topic is selected, the page scrolls, and the dialog's badge is positioned. That is the scope of the test.
+
+`docentDiagnose` injects an inline script, so Playwright needs `bypassCSP: true` under a strict CSP. See [Testing](/docs/testing).
+
+A policy that matches a static app looks like this. Adjust the script origin to your host.
+
+```text
+Content-Security-Policy:
+  default-src 'self';
+  script-src 'self';
+  style-src 'self';
+  img-src 'self' data:;
+  connect-src 'self';
+  object-src 'none';
+  base-uri 'self';
+  frame-ancestors 'none'
+```
+
+`connect-src` stays `'self'` unless your remote provider's `load` function calls another origin. Add that origin yourself. docent does not add one.
+
+If you bundle the theme CSS into your own stylesheet, you do not need a separate style origin. The custom properties are ordinary CSS.

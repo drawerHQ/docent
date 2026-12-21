@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 600 160" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#a0cebf"/><stop offset=".58" stop-color="#ffedbb"/>
+    </linearGradient>
+    <linearGradient id="land" x2="0" y2="1">
+      <stop stop-color="#36675c"/><stop offset="1" stop-color="#103c33"/>
+    </linearGradient>
+    <path id="fir" d="M0 0l-4 16 2-1-6 14 4-2-7 15 5-2-8 16 12-3v9h4v-9l12 3-8-16 5 2-7-15 4 2-6-14 2 1Z"/>
+    <g id="grove">
+      <use href="#fir" transform="translate(0 8) scale(.8)"/>
+      <use href="#fir" x="12"/>
+      <use href="#fir" transform="translate(25 18) scale(.6)"/>
+      <use href="#fir" transform="translate(36 10) scale(.8)"/>
+    </g>
+    <filter id="grain"><feTurbulence baseFrequency=".65" numOctaves="3" stitchTiles="stitch"/></filter>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h600v160H0z"/>
+  <circle fill="#fff5ce" cx="354" cy="53" r="32"/>
+  <path fill="#fff9dc" opacity=".75" d="M0 44l93-5 51 5 61 2H0M391 32l58-5 45 4 63 2H391M259 62l63-5 55 5"/>
+  <path fill="none" stroke="#285348" stroke-linecap="round" stroke-width="1.6" d="M251 27q6 0 9 5 2-5 8-7m-38 13q5 0 7 4 1-4 6-5m38-18q4-1 6 2 2-4 6-5"/>
+  <path fill="#95b6a1" d="M0 78l103-44 71 38 25-15 22 9 41-16 48 28 35-9 17 4 70-37 28 12 43-27 97 56v90H0"/>
+  <path fill="#639887" d="M0 55l45 10 51-17 32 11 46-28 17 10 8-1 49 33 24 4 56 30 69-40 31-6 41-19 13 3 68-22 50 31v106H0"/>
+  <path fill="#41796e" d="M0 86l95-15 79-40-18 24 8 2-33 28 61-13 79 21 44 19 55-7 53-30 46-33-12 18 24-3-48 37 104-33 63-22v121H0"/>
+  <path fill="url(#land)" d="M0 41l93 35 42-4 79 28 60 7 80 16 79-25 87-19 80-27v108H0"/>
+  <g fill="#24584b">
+    <use href="#grove" x="31" y="44"/><use href="#grove" x="64" y="56"/><use href="#grove" x="104" y="68"/>
+    <use href="#grove" x="469" y="65"/><use href="#grove" x="501" y="50"/><use href="#grove" x="541" y="40"/>
+  </g>
+  <g fill="#113d34">
+    <path d="M0 73Q115 114 175 111T341 133Q461 116 600 80V160H0"/>
+    <use href="#grove" transform="translate(-13 -2) scale(1.9)"/>
+    <use href="#grove" transform="translate(56 60) scale(1.2)"/>
+    <use href="#grove" x="103" y="79"/><use href="#grove" x="440" y="80"/>
+    <use href="#grove" transform="translate(485 45) scale(1.4)"/>
+    <use href="#grove" transform="translate(544 -10) scale(2)"/>
+  </g>
+  <path filter="url(#grain)" opacity=".13" d="M0 0h600v160H0z"/>
+</svg>

@@ -1,0 +1,37 @@
+---
+title: Theming
+description: You theme docent with the CSS variables in @drawerhq/docent-theme, including light, dark, and forced colours.
+---
+
+You theme docent with the CSS variables in `@drawerhq/docent-theme`. Light, dark, and forced colours are included. Import the stylesheet once:
+
+```ts context="css.d.ts" id="theme-import"
+import "@drawerhq/docent-theme/theme.css";
+```
+
+Omit it when you style `[data-docent-part]` yourself. The file sets these variables. Override any of them on `:root` or on a parent of the panel.
+
+- `--docent-color-surface` is the panel background. Light `#ffffff`, dark `#1c1c1e`.
+- `--docent-color-text` is the body text. Light `#1a1a1a`, dark `#f2f2f2`.
+- `--docent-color-muted` is secondary text. Light `#5c5c5c`, dark `#b0b0b0`.
+- `--docent-color-border` is the border of inputs. Light `#8a8a8a`, dark `#6e6e70`.
+- `--docent-color-line` is the hairline between parts of the panel. Light `#e4e4e7`, dark `#333336`.
+- `--docent-color-hover` is the background of a row or button under the pointer. Light `#f4f4f5`, dark `#2a2a2d`.
+- `--docent-color-accent` is the badge and the highlight. Light `#0b57d0`, dark `#8ab4f8`.
+- `--docent-color-accent-text` is the text on that accent. Light `#ffffff`, dark `#0b1b33`.
+- `--docent-color-accent-soft` is the pale accent behind row numbers and the selected row. Light `#e8f0fe`, dark `#24324a`.
+- `--docent-color-highlight` matches the accent in both schemes.
+- `--docent-shadow` is the shadow of the floating panel, the sheet, and the scope index.
+- `--docent-radius` is `8px`.
+- `--docent-font-family` is `system-ui, sans-serif`.
+- `--docent-font-size` is `14px`.
+- `--docent-panel-width` is `380px`.
+- `--docent-badge-size` is `24px`.
+- `--docent-z-index` is `1000`.
+- `--docent-motion-duration` is `150ms`.
+
+Dark values apply under `prefers-color-scheme: dark`, and when you set `data-docent-theme="dark"`. `data-docent-theme="light"` keeps the light values even when the system is dark.
+
+`prefers-reduced-motion: reduce` disables the transitions. `forced-colors: active` switches the panel to system colours: `Canvas`, `CanvasText`, `ButtonFace`, `ButtonText`, and `Highlight`.
+
+Positions of badges are set on the element style through the CSSOM. You do not author those pixel values.

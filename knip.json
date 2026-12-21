@@ -1,0 +1,34 @@
+{
+  "$schema": "https://unpkg.com/knip@6/schema.json",
+  "ignore": [
+    "packages/cli/test/fixtures/**",
+    "scripts/examples-standalone.d.mts",
+    "apps/site/scripts/lib/markdown.d.mts",
+    "apps/site/content/docs/_contexts/**"
+  ],
+  "workspaces": {
+    "apps/site": {
+      "ignoreDependencies": ["@drawerhq/docent-ai", "@drawerhq/docent-dom"]
+    },
+    "apps/samples": {
+      "ignoreDependencies": [".*"]
+    },
+    "apps/fixtures-react18": {
+      "entry": ["react-shim.ts"],
+      "project": ["react-shim.ts"],
+      "ignoreDependencies": [
+        "react",
+        "react-dom",
+        "@types/react",
+        "@types/react-dom",
+        "@drawerhq/docent-core",
+        "@drawerhq/docent-dom",
+        "@drawerhq/docent-react",
+        "@drawerhq/docent-theme",
+        "typescript"
+      ],
+      "ignoreUnresolved": ["react-18-base"]
+    }
+  },
+  "ignoreDependencies": ["verdaccio"]
+}

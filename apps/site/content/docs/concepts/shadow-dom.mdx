@@ -1,0 +1,12 @@
+---
+title: Shadow DOM
+description: The scan includes open shadow roots, and it leaves closed roots and cross-origin frames alone.
+---
+
+`scanControls` walks open shadow roots. That is the default (`shadowDom: true`). Pass `{ shadowDom: false }` when you call `scanControls` and want the light DOM only. That option exists only on `scanControls`. The React, DOM, Vue, and Svelte adapters always include open shadow roots.
+
+A closed shadow root is not pierced. Put the `data-help` attribute on an element in the light DOM, or register the control with [registerControl](/docs/concepts/canvas) if the geometry lives inside a canvas or a closed tree you own.
+
+Cross-origin iframes are not scanned. A same-origin frame is a separate document. Run help in that document if the controls live there.
+
+Tags inside a shadow root use the same ids and the same registry as the page. The badge is positioned from the element's box in the top document.

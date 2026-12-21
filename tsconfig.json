@@ -1,0 +1,45 @@
+{
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "allowImportingTsExtensions": true,
+    "isolatedDeclarations": false,
+    "declaration": false,
+    "declarationMap": false,
+    "noEmit": true,
+    "jsx": "react-jsx",
+    "paths": {
+      "@drawerhq/docent-core": ["./packages/core/src/index.ts"],
+      "@drawerhq/docent-dom": ["./packages/dom/src/index.ts"],
+      "react": ["./packages/react/node_modules/@types/react/index.d.ts"],
+      "react/jsx-runtime": [
+        "./packages/react/node_modules/@types/react/jsx-runtime.d.ts"
+      ],
+      "react-dom": [
+        "./packages/react/node_modules/@types/react-dom/index.d.ts"
+      ],
+      "react-dom/client": [
+        "./packages/react/node_modules/@types/react-dom/client.d.ts"
+      ],
+      "react-dom/server": [
+        "./packages/react/node_modules/@types/react-dom/server.d.ts"
+      ]
+    }
+  },
+  "include": [
+    "vitest.config.ts",
+    "playwright.config.ts",
+    "playwright.site.config.ts",
+    "playwright.examples.config.ts",
+    "playwright.security.config.ts",
+    "playwright.axe.config.ts",
+    "playwright.react18.config.ts",
+    "vitest.react18.config.ts",
+    "e2e/**/*.ts",
+    "e2e/**/*.d.ts",
+    "tests/**/*.ts",
+    "tests/**/*.tsx"
+  ],
+  "exclude": ["tests/browser/svelte/**"]
+}

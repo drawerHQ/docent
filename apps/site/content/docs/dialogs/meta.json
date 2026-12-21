@@ -1,0 +1,12 @@
+{
+  "title": "Dialogs",
+  "pages": [
+    "radix",
+    "react-aria",
+    "headless-ui",
+    "mui",
+    "ark",
+    "mantine",
+    "native"
+  ]
+}

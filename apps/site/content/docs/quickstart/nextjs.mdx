@@ -1,0 +1,115 @@
+---
+title: Next.js
+description: You mount docent in the App Router from a client provider, and a server component can still render the tagged controls.
+---
+
+Install the packages, then generate the config and the registry:
+
+```text
+npm install @drawerhq/docent-core @drawerhq/docent-react @drawerhq/docent-theme
+npm install -D @drawerhq/docent-cli
+npx docent init
+```
+
+`docent init` writes `src/help/registry.ts`. That file default-exports `defineHelp` with two seed entries: `app.home` (a screen) and `app.help` (a control). Replace those entries, and import the file as `content`.
+
+If you leave `app.help` and no control is tagged `data-help="app.help"`, `docent check` warns `Potentially stale definition "app.help"`. Delete that seed entry, or tag a control with the id. The warning fails the command only with `--strict`.
+
+```ts path="help/registry.ts" also="vue,svelte" id="next-registry"
+import { defineHelp } from "@drawerhq/docent-core";
+
+export default defineHelp({
+  "slips.add": {
+    title: "Add slip",
+    summary: "Add a slip to the inbox.",
+  },
+  "slip-list.sort": {
+    title: "Sort",
+    summary: "Sort the list of slips.",
+  },
+});
+```
+
+`HelpProvider` uses state, so it lives in a client component. `app/layout.tsx` imports the theme and wraps the page in `Providers`. A server component page can render a client child that carries the tags and the help button.
+
+```tsx context="css.d.ts" path="app/layout.tsx" id="next-layout"
+import type { ReactElement, ReactNode } from "react";
+import "@drawerhq/docent-theme/theme.css";
+import { Providers } from "./providers";
+
+export default function RootLayout({
+  children,
+}: {
+  children: ReactNode;
+}): ReactElement {
+  return (
+    <html lang="en">
+      <body>
+        <Providers>{children}</Providers>
+      </body>
+    </html>
+  );
+}
+```
+
+```tsx path="app/providers.tsx" id="next-providers"
+"use client";
+
+import { HelpOverlay, HelpPanel, HelpProvider } from "@drawerhq/docent-react";
+import { usePathname, useRouter } from "next/navigation";
+import type { ReactElement, ReactNode } from "react";
+import content from "../help/registry";
+
+export function Providers({ children }: { children: ReactNode }): ReactElement {
+  const pathname = usePathname();
+  const router = useRouter();
+  return (
+    <HelpProvider
+      content={content}
+      adapter={{
+        pathname,
+        navigate(href: string) {
+          router.push(href);
+        },
+      }}
+    >
+      {children}
+      <HelpPanel />
+      <HelpOverlay />
+    </HelpProvider>
+  );
+}
+```
+
+Put `HelpButton` on the client child with the tagged controls. Without it, nothing on the page opens help:
+
+```tsx path="app/slips.tsx" id="next-slips"
+"use client";
+
+import { HelpButton } from "@drawerhq/docent-react";
+import type { ReactElement } from "react";
+
+export function Slips(): ReactElement {
+  return (
+    <>
+      <HelpButton>Help</HelpButton>
+      <button type="button" data-help="slips.add">
+        Add
+      </button>
+      <button type="button" data-help="slip-list.sort">
+        Sort
+      </button>
+    </>
+  );
+}
+```
+
+`docent check` reads files under `src/**` by default. If `app/` is not under `src/`, set `include` in `docent.config.json` so it covers that directory.
+
+Static pages and server components both work. The provider reads `pathname` in the browser, so the index follows the route after hydration.
+
+```text
+npx docent check
+```
+
+The worked example is [nextjs](https://github.com/drawerHQ/docent/tree/main/examples/nextjs). Open it on [StackBlitz](https://stackblitz.com/github/drawerHQ/docent/tree/main/examples/nextjs).

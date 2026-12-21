@@ -1,0 +1,14 @@
+---
+title: Radix and shadcn
+description: Radix Dialog is detected because it hides the rest of the page. shadcn/ui wraps that dialog and is not tested on its own.
+---
+
+Radix sets `aria-hidden` or `inert` on the page while a modal dialog is open. docent treats that as reason `suppression` and lists the tagged controls inside the dialog. shadcn/ui wraps Radix Dialog, so it uses the same behavior. shadcn is not tested on its own.
+
+You do not add a provider for Radix. Tag the controls inside the dialog the same way as the page. Set `data-help-scope="modal"` or `data-help-scope="non-modal"` when you need to override the detection. A non-modal Radix dialog leaves the page scope in place, so controls behind it stay listed.
+
+While any modal is open, the docked panel is read-only and shows “Use the list inside the dialog”. The scope index inside the dialog stays interactive. That index is the path. A manual screen-reader pass has not been done yet.
+
+Radix dialogs are mounted in the React app. The React and DOM help UIs are both tested there. `/modal/radix-latest` and `/modal/radix-1-1-16` expect reason `suppression` and topics `modal.primary` and `modal.secondary`. `/modal/radix-nested` reports `modal.outer`. `/modal/radix-menu` reports the primary and secondary topics. `/modal/radix-untagged` is suppression with an empty topic list. `/modal/radix-non-modal` stays reason `page` and includes `page.behind`.
+
+Vue and Svelte do not mount Radix. On those apps `/modal/radix-latest` is a generic `aria-modal` dialog with the same control ids. They also cover the native dialog on the [native dialog](/docs/dialogs/native) page.

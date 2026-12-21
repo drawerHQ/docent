@@ -1,0 +1,6 @@
+{
+  "registry": "src/help/registry.ts",
+  "include": ["src/**/*.{ts,tsx,js,jsx,mjs,vue,svelte,html,astro}"],
+  "exclude": ["**/*.test.*", "**/node_modules/**"],
+  "idPattern": "^[a-z0-9-]+(\\.[a-z0-9-]+)*$"
+}

@@ -1,0 +1,12 @@
+---
+title: Content lifecycle
+description: You record which app version the text was checked against, and you point a retired id at its replacement.
+---
+
+`since` is the app version you last checked the text against. `docent freshness --app-version` compares it through `staleEntries`. That list includes entries whose `since` is missing, not a version number, or older than the version you pass.
+
+`deprecated: true` marks an entry that should leave the product. `deprecated: { replacedBy: "slips.create" }` points at the id that replaced it. `resolveEntry` follows that pointer and reports whether the id was replaced. `deprecationIssues` lists deprecated entries that are still tagged.
+
+`source` is a citation for authors. It is never shown in the panel.
+
+Locales are separate registries, not extra fields on one entry. Pass `{ locale: "fr" }` to `defineHelp`, and serve them with a [provider](/docs/concepts/providers). The UI language and the `dir` attribute are on the [translations](/docs/ui/i18n) page.

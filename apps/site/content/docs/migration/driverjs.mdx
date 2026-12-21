@@ -1,0 +1,50 @@
+---
+title: From Driver.js
+description: You move Driver.js hints from selectors in JavaScript onto data-help ids and a registry.
+---
+
+Driver.js is MIT-licensed. Its 2026 releases added non-blocking hints, support for the dialog element, `allowPageInteraction`, checklists, and a headless mode. Hints are JavaScript selectors with a pulsing beacon. Only one hint is open at a time. There is no index of the hints on screen, no numbering, no modal scoping, and no data attribute for the hint text. There are no route-matched articles.
+
+A docent index is a list of the controls on the current screen, with numbers, and it changes when a dialog opens. That is a different shape from a single open hint. You can keep Driver.js for a tour and use docent for the screen map, or move the hint copy into the registry.
+
+| Driver.js | docent |
+| --- | --- |
+| `element` selector | `data-help` on the element |
+| `popover.title` and `popover.description` | `title` and `summary` in the registry |
+| One hint open | Every visible topic listed, one highlighted |
+| Beacon on the element | Numbered badge on the visible control |
+| Dialog element support | Scope follows the open dialog |
+| Checklist recipe | Topics already on the screen, plus articles |
+
+Before, the hint is a selector in the driver config:
+
+```js
+const step = {
+  element: "#add-slip",
+  popover: { title: "Add", description: "Add a slip." },
+};
+```
+
+After, the element is tagged and the text lives next to the component:
+
+```tsx id="driver-after"
+import type { ReactElement } from "react";
+
+export function AddSlip(): ReactElement {
+  return (
+    <button type="button" id="add-slip" data-help="slips.add">
+      Add
+    </button>
+  );
+}
+```
+
+```ts id="driver-registry"
+import { defineHelp } from "@drawerhq/docent-core";
+
+export const help = defineHelp({
+  "slips.add": { title: "Add", summary: "Add a slip." },
+});
+```
+
+The [React quickstart](/docs/quickstart/react) shows the provider. Selectors can stay for your own tests. docent does not read them.

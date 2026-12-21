@@ -1,0 +1,76 @@
+---
+title: React
+description: You add docent to a Vite React app by tagging controls, writing a registry, and mounting the provider.
+---
+
+Install the packages, then generate the config and the registry:
+
+```text
+npm install @drawerhq/docent-core @drawerhq/docent-react @drawerhq/docent-theme
+npm install -D @drawerhq/docent-cli
+npx docent init
+```
+
+Import the theme once, at the root of the app:
+
+```ts context="css.d.ts"
+import "@drawerhq/docent-theme/theme.css";
+```
+
+`docent init` writes `src/help/registry.ts`. That file default-exports `defineHelp` with two seed entries: `app.home` (a screen) and `app.help` (a control). Replace those entries, and import the file as `content`.
+
+If you leave `app.help` and no control is tagged `data-help="app.help"`, `docent check` warns `Potentially stale definition "app.help"`. Delete that seed entry, or tag a control with the id. The warning fails the command only with `--strict`.
+
+An id is lowercase words separated by dots. A word can include hyphens, so `slips.add` and `slip-list.sort` both match.
+
+```ts path="help/registry.ts" also="vue,svelte" id="react-registry"
+import { defineHelp } from "@drawerhq/docent-core";
+
+export default defineHelp({
+  "slips.add": {
+    title: "Add slip",
+    summary: "Add a slip to the inbox.",
+  },
+  "slip-list.sort": {
+    title: "Sort",
+    summary: "Sort the list of slips.",
+  },
+});
+```
+
+```tsx id="react-app"
+import {
+  HelpButton,
+  HelpOverlay,
+  HelpPanel,
+  HelpProvider,
+} from "@drawerhq/docent-react";
+import type { ReactElement } from "react";
+import content from "./help/registry";
+
+export function App(): ReactElement {
+  return (
+    <HelpProvider content={content} adapter={{ pathname: "/" }}>
+      <button type="button" data-help="slips.add">
+        Add
+      </button>
+      <button type="button" data-help="slip-list.sort">
+        Sort
+      </button>
+      <HelpButton>Help</HelpButton>
+      <HelpPanel />
+      <HelpOverlay />
+    </HelpProvider>
+  );
+}
+```
+
+When the address changes, pass the pathname and a `navigate` function on `adapter`. The Vite example updates both with `history.pushState` and a `popstate` listener. React Router has its own page.
+
+`docent check` reads `src/help/registry.ts` and the tags under `src/**`. It exits 1 when a tag has no entry:
+
+```text
+npx docent check
+```
+
+The worked example is [react-vite](https://github.com/drawerHQ/docent/tree/main/examples/react-vite). Open it on [StackBlitz](https://stackblitz.com/github/drawerHQ/docent/tree/main/examples/react-vite).

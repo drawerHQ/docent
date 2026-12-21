@@ -1,0 +1,19 @@
+---
+title: Scopes, dialogs, and drawers
+description: The index follows the dialog or drawer that is open, and the page index returns when it closes.
+---
+
+Help has one active scope. On the page, that scope is the page. When a modal dialog opens, the scope becomes that dialog. A non-modal layer can stay on the page scope, so controls behind it remain listed.
+
+docent reads the layer itself, in this order:
+
+1. `data-help-scope="modal"` or `data-help-scope="non-modal"` on the layer. The reason is `explicit`.
+2. A native dialog that matches `:modal`. The reason is `native`.
+3. `aria-modal="true"` on the layer, or on a dialog inside it. The reason is `aria-modal`.
+4. The other branches of the page are suppressed with `inert`, `aria-hidden="true"`, or `data-aria-hidden`. The reason is `suppression`.
+
+`data-help-scope-kind` forces the kind to `dialog` or `popover` when the element would otherwise be classified the other way.
+
+While any modal scope is open, the docked panel is read-only and shows “Use the list inside the dialog”. The scope index inside the dialog stays interactive. That index is the path through the modal.
+
+A drawer that hides the page the same way is a scope too. The [playground](/play?scenario=drawer) opens one.

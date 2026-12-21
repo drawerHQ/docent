@@ -1,0 +1,42 @@
+{
+  "name": "@drawerhq/docent-theme",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Stylesheet for docent badges, the help panel, and the overlay.",
+  "keywords": [
+    "help",
+    "css",
+    "theme",
+    "in-app-help"
+  ],
+  "homepage": "https://docent.drawer.sh",
+  "bugs": {
+    "url": "https://github.com/drawerHQ/docent/issues"
+  },
+  "license": "Apache-2.0",
+  "author": "drawer.sh",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/drawerHQ/docent.git",
+    "directory": "packages/theme"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "sideEffects": [
+    "*.css"
+  ],
+  "exports": {
+    "./theme.css": "./theme.css"
+  },
+  "files": [
+    "theme.css",
+    "README.md",
+    "LICENSE"
+  ]
+}

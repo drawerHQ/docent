@@ -1,0 +1,58 @@
+---
+title: Introduction
+description: You use docent to tag the controls on a screen and show help for the ones that are there now.
+---
+
+You keep the help text next to the product code. A stable id on a control, a registry entry for that id, and the help button, panel and overlay are enough to open a numbered index of the current screen.
+
+docent is for apps that already have a real interface: forms, tables, dialogs, and toolbars. It is not a tour, and it does not collect analytics or track people. Nothing is sent off the page unless you configure a remote content provider yourself.
+
+## Tag, describe, open
+
+The three samples below are the same ones the landing page runs. Tag a control, describe it, then mount help.
+
+```tsx id="tag"
+import type { ReactElement } from "react";
+
+export function TagStep({ onAdd }: { onAdd: () => void }): ReactElement {
+  return (
+    <button type="button" data-help="demo.add" onClick={onAdd}>
+      Add item
+    </button>
+  );
+}
+```
+
+```ts id="describe"
+import { defineHelp, type HelpRegistry } from "@drawerhq/docent-core";
+
+export const describeSample: HelpRegistry = defineHelp({
+  "demo.add": {
+    title: "Add item",
+    summary: "Append a line to the kit list.",
+  },
+});
+```
+
+```tsx id="open"
+import {
+  HelpButton,
+  HelpOverlay,
+  HelpPanel,
+  HelpProvider,
+} from "@drawerhq/docent-react";
+import type { ReactElement } from "react";
+import { describeSample } from "./describe";
+
+export function OpenStep(): ReactElement {
+  return (
+    <HelpProvider content={describeSample} adapter={{ pathname: "/" }}>
+      <HelpButton>Help</HelpButton>
+      <HelpPanel />
+      <HelpOverlay />
+    </HelpProvider>
+  );
+}
+```
+
+Pick a [quickstart](/docs/quickstart/react) for the framework you ship, or open the [playground](/play) and press Help.

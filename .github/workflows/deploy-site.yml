@@ -1,0 +1,67 @@
+# Builds docent.drawer.sh and deploys it to Cloudflare as the Worker "docent"
+# (config in apps/site/wrangler.jsonc).
+#
+# Before launch nothing deploys on its own. A push to main deploys only when
+# the repository variable DEPLOY_SITE is "true"; set it on launch day. Running
+# the workflow by hand from the Actions tab deploys main whatever the variable
+# says, so only do that once the site may be public.
+#
+# Page counts stay off unless the repository variables DOCENT_UMAMI_SRC and
+# DOCENT_UMAMI_WEBSITE_ID are both set (see apps/site/README.md).
+name: Deploy site
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# One deploy at a time; a newer one waits instead of stopping one halfway.
+concurrency:
+  group: deploy-site
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Build and deploy
+    if: github.event_name == 'workflow_dispatch' || vars.DEPLOY_SITE == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      # Actions are pinned to a commit, with its version in the comment.
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install pnpm
+        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+        with:
+          version: 12.29.0
+
+      - name: Setup Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .node-version
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build the site
+        run: pnpm turbo run build --filter=site
+        env:
+          DOCENT_UMAMI_SRC: ${{ vars.DOCENT_UMAMI_SRC }}
+          DOCENT_UMAMI_WEBSITE_ID: ${{ vars.DOCENT_UMAMI_WEBSITE_ID }}
+
+      # Wrangler comes from pnpm-lock.yaml, so only that pinned version ever
+      # sees the Cloudflare token.
+      - name: Deploy to Cloudflare
+        working-directory: apps/site
+        run: pnpm exec wrangler deploy
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          WRANGLER_HIDE_BANNER: "true"

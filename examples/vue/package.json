@@ -1,0 +1,29 @@
+{
+  "name": "example-vue",
+  "private": true,
+  "license": "Apache-2.0",
+  "type": "module",
+  "description": "docent example: Vue",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview --host 127.0.0.1 --port 4503 --strictPort",
+    "typecheck": "vue-tsc --noEmit -p tsconfig.json",
+    "lint": "docent check",
+    "check": "docent check"
+  },
+  "dependencies": {
+    "@drawerhq/docent-core": "workspace:*",
+    "@drawerhq/docent-theme": "workspace:*",
+    "@drawerhq/docent-vue": "workspace:*",
+    "vue": "catalog:",
+    "vue-router": "catalog:"
+  },
+  "devDependencies": {
+    "@drawerhq/docent-cli": "workspace:*",
+    "@vitejs/plugin-vue": "catalog:",
+    "typescript": "catalog:typescript6",
+    "vite": "catalog:",
+    "vue-tsc": "catalog:"
+  }
+}

@@ -1,0 +1,97 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  ci:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7.0.1
+
+      - name: Install pnpm
+        uses: pnpm/action-setup@v6.1.1
+        with:
+          version: 12.29.0
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7.2.0
+        with:
+          node-version-file: .node-version
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Install Playwright browsers
+        run: pnpm exec playwright install --with-deps
+
+      - name: Lint, typecheck, build, and test
+        run: pnpm turbo run lint typecheck build test
+
+      - name: End-to-end tests
+        run: pnpm e2e
+
+      - name: Security tests
+        run: pnpm e2e:security
+
+      - name: Whole-page axe
+        run: pnpm e2e:axe
+
+      - name: Performance gate
+        run: pnpm exec playwright test e2e/perf.spec.ts --project=chromium
+        env:
+          DOCENT_PERF_GATE: "1"
+
+      - name: Site end-to-end tests
+        run: pnpm e2e:site
+
+      - name: Example end-to-end tests
+        run: pnpm e2e:examples
+
+      - name: Check packages
+        run: pnpm check:packages
+
+      - name: Audit dependencies
+        run: pnpm audit
+
+  react18:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7.0.1
+
+      - name: Install pnpm
+        uses: pnpm/action-setup@v6.1.1
+        with:
+          version: 12.29.0
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7.2.0
+        with:
+          node-version-file: .node-version
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Install Playwright browsers
+        run: pnpm exec playwright install --with-deps
+
+      - name: Build the React 18 fixtures
+        run: pnpm turbo run build --filter=fixtures-react18
+
+      - name: Typecheck React against 18.3
+        run: pnpm --filter fixtures-react18 typecheck
+
+      - name: React 18 browser tests
+        run: pnpm test:react18
+
+      - name: React 18 end-to-end tests
+        run: pnpm e2e:react18

@@ -1,0 +1,60 @@
+{
+  "name": "@drawerhq/docent-cli",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Command line for docent init, check, diagnose, coverage, freshness, and draft.",
+  "keywords": [
+    "help",
+    "cli",
+    "validation",
+    "in-app-help"
+  ],
+  "homepage": "https://docent.drawer.sh",
+  "bugs": {
+    "url": "https://github.com/drawerHQ/docent/issues"
+  },
+  "license": "Apache-2.0",
+  "author": "drawer.sh",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/drawerHQ/docent.git",
+    "directory": "packages/cli"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "type": "module",
+  "sideEffects": false,
+  "engines": {
+    "node": ">=22"
+  },
+  "exports": {
+    "./playwright": {
+      "types": "./dist/playwright.d.ts",
+      "import": "./dist/playwright.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsdown",
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "devDependencies": {
+    "@types/node": "catalog:",
+    "tsdown": "catalog:",
+    "typescript": "catalog:"
+  },
+  "bin": {
+    "docent": "./dist/bin.js"
+  },
+  "dependencies": {
+    "@drawerhq/docent-core": "workspace:*",
+    "oxc-parser": "catalog:",
+    "tinyglobby": "catalog:"
+  }
+}

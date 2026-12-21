@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <title>docent</title>
+  <style>
+    .ink { fill: #08694f; }
+    .line { stroke: #08694f; }
+    .one { fill: #ffffff; }
+    @media (prefers-color-scheme: dark) {
+      .ink { fill: #80dfbd; }
+      .line { stroke: #80dfbd; }
+      .one { fill: #10221e; }
+    }
+  </style>
+  <path class="ink" fill-opacity="0.18" d="M15.7 7H18.5A4 4 0 0 1 22.5 11V18.5A4 4 0 0 1 18.5 22.5H11A4 4 0 0 1 7 18.5V15.7A7.8 7.8 0 0 0 15.7 7z"/>
+  <path class="line" fill="none" stroke-width="2.2" stroke-linecap="round" d="M15.7 7H18.5A4 4 0 0 1 22.5 11V18.5A4 4 0 0 1 18.5 22.5H11A4 4 0 0 1 7 18.5V15.7"/>
+  <circle class="ink" cx="8" cy="8" r="6.2"/>
+  <path class="one" d="M9.5 4.5H8.2L6 6v1.5l2.1-1.35V11.5h1.4z"/>
+</svg>

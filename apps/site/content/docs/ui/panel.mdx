@@ -1,0 +1,32 @@
+---
+title: Panel modes
+description: The help panel is docked, floating, or a sheet. A viewport of 767px or narrower uses the sheet unless you set the mode.
+---
+
+The help panel is docked, floating, or a sheet. React, the DOM custom elements, Vue, and Svelte all switch at 767px. At that width or narrower the mode is `sheet`. Above it the mode is `docked`.
+
+A starting mode stops a later resize from changing it: pass `initial.mode`, or set the `mode` attribute on `<docent-panel>`. Calling `setMode` does the same. That is `setMode` on the React help API, on the object `createHelp` returns, and from `useDocent` or `getDocent`.
+
+Docked is a full-height sticky column in normal flow. The theme sets `position: sticky`, `block-size: 100vh`, and the width `--docent-panel-width` (380px). Place the panel element beside your main content. The examples pin that column to the end edge so the page and the index stay on screen together. The layout is in the [react-vite example](https://github.com/drawerHQ/docent/blob/main/examples/react-vite/src/app.css), and the other examples use the same rules:
+
+```css
+@media (min-width: 640px) {
+  [data-docent-part="panel"][data-docent-mode="docked"] {
+    position: fixed;
+    inset-block: 0;
+    inset-inline-end: 0;
+    inline-size: var(--docent-panel-width);
+    overflow: auto;
+  }
+
+  body:has([data-docent-part="panel"][data-docent-mode="docked"]) {
+    padding-inline-end: var(--docent-panel-width);
+  }
+}
+```
+
+Floating places the panel in a corner. The Move button cycles the corners in this order: bottom-end, bottom-start, top-end, top-start. The theme keys off `data-docent-corner`.
+
+Sheet is the narrow layout. The handle (`sheet.handle`, “Resize help”) toggles full and half. A highlight can collapse the sheet to a bar (`data-docent-sheet="bar"`).
+
+The panel element is `[data-docent-part="panel"]` and its mode is `data-docent-mode`. The [playground](/play) at 375px uses the sheet, and at 1280px it uses docked.

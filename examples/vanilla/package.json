@@ -1,0 +1,25 @@
+{
+  "name": "example-vanilla",
+  "private": true,
+  "license": "Apache-2.0",
+  "type": "module",
+  "description": "docent example: vanilla DOM",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview --host 127.0.0.1 --port 4505 --strictPort",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "lint": "docent check",
+    "check": "docent check"
+  },
+  "dependencies": {
+    "@drawerhq/docent-core": "workspace:*",
+    "@drawerhq/docent-dom": "workspace:*",
+    "@drawerhq/docent-theme": "workspace:*"
+  },
+  "devDependencies": {
+    "@drawerhq/docent-cli": "workspace:*",
+    "typescript": "catalog:",
+    "vite": "catalog:"
+  }
+}

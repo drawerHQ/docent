@@ -1,0 +1,150 @@
+---
+title: "CLI"
+description: "What each docent command does, which flags it takes, and which exit codes the process returns."
+---
+
+This page is the command reference. The command list and the flags are the CLI's own `--help` text, captured from the built binary.
+
+## docent
+
+```text
+docent — validate help tags, coverage, and freshness
+
+Usage: docent <command> [options]
+
+Commands:
+  init        Create a config, example registry, and articles
+  check       Compare data-help tags with the registry
+  diagnose    Format DiagnoseResult JSON from browser tests
+  coverage    Report opted-in components that lack help tags
+  freshness   Flag help text that changed code still references
+  draft       Draft help text for untagged controls
+
+Options:
+  -h, --help           Show help
+  -v, --version        Print the version
+  --format <format>    text (default), json, or github
+```
+
+## init
+
+```text
+docent init — create docent config and example help content
+
+Usage: docent init [options]
+
+Options:
+  --force      Overwrite existing files
+  --dry-run    Print the files and snippets without writing
+  -h, --help   Show help
+```
+
+## check
+
+```text
+docent check — compare data-help tags with the registry
+
+Usage: docent check [options]
+
+Options:
+  --format <format>    text (default), json, or github
+  --strict             Fail when warnings are reported
+  -h, --help           Show help
+```
+
+## diagnose
+
+```text
+docent diagnose — format saved diagnose JSON
+
+Usage: docent diagnose <files...> [options]
+
+Options:
+  --format <format>    text (default), json, or github
+  --allow-missing      Exit 0 even when results list missing ids
+  -h, --help           Show help
+```
+
+## coverage
+
+```text
+docent coverage — check opted-in components are tagged
+
+Usage: docent coverage [options]
+
+Options:
+  --format <format>    text (default), json, or github
+  --strict             Fail when a component is uncovered
+  -h, --help           Show help
+```
+
+## freshness
+
+```text
+docent freshness — flag help text to review after code changes
+
+Usage: docent freshness [options]
+
+Options:
+  --format <format>       text (default), json, or github
+  --base <ref>            Git ref to compare (default origin/main, then main)
+  --committed-only        Ignore unstaged and staged changes
+  --app-version <version> Include entries older than this version
+  --fail-on-review        Exit 1 when anything needs review
+  -h, --help              Show help
+```
+
+## draft
+
+```text
+docent draft — draft help text for untagged controls
+
+Usage: docent draft [files...] [options]
+
+Options:
+  --provider <name>   openai-compatible or anthropic (required)
+  --model <name>      Model name (required, no default)
+  --base-url <url>    Provider base URL
+  --write             Apply the diff to the project
+  --limit <n>         Maximum candidates (default 50)
+  --area <prefix>     Limit files to a path prefix or area
+  --no-context        Send element facts only, without surrounding lines
+  --yes               Send the request when stdout is not a terminal
+  -h, --help          Show help
+```
+
+## Exit codes
+
+The help text does not list exit codes. `packages/cli/src/errors.ts` declares the usage-error code, and the command modules return the others.
+
+- `CliError` exits 2.
+
+- Exit 0 is returned from `check.ts`, `coverage.ts`, `diagnose-report.ts`, `draft.ts`, `freshness.ts`, `init.ts`, `run.ts`.
+- Exit 1 is returned from `check.ts`, `coverage.ts`, `diagnose-report.ts`, `draft.ts`, `freshness.ts`.
+- Exit 2 is returned from `errors.ts`, `run.ts`.
+
+## Output format
+
+The help text names `text` (the default), `json`, and `github`. It does not show a sample of each.
+
+`--format github` prints workflow commands. The template in `packages/cli/src/format.ts` is `::${severity}${where}::${text}`.
+
+## CI
+
+Run `check` on every pull request. Run `freshness` when you want a review flag to fail the job. Both accept `--format github`, which is what the help text names for workflow commands. Install `@drawerhq/docent-cli` as a dev dependency so `npx docent` runs it: without a local install, `npx docent` would fetch an unrelated package named `docent`.
+
+```yaml
+name: docent
+on: [pull_request]
+jobs:
+  docent:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: npx docent check --format github
+      - run: npx docent freshness --format github --fail-on-review
+```

@@ -1,0 +1,15 @@
+<button type="button" data-help="projects.create">Create</button>
+<button type="button" data-help="projects.export">Export</button>
+<style>
+  button {
+    content: 'data-help="not-real"';
+  }
+</style>
+<script>
+  const element = {
+    setAttribute(name, value) {
+      return name + value;
+    },
+  };
+  element.setAttribute("data-help", "missing.control");
+</script>

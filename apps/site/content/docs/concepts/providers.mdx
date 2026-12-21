@@ -1,0 +1,30 @@
+---
+title: Content providers
+description: A provider supplies the registry for the current locale, from memory or from a loader you write.
+---
+
+`HelpProvider` in React, and `content` on `createHelp`, accept either a registry from `defineHelp` or a provider with `entries()` and `get(id, locale)`.
+
+`createLocalProvider` takes one registry per locale. `defaultLocale` is optional and defaults to `"en"`. Lookup tries the requested locale, then the language, then the default.
+
+`createRemoteProvider` takes a `load` function, a `fallback` provider, an optional `ttlMs` (300000 by default), and an optional `cache`. Core never calls the network and never writes storage. `load` is yours. Its return value goes through `parseHelpJSON`, so the payload is one registry. Each id in that payload overrides the fallback. Ids the payload leaves out still come from the fallback.
+
+The first `get` or `entries` starts the load. `refresh()` loads again. `ready()` resolves when that load settles. On failure the last payload that loaded keeps serving, or the fallback when nothing has loaded, and `lastError` is set. The cache is a `HelpCache` you implement.
+
+```ts id="remote-provider"
+import { createLocalProvider, createRemoteProvider, defineHelp } from "@drawerhq/docent-core";
+
+const fallback = createLocalProvider([
+  defineHelp({
+    "slips.add": { title: "Add slip", summary: "Add a slip to the inbox." },
+  }),
+]);
+
+export const remote = createRemoteProvider({
+  fallback,
+  async load() {
+    const response = await fetch("/help.json");
+    return response.json() as unknown;
+  },
+});
+```

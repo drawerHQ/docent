@@ -1,0 +1,79 @@
+---
+title: Vanilla
+description: You create one help instance and register the custom elements, then tag controls in the page you render.
+---
+
+```text
+npm install @drawerhq/docent-core @drawerhq/docent-dom @drawerhq/docent-theme
+npm install -D @drawerhq/docent-cli
+npx docent init
+```
+
+`docent init` writes `src/help/registry.ts`. That file default-exports `defineHelp` with two seed entries: `app.home` (a screen) and `app.help` (a control). Replace those entries, and import the file as `content`.
+
+If you leave `app.help` and no control is tagged `data-help="app.help"`, `docent check` warns `Potentially stale definition "app.help"`. Delete that seed entry, or tag a control with the id. The warning fails the command only with `--strict`.
+
+```ts path="help/registry.ts" also="vue,svelte" id="vanilla-registry"
+import { defineHelp } from "@drawerhq/docent-core";
+
+export default defineHelp({
+  "slips.add": {
+    title: "Add slip",
+    summary: "Add a slip to the inbox.",
+  },
+  "slip-list.sort": {
+    title: "Sort",
+    summary: "Sort the list of slips.",
+  },
+});
+```
+
+```ts context="css.d.ts" id="vanilla-setup"
+import { createHelp, defineElements } from "@drawerhq/docent-dom";
+import "@drawerhq/docent-theme/theme.css";
+import content from "./help/registry";
+
+// pushState fires no popstate, so tell docent about in-app navigation.
+const routeListeners = new Set<() => void>();
+
+export function go(href: string): void {
+  const next = new URL(href, location.href);
+  history.pushState(null, "", next.pathname);
+  for (const listener of routeListeners) listener();
+}
+
+const api = createHelp({
+  content,
+  adapter: {
+    navigate: go,
+    subscribe(onRouteChange) {
+      routeListeners.add(onRouteChange);
+      return () => routeListeners.delete(onRouteChange);
+    },
+  },
+});
+
+defineElements(api);
+```
+
+docent reads `location.pathname` when the adapter has no `pathname`, and re-reads it on `popstate` (back and forward) and whenever a `subscribe` listener is called. Call the listeners after each `pushState` your app makes.
+
+`defineElements` registers `docent-button`, `docent-panel`, `docent-overlay`, and `docent-link` for that instance. Put the button, panel, and overlay in the page, and set `data-help` on the two controls:
+
+```html
+<button type="button" data-help="slips.add">Add</button>
+<button type="button" data-help="slip-list.sort">Sort</button>
+<docent-button>Help</docent-button>
+<docent-panel></docent-panel>
+<docent-overlay></docent-overlay>
+```
+
+`docent check` scans `src/**` by default. If those tags live in `index.html` at the project root, add `index.html` to `include` in `docent.config.json`.
+
+A native `dialog` that is showing as a modal is its own scope. See the [native dialog guide](/docs/dialogs/native).
+
+```text
+npx docent check
+```
+
+The worked example is [vanilla](https://github.com/drawerHQ/docent/tree/main/examples/vanilla). Open it on [StackBlitz](https://stackblitz.com/github/drawerHQ/docent/tree/main/examples/vanilla).

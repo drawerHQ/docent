@@ -1,0 +1,85 @@
+packages:
+  - "."
+  - "packages/*"
+  - "apps/*"
+  - "examples/*"
+
+catalog:
+  "@arethetypeswrong/cli": 0.18.5
+  "@axe-core/playwright": 4.14.1
+  "@biomejs/biome": 2.6.10
+  "@changesets/cli": 3.2.0
+  "@playwright/test": 1.66.0
+  "@size-limit/esbuild": 14.3.0
+  "@size-limit/file": 14.3.0
+  "@tailwindcss/postcss": 4.3.5
+  "@types/mdx": 2.0.14
+  "@types/node": 22.20.8
+  "@types/react": 19.3.3
+  "@types/react-dom": 19.3.0
+  "@vitejs/plugin-react": 6.3.1
+  "@vitest/browser-playwright": 5.1.2
+  fumadocs-core: 16.20.4
+  fumadocs-mdx: 16.1.2
+  fumadocs-ui: 16.20.4
+  jsdom: 31.2.0
+  knip: 6.55.0
+  next: 16.5.1
+  playwright: 1.66.0
+  publint: 0.3.25
+  react: 19.3.1
+  react-dom: 19.3.1
+  size-limit: 14.3.0
+  tailwindcss: 4.3.5
+  oxc-parser: 0.162.0
+  tinyglobby: 0.2.17
+  tsdown: 0.23.10
+  turbo: 2.11.14
+  vitest-browser-react: 2.3.0
+  typescript: 7.0.2
+  verdaccio: 6.11.4
+  vite: 8.4.2
+  vitest: 5.1.2
+  "@radix-ui/react-dialog": 1.3.4
+  "@sveltejs/adapter-static": 4.0.1
+  "@sveltejs/kit": 3.5.2
+  react-router: 8.5.4
+  "@sveltejs/package": 3.0.3
+  "@sveltejs/vite-plugin-svelte": 7.3.3
+  "@vitejs/plugin-vue": 6.1.1
+  svelte: 5.61.0
+  svelte-check: 4.8.0
+  vitest-browser-svelte: 3.1.0
+  vitest-browser-vue: 3.1.0
+  vue: 3.5.47
+  vue-router: 5.7.1
+  vue-tsc: 3.4.1
+  wrangler: 4.176.1
+
+catalogs:
+  typescript6:
+    typescript: 6.0.3
+  react18:
+    react: 18.3.1
+    react-dom: 18.3.1
+    "@types/react": 18.3.33
+    "@types/react-dom": 18.3.7
+
+allowBuilds:
+  esbuild: true
+  workerd: true
+
+# Dev-only transitive fixes for `pnpm audit` until upstream ranges move:
+# js-beautify (via @vue/test-utils) still asks for glob 13 and an old
+# minimatch through editorconfig; Verdaccio 6 pins minimatch 11.0.9 in two
+# packages. None of these ship in a docent package.
+overrides:
+  "js-beautify>glob": ^14.0.6
+  "editorconfig>minimatch": ^11.0.10
+  "@verdaccio/core>minimatch": ^11.0.10
+  "@verdaccio/package-filter>minimatch": ^11.0.10
+
+minimumReleaseAgeExclude:
+  - "@cloudflare/workers-utils@0.67.1"
+  - miniflare@5.20261217.0
+  - wrangler@4.176.1

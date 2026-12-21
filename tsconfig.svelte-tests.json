@@ -1,0 +1,16 @@
+{
+  "extends": "./packages/svelte/tsconfig.json",
+  "compilerOptions": {
+    "rootDir": ".",
+    "isolatedDeclarations": false,
+    "declaration": false,
+    "declarationMap": false,
+    "noEmit": true,
+    "allowImportingTsExtensions": true,
+    "types": ["svelte"],
+    "paths": {
+      "@drawerhq/docent-core": ["./packages/core/src/index.ts"]
+    }
+  },
+  "include": ["packages/svelte/src", "tests/browser/svelte"]
+}

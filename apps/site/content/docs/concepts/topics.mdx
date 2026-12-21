@@ -1,0 +1,12 @@
+---
+title: Topics and instances
+description: One registry id is one topic, and each tagged element with that id is an instance.
+---
+
+The index lists topics. When more than one element shares the id, the row shows a count, `×N`. A virtualized list uses `data-help-virtualized` and the count reads `×N rendered`, because the DOM only holds the rows that are mounted.
+
+Each topic has one number. The badge sits on the first visible instance. Selecting a topic highlights that instance. Selecting it again moves the highlight to the next instance. The number stays on the topic.
+
+A screen or section entry has no element of its own. It groups the controls whose `parent` points at it. The level is `screen`, `section`, or `control`. When you omit the level, the entry is a control.
+
+Closed menus can list options that are not in the DOM. Put them on the entry as `items`, each with a title and a summary. Those lines are part of the topic text. They are not extra badges.

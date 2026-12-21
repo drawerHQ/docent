@@ -1,0 +1,429 @@
+/* The playground page (components/playground/playground.tsx). The scenario
+   controls keep their own rules in brand.css. */
+
+.pg {
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+}
+
+.pg-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.25rem 2rem;
+}
+
+.pg-head .eyebrow {
+  margin-block-end: 0.75rem;
+}
+
+.pg-head h1 {
+  margin: 0 0 0.6rem;
+  font-size: clamp(2.2rem, 4cqi, 3rem);
+  font-weight: 720;
+  letter-spacing: -0.045em;
+  line-height: 1.05;
+}
+
+.pg-lede {
+  max-inline-size: 40rem;
+  margin: 0;
+  color: var(--docent-color-muted);
+  font-size: 1.05rem;
+}
+
+.pg-help button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-block-size: 46px;
+  padding: 0 1.15rem;
+  border: 0;
+  border-radius: 10px;
+  background: var(--docent-color-accent);
+  color: var(--docent-color-accent-text);
+  font-size: 0.96rem;
+  font-weight: 600;
+}
+
+.pg-help button:hover {
+  background: var(--docent-color-accent);
+  filter: brightness(1.08);
+}
+
+/* Scenario picker: five cards in a tablist. */
+
+.pg-tabs {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.6rem;
+}
+
+@container (max-width: 900px) {
+  .pg-tabs {
+    display: flex;
+    overflow-x: auto;
+    padding-block-end: 0.25rem;
+    scroll-snap-type: x mandatory;
+  }
+
+  .pg-tab {
+    flex: 0 0 11.5rem;
+    scroll-snap-align: start;
+  }
+}
+
+.pg-tab {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-content: start;
+  gap: 0.2rem 0.55rem;
+  padding: 0.85rem 0.95rem;
+  border: 1px solid var(--docent-color-line);
+  border-radius: 12px;
+  background: var(--docent-color-surface);
+  color: var(--docent-color-text);
+  text-align: start;
+  font: inherit;
+  cursor: pointer;
+}
+
+.pg-tab:hover {
+  background: var(--docent-color-hover);
+}
+
+.pg-tab svg {
+  grid-row: 1;
+  color: var(--docent-color-muted);
+}
+
+.pg-tab-name {
+  font-weight: 650;
+}
+
+.pg-tab-blurb {
+  grid-column: 1 / -1;
+  color: var(--docent-color-muted);
+  font-size: 0.82rem;
+  line-height: 1.4;
+}
+
+.pg-tab[aria-selected="true"] {
+  border-color: color-mix(in srgb, var(--docent-color-accent) 55%, transparent);
+  background: var(--docent-color-accent-soft);
+  box-shadow: inset 0 0 0 1px
+    color-mix(in srgb, var(--docent-color-accent) 55%, transparent);
+}
+
+.pg-tab[aria-selected="true"] svg {
+  color: var(--docent-color-accent);
+}
+
+/* Stage and registry side by side on wide screens. */
+
+.pg-grid {
+  display: grid;
+  gap: 1.25rem;
+  align-items: start;
+}
+
+@container (min-width: 960px) {
+  .pg-grid {
+    grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+  }
+}
+
+.pg-main {
+  display: grid;
+  gap: 1rem;
+  min-inline-size: 0;
+}
+
+/* A plain app window, so the scenario reads as a product screen. */
+.pg-window {
+  overflow: hidden;
+  border: 1px solid var(--docent-color-line);
+  border-radius: 14px;
+  background: var(--docent-color-surface);
+  box-shadow: 0 18px 40px -22px rgb(0 0 0 / 35%);
+}
+
+.pg-window-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 0.55rem 0.9rem;
+  border-block-end: 1px solid var(--docent-color-line);
+  background: var(--site-subtle);
+}
+
+.pg-dots {
+  display: inline-flex;
+  gap: 6px;
+}
+
+.pg-dots i {
+  inline-size: 10px;
+  block-size: 10px;
+  border-radius: 999px;
+  background: var(--docent-color-line);
+}
+
+.pg-url {
+  flex: 1;
+  max-inline-size: 18rem;
+  padding: 0.15rem 0.7rem;
+  border-radius: 6px;
+  background: var(--docent-color-surface);
+  color: var(--docent-color-muted);
+  font: 500 0.78rem var(--font-mono);
+}
+
+.pg-stage {
+  min-block-size: 14rem;
+  padding: 1.5rem;
+  background:
+    radial-gradient(
+      color-mix(in srgb, var(--docent-color-muted) 22%, transparent) 1px,
+      transparent 1.2px
+    )
+    0 0 / 18px 18px;
+}
+
+/* The scenarios draw a card of their own; the window already frames them. */
+.pg-stage > .play-panel {
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+.pg-stage > .play-panel > h2 {
+  margin: 0 0 1rem;
+  font-size: 1.15rem;
+}
+
+/* Try this, and what to look for */
+
+.pg-guide {
+  display: grid;
+  gap: 1rem 1.5rem;
+  padding: 1.1rem 1.25rem;
+  border: 1px solid var(--docent-color-line);
+  border-radius: 14px;
+}
+
+@container (min-width: 720px) {
+  .pg-guide {
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  }
+}
+
+.pg-guide h2 {
+  margin: 0 0 0.6rem;
+  font-size: 1rem;
+}
+
+.pg-guide ol {
+  display: grid;
+  gap: 0.45rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: pg-step;
+}
+
+.pg-guide li {
+  display: flex;
+  gap: 0.6rem;
+  color: var(--docent-color-text);
+  font-size: 0.93rem;
+  counter-increment: pg-step;
+}
+
+.pg-guide li::before {
+  content: counter(pg-step);
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  inline-size: 1.35rem;
+  block-size: 1.35rem;
+  margin-block-start: 0.05rem;
+  border-radius: 999px;
+  background: var(--docent-color-accent-soft);
+  color: var(--docent-color-accent);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.pg-watch {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0.85rem 1rem;
+  border-radius: 10px;
+  background: var(--site-subtle);
+  color: var(--docent-color-muted);
+  font-size: 0.9rem;
+}
+
+.pg-watch svg {
+  flex: none;
+  margin-block-start: 0.1rem;
+  color: var(--docent-color-accent);
+}
+
+.pg-watch strong {
+  display: block;
+  margin-block-end: 0.15rem;
+  color: var(--docent-color-text);
+}
+
+/* Registry editor */
+
+.registry-editor.pg-editor {
+  gap: 0.8rem;
+  padding: 1.1rem;
+  border-radius: 14px;
+  background: var(--site-subtle);
+}
+
+@container (min-width: 960px) {
+  .registry-editor.pg-editor {
+    position: sticky;
+    inset-block-start: calc(var(--site-header-height, 56px) + 1rem);
+  }
+}
+
+.pg-editor-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.pg-editor-head h2 {
+  margin: 0 0 0.2rem;
+  font-size: 1rem;
+}
+
+.pg-editor-head p:not(.pg-status) {
+  margin: 0;
+  color: var(--docent-color-muted);
+  font-size: 0.85rem;
+}
+
+.pg-status {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 0.35rem;
+  margin: 0;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.pg-status[data-state="ok"] {
+  background: var(--docent-color-accent-soft);
+  color: var(--docent-color-accent);
+}
+
+.pg-status[data-state="error"] {
+  background: color-mix(in srgb, #c0392b 14%, var(--docent-color-surface));
+  color: #b3261e;
+}
+
+html.dark .pg-status[data-state="error"] {
+  color: #ffb4ab;
+}
+
+.pg-editor textarea {
+  min-block-size: 24rem;
+  max-block-size: 60vh;
+  background: var(--docent-color-surface);
+}
+
+.pg-editor-actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.pg-editor-actions button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.45rem 0.8rem;
+  border-color: var(--docent-color-line);
+  border-radius: 9px;
+  font-size: 0.88rem;
+}
+
+.pg-editor-actions button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.pg-editor-actions button:disabled:hover {
+  background: var(--docent-color-surface);
+}
+
+/* StackBlitz examples */
+
+.pg .example-links h2 {
+  margin: 0.5rem 0 0.35rem;
+}
+
+.pg .example-links ul {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr));
+}
+
+.pg .example-links a {
+  justify-content: flex-start;
+  white-space: nowrap;
+  gap: 0.65rem;
+}
+
+.pg .example-links a::after {
+  content: none;
+}
+
+.pg .example-links a svg:first-child {
+  flex: none;
+  color: var(--docent-color-muted);
+}
+
+.pg .example-links a:hover svg:first-child {
+  color: var(--docent-color-accent);
+}
+
+.pg .example-links .pg-ext {
+  margin-inline-start: auto;
+  color: var(--docent-color-muted);
+}
+
+/* Scrolling areas and fields inside the stage sit on a solid surface. */
+.pg-stage .ledger,
+.pg-stage .scroller-outer {
+  background: var(--docent-color-surface);
+}
+
+.pg-stage > .play-panel > label,
+.pg-stage > .play-panel .cluster > label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.92rem;
+  font-weight: 550;
+}
+
+.pg-stage > .play-panel > p {
+  margin: 0.6rem 0 0.75rem;
+  color: var(--docent-color-muted);
+  font-size: 0.9rem;
+}

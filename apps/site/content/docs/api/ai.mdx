@@ -1,0 +1,100 @@
+---
+title: "@drawerhq/docent-ai"
+description: "Every public export of the screen-context helper."
+---
+
+This page lists every public export of `@drawerhq/docent-ai`, taken from the built declaration files.
+
+Import these from `@drawerhq/docent-ai`.
+
+## ScreenControl
+
+```ts
+export interface ScreenControl {
+  readonly id: string;
+  readonly n: number;
+  readonly title: string;
+  readonly summary: string;
+  readonly description?: string;
+  readonly state: "visible" | "offscreen";
+  readonly count: number;
+  /** Title of the parent entry, when the control has one. */
+  readonly group: string | null;
+}
+```
+
+One tagged control, described only with registry text.
+
+## ScreenContext
+
+```ts
+export interface ScreenContext {
+  readonly route: string | null;
+  readonly scope: {
+    readonly kind: "page" | "dialog" | "popover";
+    readonly modal: boolean;
+    readonly label: string | null;
+  };
+  readonly controls: readonly ScreenControl[];
+  readonly articles: readonly {
+    readonly id: string;
+    readonly title: string;
+    readonly summary: string;
+  }[];
+}
+```
+
+What a host assistant is allowed to know about the current screen.
+
+## ScreenContextOptions
+
+```ts
+export interface ScreenContextOptions {
+  readonly snapshot: WatchSnapshot;
+  readonly lookup: (id: string) => HelpEntry | undefined;
+  readonly articles?: readonly HelpArticle[];
+  readonly pathname?: string;
+  /** Include controls that are scrolled out of view. Defaults to true. */
+  readonly includeOffscreen?: boolean;
+}
+```
+
+## PromptTextOptions
+
+```ts
+export interface PromptTextOptions {
+  /** How many controls to include. Defaults to 100. */
+  readonly maxControls?: number;
+}
+```
+
+## getScreenContext
+
+```ts
+export declare function getScreenContext(options: ScreenContextOptions): ScreenContext;
+```
+
+Builds screen context from a watcher snapshot.
+Text comes only from registry entries, articles, and the scope label.
+
+## toPromptText
+
+```ts
+export declare function toPromptText(context: ScreenContext, options?: PromptTextOptions): string;
+```
+
+Compact Markdown a host can pass to its own assistant.
+
+## highlightById
+
+```ts
+export declare function highlightById(help: {
+  readonly selectTopic?: (id: string) => void;
+  readonly store?: HelpStore;
+}, id: string): boolean;
+```
+
+Opens help and selects the topic with this id.
+Returns false when `id` is empty.
+Calls `selectTopic` when the help object has one, so `select-topic` fires.
+Otherwise sets the highlight on `store`.

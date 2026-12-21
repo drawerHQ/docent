@@ -1,0 +1,18 @@
+---
+title: Hotkeys
+description: You move through the help index with the keyboard. Nothing opens help on its own.
+---
+
+You move through the help index with the keyboard. Nothing opens help on its own. The help button is in the tab order.
+
+The tab list (“On this page” and “Guides”) uses the arrow keys. Left and Right follow the writing direction: Right moves toward the next tab when the direction is left to right, and toward the previous tab when it is right to left. Up and Down move between the two tabs as well.
+
+Inside the index, Arrow Up and Arrow Down move the row cursor. Home and End jump to the ends. Enter on a row selects the topic and highlights the control. It does not move focus to the control. Tab to the row's “Go to control” button, the arrow at the end of the row, then Enter moves focus.
+
+The guides search list uses Arrow Up, Arrow Down, Home, and End. Enter opens the highlighted result.
+
+Escape closes help, unless the event is already `defaultPrevented`, or focus is inside a menu, listbox, modal dialog, or combobox popup. Escape is also left alone when Alt, Ctrl, or Meta is held.
+
+On a floating panel, the Move button cycles the corners in this order: bottom-end, bottom-start, top-end, top-start. It is a click, not a key chord. On a sheet, the handle toggles full and half.
+
+docent does not bind a key on `window` to open the panel. Your app's own shortcuts are unchanged.

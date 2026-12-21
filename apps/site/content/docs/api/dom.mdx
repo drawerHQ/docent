@@ -1,0 +1,113 @@
+---
+title: "@drawerhq/docent-dom"
+description: "Every public export of the custom-element adapter."
+---
+
+This page lists every public export of `@drawerhq/docent-dom`, taken from the built declaration files.
+
+Import these from `@drawerhq/docent-dom`.
+
+## defineElements
+
+```ts
+export declare function defineElements(help: Help, options?: DefineElementsOptions): void;
+```
+
+Registers the four elements for one help instance.
+
+## createHelp
+
+```ts
+export declare function createHelp(options: CreateHelpOptions): Help;
+```
+
+## CreateHelpOptions
+
+```ts
+interface CreateHelpOptions {
+  content: HelpRegistry | HelpContentProvider;
+  articles?: readonly HelpArticle[];
+  adapter?: HelpAdapter;
+  locale?: string;
+  messages?: Partial<Messages>;
+  initial?: Partial<HelpState>;
+  prefetch?: "idle" | "hover" | "none";
+  orderOptions?: {
+    rowPx?: number;
+    globalPrefix?: string;
+  };
+  /** Overrides `textDirection(locale)` on every docent root. */
+  dir?: "ltr" | "rtl";
+  /** When false, help does not add `aria-describedby` on focused controls. */
+  describe?: boolean;
+  /**
+   * Draws the icon an entry names with `icon`, shown in its panel row.
+   * Called once per row and icon name. Return null to show no icon.
+   */
+  icon?: (name: string) => Node | null;
+}
+```
+
+## DefineElementsOptions
+
+```ts
+interface DefineElementsOptions {
+  /**
+   * Element prefix. `docent` registers `<docent-button>` and the rest.
+   * @experimental
+   */
+  prefix?: string;
+}
+```
+
+## Help
+
+```ts
+interface Help {
+  /** @experimental */
+  store: HelpStore;
+  open: () => void;
+  close: () => void;
+  toggle: () => void;
+  selectTopic: (id: string) => void;
+  openArticle: (id: string | null) => void;
+  /** Sets the panel mode. A later resize no longer changes it. */
+  setMode: (mode: HelpState["mode"]) => void;
+  /** Latest watcher snapshot. Null before help mode has loaded and scanned. */
+  getScreenSnapshot: () => WatchSnapshot | null;
+  destroy: () => void;
+}
+```
+
+Value returned by `createHelp()`.
+
+## HelpAdapter
+
+```ts
+interface HelpAdapter {
+  pathname?: string;
+  navigate?: (href: string) => void;
+  /**
+   * Calls `onRouteChange` after each in-app navigation and returns an
+   * unsubscribe. Routers that use `pushState` fire no `popstate`, so the
+   * pathname is re-read only through this. The router adapters implement it.
+   */
+  subscribe?: (onRouteChange: () => void) => () => void;
+  isVisible?: (item: HelpEntry | HelpArticle, context: HelpVisibilityContext) => boolean;
+  onEvent?: (name: string, props: Readonly<Record<string, string | number>>) => void;
+  onOpenChange?: (open: boolean) => void;
+}
+```
+
+Host integration. The UI calls these; it never imports the app's router.
+
+## HelpVisibilityContext
+
+```ts
+interface HelpVisibilityContext {
+  pathname: string;
+  scope: WatchSnapshot["scope"]["active"] | null;
+}
+```
+
+Where the app is, and which scope help is drawing.

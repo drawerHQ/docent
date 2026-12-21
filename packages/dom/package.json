@@ -1,0 +1,54 @@
+{
+  "name": "@drawerhq/docent-dom",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Framework-free custom elements that show docent help for the current screen.",
+  "keywords": [
+    "help",
+    "dom",
+    "web-components",
+    "in-app-help"
+  ],
+  "homepage": "https://docent.drawer.sh",
+  "bugs": {
+    "url": "https://github.com/drawerHQ/docent/issues"
+  },
+  "license": "Apache-2.0",
+  "author": "drawer.sh",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/drawerHQ/docent.git",
+    "directory": "packages/dom"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "type": "module",
+  "sideEffects": false,
+  "engines": {
+    "node": ">=22"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsdown",
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "dependencies": {
+    "@drawerhq/docent-core": "workspace:*"
+  },
+  "devDependencies": {
+    "tsdown": "catalog:",
+    "typescript": "catalog:"
+  }
+}

@@ -1,0 +1,9 @@
+---
+const id = "dynamic";
+void id;
+const element = { dataset: { help: "" } };
+element.dataset.help = "projects.create";
+---
+<button type="button" data-help="projects.create">Create</button>
+<button type="button" data-help={id}>Dynamic</button>
+<button type="button" data-help={"projects.export"}>Export</button>

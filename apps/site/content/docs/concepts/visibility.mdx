@@ -1,0 +1,16 @@
+---
+title: Rendered, visible, and relevant
+description: Help lists controls that are on the current screen, and it only badges the ones you can see.
+---
+
+A tagged element is in one of three states.
+
+**Hidden.** `checkVisibility` fails, the box has zero size, or a non-scrolling ancestor clips it away. Hidden controls stay out of the index and get no badge.
+
+**Offscreen.** The clipped rectangle sits outside a scrolling ancestor or outside the viewport. The index still lists the topic. There is no badge until it scrolls into view.
+
+**Visible.** The clipped rectangle intersects the viewport. The index lists it and a badge is drawn.
+
+Relevant means the control belongs to the active scope: the page, or the dialog or drawer that is open. Controls outside that scope are not listed, even when they are visible in the layout. See [scopes](/docs/concepts/scopes).
+
+`adapter.isVisible` can hide an entry or an article for the current pathname and scope. The default includes what the scan found.

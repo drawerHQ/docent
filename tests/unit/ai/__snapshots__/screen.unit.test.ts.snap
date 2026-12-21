@@ -1,0 +1,18 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`getScreenContext > toPromptText is stable and honours maxControls 1`] = `
+"Route: /invoices
+Scope: dialog modal "Invoice dialog"
+
+Controls:
+1. billing.export — Export (visible, count 1) [Billing]
+   Download the invoice.
+   Writes a PDF of the current invoice.
+2. billing.save — Save (visible, count 1) [Billing]
+   Save the invoice.
+3. billing.notes — Notes (offscreen, count 2)
+   Invoice notes.
+
+Articles:
+- invoices.guide — Invoices — How invoicing works."
+`;

@@ -1,0 +1,227 @@
+:root {
+  --app-bg: #fafafa;
+  --app-surface: #ffffff;
+  --app-text: #18181b;
+  --app-muted: #5f6370;
+  --app-line: #e4e4e7;
+  --app-control: #8a8a8a;
+  --app-hover: #f4f4f5;
+  color-scheme: light;
+  color: var(--app-text);
+  background: var(--app-bg);
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  line-height: 1.5;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --app-bg: #141416;
+    --app-surface: #1c1c1e;
+    --app-text: #f2f2f2;
+    --app-muted: #b0b0b0;
+    --app-line: #333336;
+    --app-control: #6e6e70;
+    --app-hover: #2a2a2d;
+    color-scheme: dark;
+  }
+}
+
+body {
+  margin: 0;
+}
+
+docent-panel {
+  display: block;
+}
+
+/* Your layout decides where the docked panel goes. Here it is a column on the
+   right, so the controls and the index are on screen together. */
+@media (min-width: 640px) {
+  [data-docent-part="panel"][data-docent-mode="docked"] {
+    position: fixed;
+    inset-block: 0;
+    inset-inline-end: 0;
+    inline-size: var(--docent-panel-width);
+    overflow: auto;
+  }
+
+  body:has([data-docent-part="panel"][data-docent-mode="docked"]) {
+    padding-inline-end: var(--docent-panel-width);
+  }
+}
+
+.slips-main {
+  box-sizing: border-box;
+  max-width: 44rem;
+  margin-inline: auto;
+  padding: 32px 24px 48px;
+}
+
+.slips-main > header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  padding-block-end: 20px;
+  margin-block-end: 24px;
+  border-block-end: 1px solid var(--app-line);
+}
+
+.slips-main h1 {
+  margin: 0 8px 0 0;
+  font-size: 1.35rem;
+  letter-spacing: -0.02em;
+}
+
+.slips-main nav {
+  display: flex;
+  gap: 4px;
+  margin-inline-end: auto;
+}
+
+.slips-main nav a {
+  padding: 5px 10px;
+  border-radius: 8px;
+  color: var(--app-muted);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.slips-main nav a:hover {
+  color: var(--app-text);
+  background: var(--app-hover);
+}
+
+.slips-main nav a[aria-current="page"] {
+  color: var(--app-text);
+  background: var(--app-hover);
+  font-weight: 600;
+}
+
+.slips-main label {
+  display: grid;
+  gap: 6px;
+  margin-block: 0 16px;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.slips-main label:has(input[type="checkbox"]) {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 400;
+}
+
+.slips-main :is(button:not([data-docent-part]), select, input) {
+  font: inherit;
+  color: inherit;
+}
+
+.slips-main
+  :is(button:not([data-docent-part]), select, input:not([type="checkbox"])) {
+  box-sizing: border-box;
+  min-height: 36px;
+  border: 1px solid var(--app-control);
+  border-radius: 8px;
+  background: var(--app-surface);
+}
+
+.slips-main button:not([data-docent-part]) {
+  padding: 6px 14px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.slips-main button:not([data-docent-part]):hover {
+  background: var(--app-hover);
+}
+
+.slips-main :is(input:not([type="checkbox"]), select) {
+  padding: 6px 10px;
+  font-weight: 400;
+}
+
+.slips-main input[type="checkbox"] {
+  inline-size: 18px;
+  block-size: 18px;
+  margin: 0;
+}
+
+.slips-main :focus-visible {
+  outline: 2px solid var(--docent-color-highlight, #0b57d0);
+  outline-offset: 2px;
+}
+
+.slips-list {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.slips-list[data-density="comfortable"] {
+  gap: 10px;
+}
+
+.slips-list[data-density="compact"] {
+  gap: 4px;
+}
+
+.slips-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 12px 12px 16px;
+  border: 1px solid var(--app-line);
+  border-radius: 10px;
+  background: var(--app-surface);
+}
+
+.slips-list[data-density="compact"] li {
+  padding-block: 6px;
+}
+
+.slips-list p {
+  margin: 0;
+}
+
+.slips-main .slips-list button {
+  min-height: 30px;
+  padding: 3px 12px;
+  font-size: 0.9rem;
+}
+
+.slips-main main > p {
+  color: var(--app-muted);
+}
+
+dialog {
+  box-sizing: border-box;
+  width: min(24rem, calc(100vw - 32px));
+  padding: 24px;
+  color: inherit;
+  background: var(--app-surface);
+  border: 1px solid var(--app-line);
+  border-radius: 14px;
+  box-shadow: 0 16px 48px rgb(0 0 0 / 20%);
+}
+
+dialog h2 {
+  margin: 0 0 16px;
+  font-size: 1.15rem;
+}
+
+dialog p {
+  margin: 0 0 16px;
+  color: var(--app-muted);
+}
+
+dialog select {
+  width: 100%;
+}
+
+dialog::backdrop {
+  background: rgb(0 0 0 / 40%);
+}

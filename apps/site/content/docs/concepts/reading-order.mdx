@@ -1,0 +1,12 @@
+---
+title: Reading order
+description: Badge numbers follow the order a keyboard user meets the controls, with global controls folded last.
+---
+
+The scan walks the active scope in DOM order, then lays the rows out by visual position. `orderOptions.rowPx` is the row height used to decide that two controls sit on the same line. The default keeps controls that share a toolbar in one row, left to right in left-to-right pages.
+
+Controls marked `data-help-global`, and ids that start with `global.` (`orderOptions.globalPrefix`, which defaults to `"global."`), fold together after the page controls. The group starts collapsed. Its title comes from the messages (`group.global` is “Header and global controls”). Give them no `parent`. A parent would pull the rest of the page into that fold.
+
+Every listed topic has a number, starting at 1. An offscreen topic keeps its number and has no badge. Hidden controls are skipped.
+
+The “Go to control” action moves focus to the element. Selecting the row highlights it and does not move focus by itself. See [hotkeys](/docs/ui/hotkeys).

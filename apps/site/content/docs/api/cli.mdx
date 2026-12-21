@@ -1,0 +1,44 @@
+---
+title: "@drawerhq/docent-cli"
+description: "Playwright helpers for diagnosing a page."
+---
+
+This page lists every public export of `@drawerhq/docent-cli`, taken from the built declaration files.
+
+Import these from `@drawerhq/docent-cli/playwright`.
+
+## expectNoMissing
+
+```ts
+export declare function expectNoMissing(result: DiagnoseResult): void;
+```
+
+## DocentPage
+
+```ts
+export interface DocentPage {
+  url(): string;
+  addScriptTag(options: {
+    path: string;
+  }): Promise<unknown>;
+  evaluate<R>(pageFunction: (payload: PagePayload) => R, arg: PagePayload): Promise<R>;
+}
+```
+
+## DiagnoseTarget
+
+```ts
+export interface DiagnoseTarget {
+  readonly registry: Record<string, unknown> | string;
+  readonly articles?: readonly HelpArticle[] | string;
+  readonly pathname?: string;
+}
+```
+
+## docentDiagnose
+
+```ts
+export declare function docentDiagnose(page: DocentPage, options: DiagnoseTarget): Promise<DiagnoseResult>;
+```
+
+Injects the core IIFE when needed and returns a read-only diagnose result.

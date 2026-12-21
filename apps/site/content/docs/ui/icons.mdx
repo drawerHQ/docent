@@ -1,0 +1,92 @@
+---
+title: Row icons
+description: An entry names an icon with icon, and your app draws it in that entry's panel row.
+---
+
+An entry can name an icon. The panel shows it in that entry's row, between the number and the title. docent ships no icon set and never resolves the name itself: you pass a function that draws it, so the panel uses the same icons as the rest of your app.
+
+Name the icon in the registry:
+
+```ts id="icon-registry"
+import { defineHelp } from "@drawerhq/docent-core";
+
+export const registry = defineHelp({
+  "projects.create": {
+    title: "Create project",
+    summary: "Add a project to this workspace.",
+    icon: "folder-plus",
+  },
+});
+```
+
+`icon` is a string. `defineHelp` reports any other type as `invalid-shape`.
+
+## React
+
+Pass `icon` to `HelpProvider`. It gets the name and returns a React node, or `null` for no icon.
+
+```tsx id="icon-react"
+import { HelpPanel, HelpProvider } from "@drawerhq/docent-react";
+import type { ReactElement, ReactNode } from "react";
+
+const icons: Record<string, ReactNode> = {
+  "folder-plus": (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+      <path d="M3 7h6l2 2h10v10H3z M12 12v5 M9.5 14.5h5" />
+    </svg>
+  ),
+};
+
+export function App({
+  registry,
+}: {
+  registry: Parameters<typeof HelpProvider>[0]["content"];
+}): ReactElement {
+  return (
+    <HelpProvider content={registry} icon={(name) => icons[name] ?? null}>
+      <HelpPanel />
+    </HelpProvider>
+  );
+}
+```
+
+## DOM, Vue, and Svelte
+
+Pass `icon` to `createHelp`, `createDocent`, or `setDocent`. It gets the name and returns a DOM node, or `null`. The panel calls it once for each row and keeps the node until the row's icon name changes, so return a new node on every call.
+
+```ts id="icon-dom"
+import { defineHelp } from "@drawerhq/docent-core";
+import { createHelp } from "@drawerhq/docent-dom";
+
+const paths: Record<string, string> = {
+  "folder-plus": "M3 7h6l2 2h10v10H3z M12 12v5 M9.5 14.5h5",
+};
+
+export const help = createHelp({
+  content: defineHelp({
+    "projects.create": {
+      title: "Create project",
+      summary: "Add a project to this workspace.",
+      icon: "folder-plus",
+    },
+  }),
+  icon: (name) => {
+    const d = paths[name];
+    if (!d) return null;
+    const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    svg.setAttribute("viewBox", "0 0 24 24");
+    svg.setAttribute("fill", "none");
+    svg.setAttribute("stroke", "currentColor");
+    const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+    path.setAttribute("d", d);
+    svg.append(path);
+    return svg;
+  },
+});
+```
+
+## What the panel renders
+
+The icon sits in `[data-docent-part="row-icon"]`, inside the row button, with `aria-hidden="true"`. The row's accessible name stays the number and the title. With no `icon` function, or when it returns `null`, the row has no icon and keeps its usual layout.
+
+The theme sizes the icon to 18px, colours it with `--docent-color-muted`, and moves the summary along so it lines up with the title. An empty icon slot is hidden. Restyle it with `[data-docent-part="row-icon"]`.

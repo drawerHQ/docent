@@ -1,0 +1,730 @@
+---
+title: "@drawerhq/docent-core"
+description: "Every public export of the engine, with the signature from the built types."
+---
+
+This page lists every public export of `@drawerhq/docent-core`, taken from the built declaration files.
+
+Import these from `@drawerhq/docent-core`. `@drawerhq/docent-core/iife` publishes the same types.
+
+## routeMatches
+
+```ts
+export declare function routeMatches(pattern: string, pathname: string): boolean;
+```
+
+True when `pathname` matches a route pattern, segment by segment.
+
+## searchHelp
+
+```ts
+export declare function searchHelp(query: string, scope: {
+  readonly articles: readonly HelpArticle[];
+  readonly entries?: readonly HelpEntry[];
+  readonly pathname: string;
+  readonly onScreenIds?: readonly string[];
+}): SearchResult[];
+```
+
+`@experimental`
+
+Searches articles and entries. An empty query lists articles by route rank.
+
+## articlesForRoute
+
+```ts
+export declare function articlesForRoute(articles: readonly HelpArticle[], pathname: string): HelpArticle[];
+```
+
+Articles at the best route rank when that rank is written for this page or area.
+
+## groupArticles
+
+```ts
+export declare function groupArticles(articles: readonly HelpArticle[], t: (key: string, params?: Readonly<Record<string, string | number>>) => string): {
+  group: string;
+  items: {
+    article: HelpArticle;
+    label: string;
+  }[];
+}[];
+```
+
+`@experimental`
+
+Groups articles by `group`, using the default label when `group` is missing.
+
+## registerControl
+
+```ts
+export declare function registerControl(opts: RegisteredControl): () => void;
+```
+
+Registers a canvas or map control that is not represented by a tagged DOM node.
+
+## scanControls
+
+```ts
+export declare function scanControls(root?: Element | ShadowRoot | Document | null, options?: ScanOptions): ScanResult;
+```
+
+`@experimental`
+
+Scans tagged and registered controls once under `root`.
+
+## HelpValidationError
+
+```ts
+export declare class HelpValidationError extends Error {
+  readonly issues: readonly HelpIssue[];
+  constructor(issues: readonly HelpIssue[]);
+}
+```
+
+Thrown when help content has validation errors. `issues` lists every error.
+
+## defineHelp
+
+```ts
+export declare function defineHelp(record: Record<string, HelpEntryInput>, options?: {
+  readonly locale?: string;
+  readonly idPattern?: RegExp;
+}): HelpRegistry;
+```
+
+Builds a frozen registry from a record keyed by help id.
+
+## validateHelp
+
+```ts
+export declare function validateHelp(record: unknown, options?: {
+  readonly locale?: string;
+  readonly idPattern?: RegExp;
+}): HelpIssue[];
+```
+
+Checks a help record and returns every issue without throwing.
+
+## parseHelpJSON
+
+```ts
+export declare function parseHelpJSON(value: unknown, options?: {
+  readonly locale?: string;
+  readonly idPattern?: RegExp;
+}): HelpRegistry;
+```
+
+Builds a registry from JSON.parse output or another unknown value.
+
+## diagnose
+
+```ts
+export declare function diagnose(options: DiagnoseOptions): DiagnoseResult;
+```
+
+Runtime help health report for the current document (read-only, JSON-safe).
+
+## defaultMessages
+
+```ts
+export declare const defaultMessages: Messages;
+```
+
+English catalogue. Every visible UI string uses one of these keys.
+Pass partial overrides through `messages`. A count stays inside one
+string (`\{count\}`), not a separate plural form.
+
+## createMessages
+
+```ts
+export declare function createMessages(overrides?: Partial<Messages>, onMissing?: (key: string) => void): (key: string, params?: Readonly<Record<string, string | number>>) => string;
+```
+
+Returns a translator. `onMissing` reports each unknown key once.
+
+## textDirection
+
+```ts
+export declare function textDirection(locale: string): "ltr" | "rtl";
+```
+
+Text direction for a locale: Intl when it knows, otherwise a small RTL list.
+
+## createShellMessages
+
+```ts
+export declare function createShellMessages(overrides?: {
+  readonly "panel.title"?: string;
+  readonly "helpLink.default"?: string;
+}): (key: string, params?: Readonly<Record<string, string | number>>) => string;
+```
+
+Labels the always-loaded button and link can show before help mode loads.
+The rest of the catalogue stays in `defaultMessages`.
+
+## createLocalProvider
+
+```ts
+export declare function createLocalProvider(registries: readonly HelpRegistry[], options?: {
+  readonly defaultLocale?: string;
+}): HelpContentProvider;
+```
+
+Serves one registry per locale, falling back by language then default locale.
+
+## createRemoteProvider
+
+```ts
+export declare function createRemoteProvider(options: {
+  readonly load: () => Promise<unknown>;
+  readonly fallback: HelpContentProvider;
+  readonly ttlMs?: number;
+  readonly cache?: HelpCache;
+}): RemoteHelpProvider;
+```
+
+Loads remote help through the host, overriding fallback entries per id.
+
+## resolveEntry
+
+```ts
+export declare function resolveEntry(provider: HelpContentProvider, id: string, locale?: string): {
+  entry: HelpEntry | undefined;
+  requestedId: string;
+  replaced: boolean;
+};
+```
+
+Follows `replacedBy` and returns the entry whose text the UI should show.
+
+## deprecationIssues
+
+```ts
+export declare function deprecationIssues(registry: HelpRegistry, taggedIds: Iterable<string>): HelpIssue[];
+```
+
+Warns for each tagged id whose entry is deprecated.
+
+## staleEntries
+
+```ts
+export declare function staleEntries(registry: HelpRegistry, appVersion: string): HelpEntry[];
+```
+
+`@experimental`
+
+Entries whose `since` is missing, unparseable, or older than `appVersion`.
+
+## safeHref
+
+```ts
+export declare function safeHref(raw: string): {
+  href: string;
+  external: boolean;
+} | null;
+```
+
+Allows http(s) and relative URLs. Rejects other schemes, control
+characters, any raw backslash (URL parsing turns `\\` into `/`), and a
+destination whose HTML character references decode into one of those.
+A link is internal only when it stays on the base origin for both an
+https and an http base. Anything that can resolve to another host is
+external.
+
+## createWatcher
+
+```ts
+export declare function createWatcher(options: WatcherOptions): Watcher;
+```
+
+`@experimental`
+
+Watches the DOM and emits index snapshots when the change key moves.
+
+## BadgePlacement
+
+```ts
+interface BadgePlacement {
+  id: string;
+  n: number;
+  x: number;
+  y: number;
+  corner: "top-start" | "top-end" | "bottom-start" | "bottom-end" | "inside";
+  crowded: boolean;
+}
+```
+
+`@experimental`
+
+## ControlInstance
+
+```ts
+interface ControlInstance {
+  id: string;
+  element: Element;
+  rect: Rect;
+  clip: Rect | null;
+  state: InstanceState;
+  virtualized: boolean;
+  global: boolean;
+  registered: boolean;
+}
+```
+
+`@experimental`
+
+## ControlTopic
+
+```ts
+type ControlTopic = Extract<IndexRow, {
+  kind: "topic";
+}>;
+```
+
+`@experimental`
+
+A help topic row in the index (`kind: "topic"`).
+
+## DiagnoseOptions
+
+```ts
+interface DiagnoseOptions {
+  doc?: Document;
+  lookup: (id: string) => HelpEntry | undefined;
+  registry?: HelpRegistry;
+  tracker?: ScopeTracker;
+  scan?: ScanOptions;
+}
+```
+
+## DiagnoseResult
+
+```ts
+interface DiagnoseResult {
+  scope: {
+    kind: HelpScope["kind"];
+    reason: HelpScope["reason"];
+    label: string | null;
+  };
+  counts: {
+    topics: number;
+    instances: number;
+    visible: number;
+    offscreen: number;
+    hidden: number;
+  };
+  missing: {
+    id: string;
+    count: number;
+  }[];
+  repeated: {
+    id: string;
+    count: number;
+  }[];
+  notRendered: string[];
+  deprecatedInUse: HelpIssue[];
+  issues: HelpIssue[];
+}
+```
+
+Result of a runtime help diagnosis.
+
+## HelpArticle
+
+```ts
+interface HelpArticle {
+  id: string;
+  title: string;
+  summary: string;
+  /** Icon name for the UI. Core never resolves it. */
+  icon?: string;
+  /** Sidebar section. Defaults from messages ("General"). */
+  group?: string;
+  /** Route patterns matched against the pathname. */
+  routes?: string[];
+  body: HelpBlock[];
+  link?: {
+    label: string;
+    href: string;
+  };
+}
+```
+
+A long-form guide linked from help entries and routes.
+
+## HelpBlock
+
+```ts
+type HelpBlock = string | {
+  heading: string;
+} | {
+  list: string[];
+} | {
+  steps: string[];
+};
+```
+
+A block of an article body.
+
+## HelpCache
+
+```ts
+interface HelpCache {
+  read(): Promise<unknown | undefined>;
+  write(value: unknown): Promise<void>;
+}
+```
+
+Host storage for the last good remote payload. Core never touches browser storage.
+
+## HelpContentProvider
+
+```ts
+interface HelpContentProvider {
+  get(id: string, locale?: string): HelpEntry | undefined;
+  /** Entries this provider can serve right now. Same shape as a registry. */
+  entries?(): HelpEntry[];
+}
+```
+
+Reads one help entry, following the locale fallback chain.
+
+## HelpEntry
+
+```ts
+interface HelpEntry {
+  id: string;
+  /** Shown in the index. */
+  title: string;
+  /** One or two lines. */
+  summary: string;
+  /** Longer text in the Markdown subset. */
+  description?: string;
+  /** Options of a closed menu, which are not in the DOM. */
+  items?: {
+    title: string;
+    summary: string;
+  }[];
+  /** An article id or a URL for extended help. */
+  article?: string;
+  /**
+   * Icon name for the panel row. Core never resolves it: the panel passes it
+   * to the app's `icon` option, which draws it.
+   */
+  icon?: string;
+  keywords?: string[];
+  /** Other help ids. */
+  related?: string[];
+  /** Defaults to "control" when omitted. */
+  level?: "screen" | "section" | "control";
+  /** Help id of the section or screen above this entry. */
+  parent?: string;
+  /** Team or module responsible for reviews. */
+  owner?: string;
+  /** App version the text was last checked against. */
+  since?: string;
+  deprecated?: boolean | {
+    replacedBy?: string;
+  };
+  /** Citation for authors. Never shown to users. */
+  source?: string;
+}
+```
+
+One help topic, keyed in the registry by `id`.
+
+## HelpEntryInput
+
+```ts
+type HelpEntryInput = Omit<HelpEntry, "id"> & {
+  id?: string;
+};
+```
+
+Author input before the record key is copied into `id`.
+
+## HelpIssue
+
+```ts
+interface HelpIssue {
+  severity: "error" | "warning";
+  /** Stable kebab-case code, for example "unknown-parent". */
+  code: string;
+  /** The entry or article this issue is about. */
+  id?: string;
+  /** Plain English. */
+  message: string;
+}
+```
+
+One validation or lifecycle finding.
+
+## HelpProviderStatus
+
+```ts
+type HelpProviderStatus = "idle" | "loading" | "ready" | "error";
+```
+
+Remote load lifecycle exposed to hosts.
+
+## HelpRegistry
+
+```ts
+interface HelpRegistry {
+  get(id: string): HelpEntry | undefined;
+  has(id: string): boolean;
+  ids(): string[];
+  entries(): HelpEntry[];
+  readonly locale: string;
+  readonly issues: readonly HelpIssue[];
+}
+```
+
+Frozen, validated help entries for one locale.
+
+## HelpScope
+
+```ts
+interface HelpScope {
+  key: number;
+  kind: "page" | "dialog" | "popover";
+  element: Element;
+  modal: boolean;
+  reason: "page" | "explicit" | "native" | "aria-modal" | "suppression" | "non-modal";
+  topLayer: boolean;
+  suppressed: boolean;
+  openedSeq: number;
+  label: string | null;
+}
+```
+
+Active layer the help UI is scoped to.
+
+## HelpState
+
+```ts
+interface HelpState {
+  open: boolean;
+  tab: "page" | "guides";
+  mode: "docked" | "floating" | "sheet";
+  showBadges: boolean;
+  highlightId: string | null;
+  highlightIndex: number;
+  articleId: string | null;
+  query: string;
+}
+```
+
+## HelpStore
+
+```ts
+interface HelpStore {
+  getState(): HelpState;
+  setState(partial: Partial<HelpState> | ((state: HelpState) => Partial<HelpState>)): void;
+  subscribe(listener: () => void): () => void;
+  open(): void;
+  close(): void;
+  toggle(): void;
+  setTab(tab: HelpState["tab"]): void;
+  setMode(mode: HelpState["mode"]): void;
+  toggleBadges(): void;
+  openArticle(id: string | null): void;
+  setQuery(query: string): void;
+  clearHighlight(): void;
+  selectTopic(row: ControlTopic): void;
+}
+```
+
+## IndexRow
+
+```ts
+type IndexRow = {
+  kind: "topic";
+  id: string;
+  n: number;
+  entry: HelpEntry | undefined;
+  missing: boolean;
+  instances: ControlInstance[];
+  primary: ControlInstance;
+  count: number;
+  virtualized: boolean;
+  global: boolean;
+  state: "visible" | "offscreen";
+  depth: number;
+  parentId: string | null;
+} | {
+  kind: "group";
+  id: string;
+  n: null;
+  entry: HelpEntry;
+  depth: number;
+  parentId: string | null;
+};
+```
+
+`@experimental`
+
+## InstanceState
+
+```ts
+type InstanceState = "visible" | "offscreen" | "hidden";
+```
+
+`@experimental`
+
+## MessageKey
+
+```ts
+type MessageKey = "panel.title" | "tab.onThisPage" | "tab.guides" | "search.placeholder" | "empty.page" | "empty.dialog" | "count.instances" | "count.rendered" | "announce.highlighted" | "group.default" | "group.overview" | "group.global" | "guides.back" | "guides.read" | "helpLink.default" | "search.elsewhere" | "badges.toggle" | "panel.close" | "panel.readOnlyInModal" | "panel.move" | "sheet.handle" | "row.goTo" | "row.missing" | "announce.scopeDialog" | "announce.scopePage" | "search.results";
+```
+
+Stable ids for the built-in UI strings.
+
+## Messages
+
+```ts
+type Messages = Record<MessageKey, string>;
+```
+
+English UI copy, overridden per key with `createMessages`.
+
+## Rect
+
+```ts
+interface Rect {
+  top: number;
+  left: number;
+  width: number;
+  height: number;
+}
+```
+
+`@experimental`
+
+Viewport rectangle in pixels.
+
+## RegisteredControl
+
+```ts
+interface RegisteredControl {
+  id: string;
+  element: Element;
+  getRect: () => Rect | null;
+}
+```
+
+## RemoteHelpProvider
+
+```ts
+interface RemoteHelpProvider extends HelpContentProvider {
+  entries(): HelpEntry[];
+  readonly status: HelpProviderStatus;
+  readonly lastError: Error | undefined;
+  ready(): Promise<void>;
+  refresh(): Promise<void>;
+  subscribe(listener: () => void): () => void;
+}
+```
+
+Remote help layered on a local provider, with refresh and change listeners.
+
+## ScanOptions
+
+```ts
+interface ScanOptions {
+  shadowDom?: boolean;
+  /**
+   * When `false`, reuse the document's cached open shadow hosts.
+   * Omitted or `true` walks the tree and refreshes that cache.
+   */
+  structureChanged?: boolean;
+}
+```
+
+`@experimental`
+
+## ScanResult
+
+```ts
+interface ScanResult {
+  instances: ControlInstance[];
+}
+```
+
+`@experimental`
+
+## ScopeState
+
+```ts
+interface ScopeState {
+  scopes: HelpScope[];
+  active: HelpScope;
+  roots: Element[];
+  /** Corroborating body signals. Recorded only; they never decide modality. */
+  debug: {
+    bodyPointerEventsNone: boolean;
+    bodyDataInert: boolean;
+  };
+}
+```
+
+`@experimental`
+
+## SearchResult
+
+```ts
+type SearchResult = {
+  kind: "article";
+  article: HelpArticle;
+  score: number;
+} | {
+  kind: "entry";
+  entry: HelpEntry;
+  score: number;
+};
+```
+
+`@experimental`
+
+One search hit, either an article or a help entry.
+
+## WatchSnapshot
+
+```ts
+interface WatchSnapshot {
+  scope: ScopeState;
+  rows: IndexRow[];
+  version: number;
+}
+```
+
+`@experimental`
+
+## Watcher
+
+```ts
+interface Watcher {
+  start(): void;
+  stop(): void;
+  refresh(): void;
+  current(): WatchSnapshot | null;
+}
+```
+
+`@experimental`
+
+## WatcherOptions
+
+```ts
+interface WatcherOptions {
+  doc?: Document;
+  tracker: ScopeTracker;
+  hosts?: HostManager;
+  scan?: ScanOptions;
+  order?: OrderOptions;
+  onChange: (snapshot: WatchSnapshot) => void;
+  measure?: boolean;
+}
+```
+
+`@experimental`

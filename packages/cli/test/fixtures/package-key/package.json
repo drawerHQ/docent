@@ -1,0 +1,14 @@
+{
+  "name": "package-key-fixture",
+  "private": true,
+  "docent": {
+    "registry": "help.json",
+    "include": [
+      "src/**/*.tsx"
+    ],
+    "exclude": [
+      "**/*.test.*",
+      "**/node_modules/**"
+    ]
+  }
+}

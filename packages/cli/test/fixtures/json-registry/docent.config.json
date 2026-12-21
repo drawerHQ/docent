@@ -1,0 +1,5 @@
+{
+  "registry": "help.json",
+  "include": ["src/**/*.tsx"],
+  "exclude": ["**/*.test.*", "**/node_modules/**"]
+}

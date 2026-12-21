@@ -1,0 +1,771 @@
+@import "@fontsource/patrick-hand/latin-400.css";
+@import "@fontsource-variable/caveat/index.css";
+
+.site-main:has(.audit) {
+  --audit-width: 78rem;
+  --audit-gutter: clamp(16px, 4vw, 80px);
+  max-inline-size: none;
+  padding: 0;
+}
+.audit {
+  --ink: var(--docent-color-text);
+  --muted: var(--docent-color-muted);
+  --line: var(--docent-color-line);
+  --paper: var(--docent-color-surface);
+  --green: var(--docent-color-accent);
+  --pin: light-dark(#bb3826, #ff9982);
+  --wash: color-mix(in srgb, var(--pin) 8%, var(--paper));
+  font-size: 14px;
+}
+.audit-heading,
+.audit-heading a,
+.audit-tools,
+.audit-tools div,
+.audit-tools button,
+.audit-notes strong,
+.trip-nav,
+.trip-cover div,
+.trip-progress,
+.trip-tools,
+.trip-tools form,
+.trip-tools label,
+.trip button,
+.trip-list label,
+.trip-list > div {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.audit-heading {
+  min-height: 64px;
+  padding: 10px 2vw;
+  border-bottom: 1px solid var(--line);
+  gap: 20px;
+  flex-wrap: wrap;
+}
+.audit-heading h1 {
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  margin: 0;
+}
+.audit-heading a {
+  color: var(--green);
+  gap: 4px;
+}
+.audit-tools {
+  margin-left: auto;
+}
+.audit-tools div {
+  gap: 2px;
+  padding-left: 10px;
+  border-left: 1px solid var(--line);
+}
+.audit-tools button {
+  padding: 9px;
+  border: 0;
+  background: none;
+  border-radius: 8px;
+}
+.audit-tools button[aria-pressed="true"] {
+  color: var(--pin);
+  background: var(--wash);
+}
+.audit-tools output {
+  min-width: 48px;
+  text-align: center;
+}
+.audit-tools button:disabled {
+  opacity: 0.4;
+}
+.audit-board {
+  isolation: isolate;
+  --paper: light-dark(#fffdf6, #212325);
+  --ink: light-dark(#31333a, #f3efe3);
+  --muted: light-dark(#575a61, #cecac1);
+  --line: color-mix(in srgb, var(--ink) 48%, transparent);
+  --green: light-dark(#274f93, #9fbff9);
+  --wash: light-dark(#ffed9f, #60502d);
+  --hand: "Patrick Hand", cursive;
+  --marker: "Caveat Variable", cursive;
+  --docent-font-family: var(--hand);
+  --docent-color-text: var(--ink);
+  --docent-color-muted: var(--muted);
+  --docent-color-accent: var(--green);
+  --docent-color-accent-soft: color-mix(
+    in srgb,
+    var(--green) 10%,
+    var(--paper)
+  );
+  --docent-color-surface: var(--paper);
+  --docent-color-hover: color-mix(in srgb, var(--ink) 7%, var(--paper));
+  --site-subtle: light-dark(#f5f1e7, #171a1c);
+  --hatch: repeating-linear-gradient(
+    115deg,
+    transparent 0 4px,
+    color-mix(in srgb, currentColor 22%, transparent) 4px 5px,
+    transparent 5px 6px
+  );
+  font: 17px / 1.25 var(--hand);
+  color: var(--ink);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(24px, 4dvh, 48px);
+  padding: clamp(32px, 5dvh, 64px) var(--audit-gutter) 24px;
+  min-height: 100dvh;
+  background:
+    radial-gradient(
+      circle,
+      color-mix(in srgb, var(--muted) 23%, transparent) 0.9px,
+      transparent 1px
+    )
+    center / 18px 18px,
+    var(--site-subtle);
+}
+/* The dotted workspace spans the page. Keep the sketch and its notes aligned. */
+.audit-window,
+.audit-notes {
+  width: min(100%, var(--audit-width));
+}
+.audit-window {
+  display: flex;
+  height: clamp(620px, 77dvh, 960px);
+  overflow: hidden;
+  background: var(--paper);
+  border-radius: 5px 11px 5px 9px / 11px 7px 14px 4px;
+  box-shadow: 3px 4px 0 var(--line);
+  border: 2px solid var(--ink);
+}
+.audit-window [data-docent-mode="docked"] {
+  position: relative;
+  block-size: 100%;
+  inline-size: clamp(310px, 26vw, 420px);
+}
+.audit-screen {
+  flex: 1;
+  min-width: 0;
+  overflow: auto;
+  scrollbar-width: thin;
+  container-type: inline-size;
+}
+.audit-screen[data-pan="true"] {
+  cursor: grab;
+  user-select: none;
+}
+.audit-screen[data-pan="true"]:active {
+  cursor: grabbing;
+}
+.audit-pointer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1001;
+  fill: none;
+  stroke: var(--pin);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.audit-pointer circle {
+  fill: var(--pin);
+  stroke: var(--paper);
+}
+.audit-pointer path {
+  filter: drop-shadow(0 1px var(--paper));
+}
+.audit-notes {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 8px;
+  flex: none;
+}
+.audit-notes p {
+  grid-column: 1 / -1;
+  margin: 0;
+  text-align: center;
+  line-height: 1.25;
+  padding: 5px 12px;
+  min-height: calc(2.5em + 10px);
+  background: var(--site-subtle);
+}
+.audit-notes button {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  text-align: left;
+  padding: 9px 3px;
+  box-shadow: none;
+}
+.audit-notes strong {
+  justify-content: center;
+  font-weight: 650;
+}
+.audit-notes b {
+  display: grid;
+  place-content: center;
+  background: var(--wash);
+  color: var(--pin);
+  font: 700 18px var(--marker);
+  border: 1.6px solid currentColor;
+  width: 24px;
+  height: 24px;
+  border-radius: 47% 53% 41% 59% / 54% 48% 52% 46%;
+  flex: none;
+}
+.audit-notes button[aria-pressed="true"] {
+  border-color: var(--pin);
+  background: var(--wash);
+}
+.audit-notes button[aria-pressed="true"] b {
+  background: var(--pin);
+  color: var(--paper);
+}
+.trip {
+  font-size: 18px;
+  min-width: min(100%, 350px);
+}
+.audit-screen[data-pan="true"] .trip {
+  min-width: 100cqw;
+}
+.trip-nav {
+  height: 66px;
+  padding: 0 5%;
+  color: var(--muted);
+  border-bottom: 1px solid var(--line);
+  font-size: 16px;
+}
+.trip-nav strong {
+  color: var(--ink);
+  font-size: 17px;
+  letter-spacing: -0.03em;
+}
+.trip-nav > svg:first-child {
+  color: var(--green);
+}
+.trip-nav span {
+  margin-left: auto;
+}
+.trip button,
+.trip input:not([type="checkbox"]) {
+  font-size: 16px;
+  border-radius: 8px;
+  min-height: 38px;
+  white-space: nowrap;
+  border-color: var(--line);
+}
+.trip button {
+  justify-content: center;
+  gap: 6px;
+}
+.trip-content {
+  padding: clamp(15px, 4cqw, 40px) 5%;
+}
+.trip-cover {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 12px;
+  padding: clamp(20px, 4cqw, 45px) 5%;
+  color: var(--ink);
+  background: transparent;
+}
+.trip-cover h2 {
+  margin: 0 0 6px;
+
+  line-height: 1.1;
+  letter-spacing: -0.045em;
+}
+.trip-cover div {
+  gap: 6px;
+  font-weight: 500;
+  font-size: 16px;
+}
+.trip-cover div svg:last-child {
+  margin-left: 10px;
+}
+.ridge {
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: min(66%, 520px);
+  height: 100%;
+  z-index: -1;
+}
+.trip-progress {
+  margin: 24px 0 16px;
+  gap: 14px;
+}
+.trip-progress strong {
+  font-size: 21px;
+  letter-spacing: -0.035em;
+  margin-right: auto;
+}
+.trip-progress span {
+  font-size: 15px;
+  color: var(--muted);
+}
+.trip-progress progress {
+  width: 21%;
+  height: 8px;
+  accent-color: var(--green);
+  border: 0;
+  border-radius: 10px;
+  overflow: hidden;
+}
+.trip-progress progress::-webkit-progress-bar {
+  background: var(--line);
+}
+.trip-progress progress::-webkit-progress-value {
+  background: var(--green);
+}
+.trip-tools {
+  justify-content: space-between;
+  gap: 28px;
+}
+.trip-tools label {
+  position: relative;
+  min-width: 0;
+  flex: 1;
+}
+.trip-tools label svg {
+  position: absolute;
+  left: 12px;
+  pointer-events: none;
+  color: var(--muted);
+}
+.trip-tools label input {
+  padding-left: 36px;
+}
+.trip-tools form {
+  min-width: 0;
+  flex: 1.3;
+  gap: 18px;
+}
+.trip-tools input {
+  width: 100%;
+  min-width: 0;
+}
+.trip-tools button[type="submit"] {
+  background: var(--hatch);
+  color: var(--green);
+  padding-inline: 14px;
+}
+.trip-list {
+  margin-top: 20px;
+  border: 1px solid var(--line);
+  border-radius: 3px 5px 6px 9px;
+}
+.trip-list > div,
+.trip-list label,
+.trip-list p {
+  padding: 12px 22px;
+}
+.trip-list > div {
+  background: var(--hatch);
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 650;
+  border-radius: 0;
+}
+.trip-list label {
+  border-top: 1px solid var(--line);
+  cursor: pointer;
+  gap: 14px;
+  overflow-wrap: anywhere;
+}
+.trip-list label:hover {
+  background: var(--site-subtle);
+}
+.trip-list input {
+  width: 17px;
+  height: 17px;
+  padding: 0;
+  accent-color: var(--green);
+  flex: none;
+}
+.trip-list input:checked + span {
+  color: var(--muted);
+  text-decoration: line-through;
+}
+.trip-list :is(small, div > span:last-child) {
+  margin-left: auto;
+  color: var(--muted);
+}
+.trip-list small {
+  font-size: 14px;
+  padding: 3px 9px;
+  background: transparent;
+}
+@container (max-width: 1210px) {
+  .audit-notes {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .audit-notes button {
+    padding: 6px;
+  }
+  .audit-window [data-audit-target] {
+    outline: 2px solid var(--pin);
+    outline-offset: 3px;
+    border-radius: 8px;
+  }
+  .audit-pointer {
+    display: none;
+  }
+}
+@container (min-width: 768px) {
+  .trip-content {
+    padding-block: clamp(14px, 2vh, 24px);
+  }
+  .trip-cover {
+    padding-block: clamp(12px, 2.2vh, 30px);
+  }
+  .trip-progress {
+    margin-block: 14px;
+  }
+
+  .trip-nav {
+    height: 54px;
+  }
+}
+@container (max-width: 767px) {
+  .audit-board {
+    min-height: auto;
+    gap: 24px;
+  }
+  .audit-window {
+    height: clamp(490px, 72dvh, 760px);
+  }
+  .audit-notes p {
+    min-height: calc(4.5em + 10px);
+    text-align: left;
+  }
+}
+@container (max-width: 600px) {
+  .trip-tools {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 14px;
+  }
+  .trip-nav {
+    font-size: 0;
+    gap: 4px;
+  }
+  .trip-nav > svg:not(:first-child) {
+    display: none;
+  }
+  .ridge {
+    width: 55%;
+  }
+  .trip-cover div {
+    font-size: 14px;
+  }
+  .trip-list label,
+  .trip-list > div {
+    padding-inline: 14px;
+  }
+}
+@container (max-width: 640px) {
+  .audit-heading {
+    padding: 12px;
+    gap: 8px;
+  }
+  .audit-heading a {
+    font-size: 13px;
+  }
+  .audit-tools div {
+    display: none;
+  }
+  .audit-notes {
+    grid-template-columns: repeat(2, 1fr);
+    padding-bottom: 0;
+    gap: 6px;
+  }
+  .audit-notes strong {
+    font-size: 14px;
+    gap: 5px;
+  }
+  .audit-notes button {
+    padding: 6px;
+  }
+  .site-main:has(.audit) {
+    --audit-gutter: 12px;
+  }
+  .audit-board {
+    padding-block: 24px;
+  }
+  .audit-notes p {
+    min-height: calc(6em + 10px);
+  }
+  .audit-notes strong {
+    justify-content: flex-start;
+  }
+}
+
+/* Keep the five numbered topics in view when the analysis is open. */
+@media (max-height: 950px) {
+  .audit-window [data-docent-mode="docked"] {
+    inline-size: clamp(364px, 28vw, 420px);
+  }
+  .audit-window [data-docent-mode="docked"] > header {
+    padding: 8px 16px;
+  }
+  .audit-window [data-docent-mode="docked"] [data-docent-part="group"] {
+    padding-block: 8px 2px;
+  }
+  .audit-window [data-docent-mode="docked"] [data-docent-part="topic"] {
+    padding-block: 0 5px;
+  }
+  .audit-window [data-docent-mode="docked"] [data-docent-part="row"] {
+    padding-block: 5px 2px;
+  }
+  .audit-window
+    [data-docent-mode="docked"]
+    [data-docent-part="topic"]
+    > [data-docent-part="row-summary"]:not([hidden]) {
+    margin-inline: 38px 2px;
+    font-size: 15px;
+  }
+}
+
+/* Sketch lines are separate from the controls' focus rings and hit areas. */
+.audit-board
+  :is(
+    .trip-cover,
+    .trip-list > div,
+    .audit-notes button,
+    .trip button,
+    .trip-tools label,
+    .trip-tools form
+  ) {
+  position: relative;
+  border-color: transparent;
+}
+.audit-board
+  :is(
+    .trip-cover,
+    .trip-list > div,
+    .audit-notes button,
+    .trip button,
+    .trip-tools label,
+    .trip-tools form
+  )::after {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  pointer-events: none;
+  background: currentColor;
+  mask: url("./frame.svg") center / 100% 100% no-repeat;
+}
+.audit-board .trip-tools form::after {
+  right: 125px;
+}
+.trip-tools button[type="submit"] {
+  width: 109px;
+  flex: none;
+}
+.audit-board .trip input:not([type="checkbox"]) {
+  border-color: transparent;
+  background: none;
+  font-family: var(--hand);
+}
+.trip-nav strong,
+.trip-progress strong,
+.trip-cover h2,
+.audit-notes strong,
+.audit-board [data-docent-part="panel"] > header h2 {
+  font-family: var(--marker);
+  font-weight: 700;
+  letter-spacing: 0;
+}
+.trip-nav strong,
+.trip-progress strong,
+.audit-board [data-docent-part="panel"] > header h2 {
+  font-size: 25px;
+}
+.trip-cover h2 {
+  font-size: clamp(28px, 5cqw, 46px);
+  transform: rotate(-1.5deg);
+  transform-origin: left;
+}
+.audit-notes strong {
+  font-size: clamp(17px, 1.5vw, 21px);
+  line-height: 1.1;
+  gap: 6px;
+}
+.audit-notes button[aria-pressed="true"] {
+  color: var(--pin);
+  background:
+    linear-gradient(
+      178deg,
+      transparent 10%,
+      var(--wash) 13% 85%,
+      transparent 89%
+    ),
+    var(--paper);
+}
+.audit-notes b {
+  background: transparent;
+}
+.trip-list label {
+  padding-block: 9px;
+}
+.trip-progress progress {
+  height: 12px;
+  border: 1px solid var(--ink);
+  border-radius: 3px;
+  appearance: none;
+}
+.trip-progress progress::-webkit-progress-bar {
+  background: var(--paper);
+}
+.trip-progress progress::-webkit-progress-value {
+  background: repeating-linear-gradient(
+    115deg,
+    var(--green) 0 2px,
+    transparent 2px 4px
+  );
+}
+.audit-window [data-docent-part="panel"] {
+  border-left: 2px solid var(--ink);
+  box-shadow: none;
+  font-family: var(--hand);
+  font-size: 16px;
+  line-height: 1.1;
+}
+.audit-window [data-docent-part="panel"] [role="tablist"] {
+  background: none;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+}
+.audit-window [data-docent-part="panel"] [role="tab"][aria-selected="true"] {
+  background: linear-gradient(
+    178deg,
+    transparent 14%,
+    var(--wash) 19% 81%,
+    transparent 85%
+  );
+  box-shadow: none;
+  border-bottom: 2px solid currentColor;
+  border-radius: 0;
+}
+.audit-window [data-docent-part="panel"] [data-docent-part="row-number"],
+body:has(.audit) [data-docent-part="badge"] {
+  font:
+    700 17px / 1 "Caveat Variable",
+    cursive;
+  box-shadow: none;
+  border: 1.6px solid currentColor;
+  border-radius: 51% 45% 48% 43% / 48% 56% 43% 51%;
+}
+body:has(.audit) [data-docent-part="badge"] {
+  color: light-dark(#214888, #bcd2ff);
+  background: light-dark(#fffdf6, #212325);
+  outline: 1px solid currentColor;
+  outline-offset: 1px;
+}
+.audit-window [data-docent-part="panel"] [data-docent-action="go-to"] {
+  background: transparent;
+  border: 0;
+}
+@container (max-width: 640px) {
+  .audit-notes strong {
+    font-size: 15px;
+  }
+  .audit-notes b {
+    width: 20px;
+    height: 20px;
+  }
+}
+@media (forced-colors: none) {
+  .trip-list input[type="checkbox"] {
+    appearance: none;
+    border: 1.5px solid var(--ink);
+    border-radius: 2px 4px 2px 3px / 4px 2px 5px 1px;
+    background: none;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+  }
+  .trip-list input:checked::before {
+    content: "";
+    width: 21px;
+    height: 21px;
+    background: var(--green);
+    transform: translate(0, -6px);
+    clip-path: polygon(0 44%, 29% 69%, 86% 4%, 100% 0, 31% 97%, 23% 86%);
+  }
+}
+.audit-board .trip-nav [data-help] button {
+  background: var(--hatch);
+  color: var(--green);
+  border-radius: 3px;
+}
+
+.audit-analysis {
+  width: min(var(--audit-width), 100% - 2 * var(--audit-gutter));
+  margin-inline: auto;
+  padding-block: clamp(2rem, 4vw, 4rem) 5rem;
+  display: grid;
+  grid-template-columns: minmax(0, 50rem) minmax(15rem, 20rem);
+  justify-content: space-between;
+  gap: clamp(2rem, 6vw, 8rem);
+}
+.audit-analysis .prose {
+  min-width: 0;
+  max-width: none;
+  font-size: 1.0625rem;
+  line-height: 1.75;
+}
+.audit-analysis h2 {
+  margin: 0 0 1rem;
+  font-size: clamp(2rem, 4vw, 2.75rem);
+  line-height: 1.15;
+  letter-spacing: -0.04em;
+}
+.audit-analysis .audit-intro {
+  font-size: 1.2rem;
+  line-height: 1.55;
+  color: var(--docent-color-muted);
+  margin-bottom: 2rem;
+}
+.audit-analysis h3 {
+  font-size: 1.5rem;
+  margin-top: 2.5rem;
+  letter-spacing: -0.025em;
+}
+
+.audit-analysis nav {
+  align-self: start;
+  position: sticky;
+  top: calc(var(--navbar-height, var(--site-header-height)) + 2rem);
+  display: grid;
+  gap: 0.9rem;
+  padding-left: 1.5rem;
+  border-left: 1px solid var(--docent-color-line);
+  font-size: 0.95rem;
+}
+.audit-analysis nav a {
+  color: var(--docent-color-muted);
+  text-decoration: none;
+}
+.audit-analysis nav a:hover {
+  color: var(--docent-color-accent);
+  text-decoration: underline;
+}
+@container (max-width: 940px) {
+  .audit-analysis {
+    display: block;
+  }
+  .audit-analysis nav {
+    display: none;
+  }
+  .audit-analysis .prose {
+    font-size: 1rem;
+  }
+  .audit-analysis .audit-intro {
+    font-size: 1.1rem;
+  }
+}

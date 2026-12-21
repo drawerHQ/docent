@@ -1,0 +1,14 @@
+---
+title: Tags and ids
+description: You put a stable id on each control with data-help, and that id is the registry key.
+---
+
+An id names one help topic. The same id on several elements is several instances of that topic, which the [topics](/docs/concepts/topics) page covers.
+
+Ids match `^[a-z0-9]+(?:-[a-z0-9]+)*(?:\.[a-z0-9]+(?:-[a-z0-9]+)*)*$`. `slips.add` and `slip-list.sort` match. Spaces, capitals, and a leading dot do not. `idPattern` in `docent.config.json` is the pattern `docent check` uses.
+
+`docent check` fails when a tag has no registry entry. A dynamic id that the checker cannot see is a warning, and warnings fail the command only with `--strict`. An unused entry is a `Potentially stale definition` warning, unless its level is `screen` or `section`, or `data-help-ignore="<id>"` names that id.
+
+`data-help-ignore` leaves an element out of the scan and out of coverage. When its value is an id, that entry is not reported as unused. `data-help-global` marks a control that stays on screen, such as a header. The index folds those rows at the end. `data-help-virtualized` tells the index the row is one of many mounted instances, and the count reads as rendered.
+
+Put the text in the registry, not in the DOM. The index shows the title and the summary. The badge shows the topic number. When a tagged control is focused, the summary becomes that control's description.

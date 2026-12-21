@@ -1,0 +1,18 @@
+/* The logo lockup (components/brand/wordmark.tsx): mark and name on one
+   baseline. The mark's square ends 1.5 of its 24 units above the svg's
+   bottom edge, so it drops by that much to sit on the baseline. */
+
+.lockup {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.28em;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.lockup .mark {
+  inline-size: 1.18em;
+  block-size: 1.18em;
+  align-self: baseline;
+  transform: translateY(calc(1.18em * 1.5 / 24));
+}

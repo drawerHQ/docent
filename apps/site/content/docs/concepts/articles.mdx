@@ -1,0 +1,26 @@
+---
+title: Articles and route matching
+description: An article is a longer guide, and its routes decide which pages list it.
+---
+
+An article has an id, a title, a summary, and a body. The body is a list of strings, headings, lists, or steps. A control can point at an article id. The guides tab lists every article, with route matches first. When the search is empty and no article matches the route, the tab groups them by `group` instead.
+
+The page tab lists matching articles only when the screen has no tagged controls. A modal scope does not list them.
+
+```ts id="article-routes"
+import type { HelpArticle } from "@drawerhq/docent-core";
+
+export const article: HelpArticle = {
+  id: "inbox",
+  title: "Inbox",
+  summary: "Slips you have not archived.",
+  routes: ["/inbox", "/inbox/*"],
+  body: ["Filter the list to find a slip.", { list: ["Open a slip.", "Archive it."] }],
+};
+```
+
+`routeMatches` compares segments. A `*` matches one segment. A final `*` matches the rest of the path, and it still requires at least one segment. `/inbox/*` matches `/inbox/12` and `/inbox/12/edit`. It does not match `/inbox`.
+
+A pattern with no `*` matches that path, and it also area-matches paths below it. `/inbox` matches `/inbox`, and it area-matches `/inbox/12`. An exact match ranks above an area match. When a pattern contains `*`, the area match uses the static prefix before the first `*`. `articlesForRoute` keeps the articles at the best rank.
+
+The Markdown subset inside descriptions is bold, code, links, and lists. Link rules are on the [security](/docs/security) page.

@@ -1,0 +1,46 @@
+---
+title: From Intro.js
+description: You move Intro.js hints onto data-help ids and a registry, and you drop the manual refresh.
+---
+
+Intro.js ships tours and hints. `showHints()` shows every `data-hint` at once. It does not list those hints in an index. After the DOM changes you call `refresh()` yourself. The licence is AGPL-3.0 plus a paid commercial licence.
+
+docent keeps the idea of a hint on the element and adds the index, the badge number, and the dialog scope. You do not call a refresh method. The scan runs while help is open.
+
+| Intro.js | docent |
+| --- | --- |
+| `data-hint` text on the element | `data-help` id, text in the registry |
+| `showHints()` | The help button opens the index and the badges |
+| `refresh()` after a render | The open index follows the DOM |
+| One hint layer for the page | — |
+| Tour steps | Not a tour. Each control is a topic on the current screen |
+
+Before, a button carries the sentence:
+
+```html
+<button data-hint="Add a slip">Add</button>
+```
+
+After, the button carries the id and the registry carries the sentence:
+
+```tsx id="introjs-after"
+import type { ReactElement } from "react";
+
+export function AddSlip(): ReactElement {
+  return (
+    <button type="button" data-help="slips.add">
+      Add
+    </button>
+  );
+}
+```
+
+```ts id="introjs-registry"
+import { defineHelp } from "@drawerhq/docent-core";
+
+export const help = defineHelp({
+  "slips.add": { title: "Add", summary: "Add a slip." },
+});
+```
+
+Mount the provider as in the [React quickstart](/docs/quickstart/react). Run `npx docent check` so a renamed id fails the build.

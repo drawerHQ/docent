@@ -1,0 +1,62 @@
+name: Bug
+description: A defect in a package, the command, or the website.
+body:
+  - type: dropdown
+    id: package
+    attributes:
+      label: Package
+      options:
+        - "@drawerhq/docent-core"
+        - "@drawerhq/docent-theme"
+        - "@drawerhq/docent-react"
+        - "@drawerhq/docent-dom"
+        - "@drawerhq/docent-vue"
+        - "@drawerhq/docent-svelte"
+        - "@drawerhq/docent-cli"
+        - "@drawerhq/docent-ai"
+        - website
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: The package version, or the website commit if you are reporting the site.
+      placeholder: 1.0.0
+    validations:
+      required: true
+  - type: input
+    id: framework
+    attributes:
+      label: Framework
+      description: React, Next.js, Vue, Svelte, vanilla, or the one you use.
+    validations:
+      required: true
+  - type: input
+    id: ui-kit
+    attributes:
+      label: UI kit
+      description: Radix, React Aria, MUI, Mantine, Ark, Headless UI, native dialog, or none.
+    validations:
+      required: true
+  - type: input
+    id: browser
+    attributes:
+      label: Browser
+      description: Name and version.
+    validations:
+      required: true
+  - type: input
+    id: repro
+    attributes:
+      label: Repro link
+      description: A repository, StackBlitz, or gist that shows the failure.
+    validations:
+      required: true
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened
+      description: What you expected, and what you saw instead.
+    validations:
+      required: true

@@ -1,0 +1,89 @@
+---
+title: Vue
+description: You register the Vue plugin, tag two controls, and keep the pathname in sync when the router moves.
+---
+
+```text
+npm install @drawerhq/docent-core @drawerhq/docent-vue @drawerhq/docent-theme
+npm install -D @drawerhq/docent-cli
+npx docent init
+```
+
+Import `@drawerhq/docent-theme/theme.css` from the app entry. `createDocent` calls `createHelp` and `defineElements` for you.
+
+`docent init` writes `src/help/registry.ts`. That file default-exports `defineHelp` with two seed entries: `app.home` (a screen) and `app.help` (a control). Replace those entries, and import the file as `content`.
+
+If you leave `app.help` and no control is tagged `data-help="app.help"`, `docent check` warns `Potentially stale definition "app.help"`. Delete that seed entry, or tag a control with the id. The warning fails the command only with `--strict`.
+
+```ts path="help/registry.ts" also="vue,svelte" id="vue-registry"
+import { defineHelp } from "@drawerhq/docent-core";
+
+export default defineHelp({
+  "slips.add": {
+    title: "Add slip",
+    summary: "Add a slip to the inbox.",
+  },
+  "slip-list.sort": {
+    title: "Sort",
+    summary: "Sort the list of slips.",
+  },
+});
+```
+
+Call `app.use(router)` first, then `app.use(docent)`. The adapter reads the router that is already installed.
+
+```ts id="vue-install"
+import { createDocent } from "@drawerhq/docent-vue";
+import { vueRouterAdapter } from "@drawerhq/docent-vue/router";
+import { createApp } from "vue";
+import { createRouter, createWebHistory } from "vue-router";
+import content from "./help/registry";
+
+const router = createRouter({
+  history: createWebHistory(),
+  routes: [],
+});
+
+export function install(): void {
+  const app = createApp({});
+  const docent = createDocent({
+    content,
+    adapter: vueRouterAdapter(router),
+  });
+  app.use(router);
+  app.use(docent);
+}
+```
+
+Components that call `h()` do not need a compiler flag. A single-file component that writes a `docent-*` tag in its template sets `compilerOptions.isCustomElement` so the tag is not a Vue component: the predicate is `tag.startsWith("docent-")`.
+
+Render `DocentButton`, `DocentPanel`, and `DocentOverlay`. The button is what opens help.
+
+```vue id="vue-button"
+<script lang="ts">
+import { DocentButton, DocentOverlay, DocentPanel } from "@drawerhq/docent-vue";
+import { defineComponent, h } from "vue";
+
+export default defineComponent({
+  name: "SlipActions",
+  setup() {
+    return () =>
+      h("div", [
+        h("button", { type: "button", "data-help": "slips.add" }, "Add"),
+        h("button", { type: "button", "data-help": "slip-list.sort" }, "Sort"),
+        h(DocentButton, null, () => "Help"),
+        h(DocentPanel),
+        h(DocentOverlay),
+      ]);
+  },
+});
+</script>
+```
+
+`vueRouterAdapter` turns a Vue Router instance into the adapter. Its `pathname` follows `router.currentRoute`, its `navigate` calls `router.push`, and its `subscribe` uses `router.afterEach`, so route-matched guides follow every navigation.
+
+```text
+npx docent check
+```
+
+The worked example is [vue](https://github.com/drawerHQ/docent/tree/main/examples/vue). Open it on [StackBlitz](https://stackblitz.com/github/drawerHQ/docent/tree/main/examples/vue).

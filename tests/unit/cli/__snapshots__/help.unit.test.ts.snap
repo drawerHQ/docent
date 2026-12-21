@@ -1,0 +1,21 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`docent --help 1`] = `
+"docent — validate help tags, coverage, and freshness
+
+Usage: docent <command> [options]
+
+Commands:
+  init        Create a config, example registry, and articles
+  check       Compare data-help tags with the registry
+  diagnose    Format DiagnoseResult JSON from browser tests
+  coverage    Report opted-in components that lack help tags
+  freshness   Flag help text that changed code still references
+  draft       Draft help text for untagged controls
+
+Options:
+  -h, --help           Show help
+  -v, --version        Print the version
+  --format <format>    text (default), json, or github
+"
+`;

@@ -1,0 +1,4 @@
+{
+  "title": "API reference",
+  "pages": ["core", "react", "dom", "vue", "svelte", "theme", "ai", "cli"]
+}

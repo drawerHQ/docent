@@ -1,0 +1,10 @@
+---
+title: Mantine
+description: A Mantine modal is detected from aria-modal on the dialog element.
+---
+
+Mantine Modal exposes `aria-modal="true"`. docent records reason `aria-modal`. Tag the controls in the modal content. You do not add a Mantine-specific package.
+
+While the modal is open, the docked panel is read-only and shows “Use the list inside the dialog”. The scope index inside the dialog stays interactive. See [Radix and shadcn](/docs/dialogs/radix). A manual screen-reader pass has not been done yet.
+
+The React fixture route is `/modal/mantine?probe=1`. The expected reason is `aria-modal`, and the topics are `modal.primary` and `modal.secondary`.

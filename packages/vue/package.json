@@ -1,0 +1,68 @@
+{
+  "name": "@drawerhq/docent-vue",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Vue plugin and components that show docent help for the current screen.",
+  "keywords": [
+    "help",
+    "vue",
+    "in-app-help"
+  ],
+  "homepage": "https://docent.drawer.sh",
+  "bugs": {
+    "url": "https://github.com/drawerHQ/docent/issues"
+  },
+  "license": "Apache-2.0",
+  "author": "drawer.sh",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/drawerHQ/docent.git",
+    "directory": "packages/vue"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "type": "module",
+  "sideEffects": false,
+  "engines": {
+    "node": ">=22"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./router": {
+      "types": "./dist/router.d.ts",
+      "import": "./dist/router.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsdown",
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "dependencies": {
+    "@drawerhq/docent-dom": "workspace:*"
+  },
+  "devDependencies": {
+    "tsdown": "catalog:",
+    "typescript": "catalog:",
+    "vue": "catalog:",
+    "vue-router": "catalog:"
+  },
+  "peerDependencies": {
+    "vue": "^3.5",
+    "vue-router": "^4 || ^5"
+  },
+  "peerDependenciesMeta": {
+    "vue-router": {
+      "optional": true
+    }
+  }
+}

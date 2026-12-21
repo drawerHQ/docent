@@ -1,0 +1,141 @@
+[
+  {
+    "name": "core: always loaded",
+    "import": "{ defineHelp, createLocalProvider, createHelpStore }",
+    "path": "packages/core/dist/index.js",
+    "limit": "3 kB"
+  },
+  {
+    "name": "core: always loaded + remote provider",
+    "import": "{ defineHelp, createLocalProvider, createHelpStore, createRemoteProvider }",
+    "path": "packages/core/dist/index.js",
+    "limit": "4 kB"
+  },
+  {
+    "name": "core: help mode",
+    "import": "*",
+    "path": "packages/core/dist/index.js",
+    "limit": "25 kB"
+  },
+  {
+    "name": "theme",
+    "path": "packages/theme/theme.css",
+    "limit": "3 kB"
+  },
+  {
+    "name": "react: always loaded",
+    "path": "packages/react/dist/index.js",
+    "import": "{ HelpProvider, useHelp, HelpButton, HelpPanel, HelpOverlay }",
+    "ignore": [
+      "react",
+      "react-dom",
+      "react/jsx-runtime",
+      "react/jsx-dev-runtime"
+    ],
+    "limit": "3 kB"
+  },
+  {
+    "name": "react: help mode",
+    "import": {
+      "packages/react/dist/index.js": "{ HelpProvider, useHelp, HelpButton, HelpPanel, HelpOverlay }",
+      "packages/react/dist/help-mode.js": "*"
+    },
+    "ignore": [
+      "react",
+      "react-dom",
+      "react/jsx-runtime",
+      "react/jsx-dev-runtime"
+    ],
+    "limit": "25 kB"
+  },
+  {
+    "name": "react: guides",
+    "path": "packages/react/dist/guides.js",
+    "import": "*",
+    "ignore": [
+      "react",
+      "react-dom",
+      "react/jsx-runtime",
+      "react/jsx-dev-runtime"
+    ],
+    "limit": "5 kB"
+  },
+  {
+    "name": "dom: always loaded",
+    "path": "packages/dom/dist/index.js",
+    "import": "{ createHelp, defineElements }",
+    "limit": "3 kB"
+  },
+  {
+    "name": "dom: help mode",
+    "import": {
+      "packages/dom/dist/index.js": "{ createHelp, defineElements }",
+      "packages/dom/dist/help-mode.js": "*"
+    },
+    "limit": "25.5 kB"
+  },
+  {
+    "name": "vue: always loaded",
+    "path": "packages/vue/dist/index.js",
+    "import": "{ createDocent, useDocent, DocentButton, DocentPanel, DocentOverlay, DocentLink }",
+    "ignore": ["vue"],
+    "limit": "3.5 kB"
+  },
+  {
+    "name": "vue: adapter only",
+    "path": "packages/vue/dist/index.js",
+    "import": "{ createDocent, useDocent, DocentButton, DocentPanel, DocentOverlay, DocentLink }",
+    "ignore": ["vue", "@drawerhq/docent-dom", "@drawerhq/docent-core"],
+    "limit": "0.6 kB"
+  },
+  {
+    "name": "vue: router",
+    "path": "packages/vue/dist/router.js",
+    "import": "{ vueRouterAdapter }",
+    "ignore": [
+      "vue",
+      "vue-router",
+      "@drawerhq/docent-dom",
+      "@drawerhq/docent-core"
+    ],
+    "limit": "0.3 kB"
+  },
+  {
+    "name": "svelte: always loaded",
+    "path": "packages/svelte/dist/index.js",
+    "import": "{ setDocent, getDocent, DocentButton, DocentPanel, DocentOverlay, DocentLink }",
+    "ignore": ["svelte"],
+    "limit": "3.5 kB"
+  },
+  {
+    "name": "svelte: adapter only",
+    "path": "packages/svelte/dist/index.js",
+    "import": "{ setDocent, getDocent, DocentButton, DocentPanel, DocentOverlay, DocentLink }",
+    "ignore": ["svelte", "@drawerhq/docent-dom", "@drawerhq/docent-core"],
+    "limit": "0.6 kB"
+  },
+  {
+    "name": "svelte: kit",
+    "path": "packages/svelte/dist/kit.js",
+    "import": "{ sveltekitAdapter }",
+    "ignore": ["svelte", "@drawerhq/docent-dom", "@drawerhq/docent-core"],
+    "limit": "0.3 kB"
+  },
+  {
+    "path": "packages/cli/dist/index.js",
+    "import": "*",
+    "limit": "1 kB"
+  },
+  {
+    "path": "packages/cli/dist/bin.js",
+    "import": "*",
+    "limit": "21 kB"
+  },
+  {
+    "name": "ai: screen context",
+    "path": "packages/ai/dist/index.js",
+    "import": "*",
+    "limit": "2 kB",
+    "ignore": ["@drawerhq/docent-core"]
+  }
+]

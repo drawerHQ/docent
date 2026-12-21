@@ -1,0 +1,117 @@
+---
+title: "@drawerhq/docent-svelte"
+description: "Every public export of the Svelte adapter, including the SvelteKit entry."
+---
+
+This page lists every public export of `@drawerhq/docent-svelte`, taken from the built declaration files.
+
+Import these from `@drawerhq/docent-svelte`.
+
+## DocentButton
+
+```ts
+type $$ComponentProps = {
+    class?: string;
+    children?: Snippet;
+};
+declare const DocentButton: import("svelte").Component<$$ComponentProps, {}, "">;
+```
+
+## DocentLink
+
+```ts
+type $$ComponentProps = {
+    class?: string;
+    article?: string;
+    topic?: string;
+    children?: Snippet;
+};
+declare const DocentLink: import("svelte").Component<$$ComponentProps, {}, "">;
+```
+
+`@experimental`
+
+## DocentOverlay
+
+```ts
+type $$ComponentProps = {
+    class?: string;
+};
+declare const DocentOverlay: import("svelte").Component<$$ComponentProps, {}, "">;
+```
+
+## DocentPanel
+
+```ts
+type $$ComponentProps = {
+    class?: string;
+    mode?: "docked" | "floating" | "sheet";
+};
+declare const DocentPanel: import("svelte").Component<$$ComponentProps, {}, "">;
+```
+
+## DocentApi
+
+```ts
+export interface DocentApi {
+    readonly state: HelpState;
+    open: () => void;
+    close: () => void;
+    toggle: () => void;
+    selectTopic: (id: string) => void;
+    openArticle: (id: string | null) => void;
+    setTab: (tab: HelpState["tab"]) => void;
+    setMode: (mode: HelpState["mode"]) => void;
+    toggleBadges: () => void;
+    setQuery: (query: string) => void;
+    clearHighlight: () => void;
+    getScreenSnapshot: Help["getScreenSnapshot"];
+}
+```
+
+Store state plus the actions an app calls.
+
+## getDocent
+
+```ts
+export declare function getDocent(): DocentApi;
+```
+
+Reactive store state and actions. Unsubscribes when the component is destroyed.
+
+## setDocent
+
+```ts
+export declare function setDocent(options: CreateHelpOptions): void;
+```
+
+Call from a root layout. Creates the help instance and stores it in context.
+
+Import these from `@drawerhq/docent-svelte/kit`.
+
+## SvelteKitNavigation
+
+```ts
+export interface SvelteKitNavigation {
+    page: {
+        readonly url: {
+            readonly pathname: string;
+        };
+    };
+    goto: (href: string) => void | Promise<unknown>;
+    /** SvelteKit's `afterNavigate`. Without it the help index keeps the first route. */
+    afterNavigate?: (callback: () => void) => void;
+}
+```
+
+The pieces of SvelteKit this adapter reads. The package never imports `$app`.
+
+## sveltekitAdapter
+
+```ts
+export declare function sveltekitAdapter(input: SvelteKitNavigation): HelpAdapter;
+```
+
+`\{ pathname, navigate, subscribe \}` for `setDocent`. Pass SvelteKit's `page`
+state, `goto` and `afterNavigate`, and call `setDocent` during component
+setup. Import this from `@drawerhq/docent-svelte/kit`.

@@ -1,0 +1,1090 @@
+/* Landing page. Loaded by app/(home)/page.tsx, after brand.css. The
+   container queries resolve against .site-column (container-type in brand.css). */
+
+/* Hero: the pitch on the left, a still of help mode on the right. A soft
+   glow sits behind the demo. */
+
+.hero-grid {
+  position: relative;
+  isolation: isolate;
+}
+
+.hero-grid::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -4rem 0 auto 35%;
+  block-size: 36rem;
+  background: radial-gradient(
+    closest-side,
+    color-mix(in srgb, var(--docent-color-accent) 16%, transparent),
+    transparent
+  );
+  pointer-events: none;
+}
+
+.proof {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+  margin: 1.75rem 0 0;
+  padding: 0;
+  list-style: none;
+  color: var(--docent-color-muted);
+  font-size: 0.88rem;
+  font-weight: 550;
+}
+
+.proof li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.proof svg {
+  color: var(--docent-color-accent);
+}
+
+/* The help-mode still: numbers on the demo's controls and a peek at the
+   panel. Both give way to the real ones when help opens. */
+
+.kit [data-help="demo.help"],
+.kit-filter,
+.kit-items label,
+.kit-add,
+.peek-anchor {
+  position: relative;
+}
+
+.peek-anchor {
+  display: flex;
+}
+
+.peek-badge {
+  position: absolute;
+  z-index: 1;
+  inset-block-start: -9px;
+  inset-inline-start: -9px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-inline-size: 20px;
+  block-size: 20px;
+  border-radius: 999px;
+  background: var(--docent-color-accent);
+  color: var(--docent-color-accent-text);
+  box-shadow: 0 0 0 2px var(--docent-color-surface);
+  font-size: 0.72rem;
+  font-weight: 700;
+  pointer-events: none;
+}
+
+.kit-items {
+  padding-inline-start: 10px;
+}
+
+.kit-items .peek-badge {
+  inset-inline-start: -10px;
+  inset-block-start: -8px;
+}
+
+.peek {
+  position: relative;
+  z-index: 2;
+  flex: none;
+  inline-size: 15.5rem;
+  padding: 0.7rem;
+  border: 1px solid var(--docent-color-line);
+  border-radius: 14px;
+  background: var(--docent-color-surface);
+  box-shadow: var(--docent-shadow);
+  font-size: 0.8rem;
+  pointer-events: none;
+}
+
+.peek-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-block-end: 0.55rem;
+}
+
+.peek-tabs {
+  display: inline-flex;
+  gap: 2px;
+  padding: 2px;
+  border-radius: 7px;
+  background: var(--docent-color-hover);
+  color: var(--docent-color-muted);
+  font-size: 0.68rem;
+}
+
+.peek-tabs > span {
+  padding: 0.1rem 0.4rem;
+  border-radius: 5px;
+}
+
+.peek-tabs .peek-tab-on {
+  background: var(--docent-color-surface);
+  color: var(--docent-color-accent);
+  font-weight: 650;
+}
+
+.peek ul {
+  display: grid;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.peek li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.45rem;
+  padding: 0.4rem;
+  border-radius: 8px;
+}
+
+.peek li:first-child {
+  background: var(--docent-color-hover);
+}
+
+.peek-num {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  inline-size: 18px;
+  block-size: 18px;
+  border-radius: 999px;
+  background: var(--docent-color-accent-soft);
+  color: var(--docent-color-accent);
+  font-size: 0.68rem;
+  font-weight: 700;
+}
+
+.peek-icon {
+  display: inline-flex;
+  flex: none;
+  margin-block-start: 2px;
+  color: var(--docent-color-muted);
+}
+
+.peek-text {
+  display: grid;
+  min-inline-size: 0;
+}
+
+.peek-title {
+  display: flex;
+  justify-content: space-between;
+  font-weight: 650;
+}
+
+.peek-title em {
+  color: var(--docent-color-muted);
+  font-style: normal;
+  font-weight: 500;
+}
+
+.peek-summary {
+  color: var(--docent-color-muted);
+  font-size: 0.74rem;
+  line-height: 1.35;
+}
+
+/* Under the card: the hint on the left, the peek on the right. The peek
+   rises over the empty end of the card's action bar, never over a control. */
+.demo-foot {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.demo-foot .kit-hint {
+  margin-block-start: 1.1rem;
+  text-align: start;
+}
+
+@container (min-width: 820px) {
+  .demo-foot .peek {
+    margin-block-start: -2.4rem;
+    margin-inline-end: -1.5rem;
+  }
+}
+
+@container (max-width: 819px) {
+  .peek {
+    display: none;
+  }
+
+  .demo-foot {
+    justify-content: center;
+  }
+
+  .demo-foot .kit-hint {
+    text-align: center;
+  }
+}
+
+html:has([data-docent-part="panel"]) .peek,
+html:has([data-docent-part="panel"]) .peek-badge {
+  display: none;
+}
+
+/* Icon-and-label buttons on the landing page sit on one line. */
+.kit-cover button,
+.kit-actions button,
+.install-line button,
+.code-tools button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+}
+
+.eyebrow a {
+  color: inherit;
+  text-decoration: none;
+}
+.eyebrow a:hover {
+  text-decoration: underline;
+}
+
+/* Tabs */
+
+.tab-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+}
+
+.tab-list [role="tab"] {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.35rem 0.7rem;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--docent-color-muted);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.tab-list [role="tab"]:hover {
+  background: var(--docent-color-hover);
+  color: var(--docent-color-text);
+}
+
+.tab-list [role="tab"][aria-selected="true"] {
+  background: var(--docent-color-accent-soft);
+  color: var(--docent-color-accent);
+}
+
+.tab-panel[hidden] {
+  display: none;
+}
+
+/* Install box */
+
+.install {
+  max-inline-size: 30rem;
+}
+
+.install .tab-list {
+  margin-block-end: 0.5rem;
+}
+
+.install .install-line {
+  max-inline-size: none;
+}
+
+.install-note {
+  margin: 0.45rem 0 0 0.2rem;
+  color: var(--docent-color-muted);
+  font-size: 0.82rem;
+}
+
+/* Demo: a nudge on its Help button until someone presses it */
+
+.kit-cover {
+  position: relative;
+}
+
+.try-it {
+  position: absolute;
+  inset-block-start: 0.85rem;
+  inset-inline-end: 1.4rem;
+  padding: 0.15rem 0.55rem;
+  border-radius: 999px;
+  background: #0b2a23;
+  color: #ffffff;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+.try-it::after {
+  content: " ↓";
+}
+
+.nudge button {
+  animation: docent-nudge 2.4s ease-out infinite;
+}
+
+@keyframes docent-nudge {
+  0% {
+    box-shadow: 0 0 0 0 rgb(255 255 255 / 75%);
+  }
+  70%,
+  100% {
+    box-shadow: 0 0 0 12px rgb(255 255 255 / 0%);
+  }
+}
+
+html:has([data-docent-part="panel"]) .nudge button {
+  animation: none;
+}
+html:has([data-docent-part="panel"]) .try-it {
+  display: none;
+}
+
+/* "Show it in the demo" rings the control for a moment. */
+
+.kit .spotlit {
+  outline: 3px solid var(--docent-color-accent);
+  outline-offset: 3px;
+  animation: docent-spot 0.8s ease-out 3;
+}
+
+@keyframes docent-spot {
+  0% {
+    outline-offset: 10px;
+  }
+  100% {
+    outline-offset: 3px;
+  }
+}
+
+.show-in-demo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-block-start: 0.9rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--docent-color-accent);
+  font-weight: 650;
+}
+.show-in-demo:hover {
+  background: transparent;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nudge button,
+  .kit .spotlit {
+    animation: none;
+  }
+}
+
+/* A map, not a tour */
+
+.contrast {
+  display: grid;
+  gap: 1rem;
+}
+
+@container (min-width: 720px) {
+  .contrast {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.contrast-col {
+  padding: 1.5rem 1.6rem;
+  border: 1px solid var(--docent-color-line);
+  border-radius: 16px;
+}
+
+.contrast-col h3 {
+  margin: 0 0 1rem;
+  font-size: 1.1rem;
+}
+
+.contrast-docent {
+  border-color: color-mix(in srgb, var(--docent-color-accent) 45%, transparent);
+  background: var(--docent-color-accent-soft);
+}
+
+.contrast-docent h3 {
+  color: var(--docent-color-accent);
+}
+
+.contrast ul {
+  display: grid;
+  gap: 0.7rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.contrast li {
+  display: flex;
+  gap: 0.65rem;
+}
+
+.contrast li svg {
+  flex: none;
+  margin-block-start: 0.3rem;
+  color: var(--docent-color-muted);
+}
+
+.contrast-docent li svg {
+  color: var(--docent-color-accent);
+}
+
+/* How it works: one step at a time */
+
+.how-tabs .tab-list {
+  gap: 0.5rem;
+  margin-block-end: 1.5rem;
+  border-block-end: 1px solid var(--docent-color-line);
+}
+
+.how-tabs .tab-list [role="tab"] {
+  padding: 0.6rem 0.9rem;
+  border-radius: 8px 8px 0 0;
+  font-size: 0.98rem;
+}
+
+.how-tabs .tab-list [role="tab"][aria-selected="true"] {
+  background: transparent;
+  color: var(--docent-color-text);
+  box-shadow: inset 0 -2px 0 var(--docent-color-accent);
+}
+
+.tab-step {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 1.5rem;
+  block-size: 1.5rem;
+  border-radius: 999px;
+  background: var(--docent-color-accent-soft);
+  color: var(--docent-color-accent);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+[aria-selected="true"] > .tab-step {
+  background: var(--docent-color-accent);
+  color: var(--docent-color-accent-text);
+}
+
+/* The tab already names and numbers the step. */
+.how-tabs .step-text h3 {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.how-tabs .step-text > p {
+  font-size: 1.02rem;
+}
+
+/* A still of the panel row, for step 3. */
+
+.panel-preview {
+  margin: 1.5rem 0 0;
+}
+
+.panel-preview-card {
+  max-inline-size: 18rem;
+  padding: 0.8rem;
+  border: 1px solid var(--docent-color-line);
+  border-radius: 12px;
+  background: var(--docent-color-surface);
+  box-shadow: 0 10px 24px -12px rgb(0 0 0 / 25%);
+}
+
+.panel-preview .panel-preview-head {
+  margin: 0 0 0.6rem;
+  color: var(--docent-color-text);
+  font-weight: 700;
+}
+
+.panel-preview .panel-preview-group {
+  margin: 0 0 0.35rem;
+  color: var(--docent-color-accent);
+  font-size: 0.7rem;
+  font-weight: 650;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.panel-preview .panel-preview-row {
+  display: flex;
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0.55rem;
+  border-radius: 8px;
+  background: var(--docent-color-hover);
+  color: var(--docent-color-text);
+  font-size: 0.9rem;
+}
+
+.panel-preview-row strong,
+.panel-preview-row strong + span {
+  display: block;
+}
+
+.panel-preview-row strong + span {
+  color: var(--docent-color-muted);
+  font-size: 0.84rem;
+}
+
+.panel-preview-badge {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  inline-size: 1.35rem;
+  block-size: 1.35rem;
+  border-radius: 999px;
+  background: var(--docent-color-accent);
+  color: var(--docent-color-accent-text);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.panel-preview figcaption {
+  margin-block-start: 0.6rem;
+  color: var(--docent-color-muted);
+  font-size: 0.85rem;
+}
+
+/* Features */
+
+.feature-highlights {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  gap: 1rem;
+  margin: 1.75rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.feature-highlights li {
+  display: flex;
+  flex-direction: column;
+  padding: 1.75rem;
+  border: 1px solid var(--docent-color-line);
+  border-radius: 16px;
+  background: var(--site-subtle);
+}
+
+.feature-highlights svg {
+  color: var(--docent-color-accent);
+  margin-block-end: 1rem;
+}
+
+.feature-highlights h3 {
+  margin: 0 0 0.5rem;
+  font-size: 1.15rem;
+}
+
+.feature-highlights p {
+  flex: 1;
+  margin: 0 0 1.1rem;
+  color: var(--docent-color-muted);
+}
+
+.feature-highlights a {
+  font-weight: 650;
+  text-decoration: none;
+}
+.feature-highlights a::after {
+  content: " →";
+}
+.feature-highlights a:hover {
+  text-decoration: underline;
+}
+
+.feature-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+  gap: 1.5rem 2.5rem;
+  margin: 0;
+  padding: 2.25rem 0.25rem 0;
+  list-style: none;
+}
+
+.feature-list li {
+  display: flex;
+  gap: 0.85rem;
+}
+
+.feature-list svg {
+  flex: none;
+  margin-block-start: 0.15rem;
+  color: var(--docent-color-accent);
+}
+
+.feature-list h3 {
+  margin: 0 0 0.25rem;
+  font-size: 1rem;
+  letter-spacing: -0.01em;
+}
+
+.feature-list p {
+  margin: 0;
+  color: var(--docent-color-muted);
+  font-size: 0.95rem;
+}
+
+/* Size: one figure, the full report folded */
+
+.size-hero {
+  display: grid;
+  gap: 1rem 2.5rem;
+  align-items: center;
+  padding: 1.75rem;
+  border: 1px solid var(--docent-color-line);
+  border-radius: 16px;
+}
+
+@container (min-width: 720px) {
+  .size-hero {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+}
+
+.size-figure {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+}
+
+.size-figure strong {
+  color: var(--docent-color-accent);
+  font-size: clamp(2.6rem, 5cqi, 3.6rem);
+  font-variant-numeric: tabular-nums;
+  font-weight: 720;
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+
+.size-figure span {
+  margin-block-start: 0.4rem;
+  font-weight: 600;
+}
+
+.size-text {
+  max-inline-size: 36rem;
+  margin: 0;
+  color: var(--docent-color-muted);
+}
+
+.size-report {
+  margin-block-start: 1rem;
+}
+
+.size-report summary {
+  inline-size: fit-content;
+  color: var(--docent-color-muted);
+  font-size: 0.92rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.size-report summary:hover {
+  color: var(--docent-color-text);
+}
+
+.size-report[open] summary {
+  margin-block-end: 0.85rem;
+}
+
+/* Comparison: narrow screens */
+
+@container (max-width: 720px) {
+  .compare-cards > li {
+    display: grid;
+    gap: 0.75rem;
+  }
+
+  .compare-cards h3 {
+    margin: 0;
+  }
+
+  .compare-card-docent {
+    display: grid;
+    gap: 0.15rem;
+    margin: 0;
+    padding: 0.6rem 0.75rem;
+    border-radius: 10px;
+    background: var(--docent-color-accent-soft);
+    font-size: 0.92rem;
+  }
+
+  .compare-card-docent a {
+    color: inherit;
+    text-decoration: underline dotted;
+    text-decoration-color: var(--docent-color-border);
+    text-underline-offset: 4px;
+  }
+
+  .compare-card-tool {
+    color: var(--docent-color-accent);
+    font-size: 0.75rem;
+    font-weight: 650;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .compare-cards summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    color: var(--docent-color-muted);
+    font-size: 0.88rem;
+    font-weight: 600;
+    list-style: none;
+    cursor: pointer;
+  }
+
+  .compare-cards summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .compare-cards details[open] summary {
+    margin-block-end: 0.75rem;
+  }
+
+  .compare-cards details[open] summary svg {
+    transform: rotate(180deg);
+  }
+}
+
+/* Closing band */
+
+.closing {
+  display: grid;
+  gap: 2rem;
+  align-items: center;
+  padding: clamp(1.75rem, 4cqi, 3rem);
+  border: 1px solid
+    color-mix(in srgb, var(--docent-color-accent) 35%, transparent);
+  border-radius: 20px;
+  background: var(--docent-color-accent-soft);
+}
+
+@container (min-width: 900px) {
+  .closing {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+}
+
+.stack > section.closing > h2,
+.closing h2 {
+  margin: 0 0 0.6rem;
+  font-size: clamp(1.6rem, 2.5vw, 2rem);
+}
+
+.closing-text > p {
+  max-inline-size: 30rem;
+  margin: 0 0 1.25rem;
+  color: var(--docent-color-muted);
+  font-size: 1.05rem;
+}
+
+.closing .cta-row {
+  margin-block-end: 1.25rem;
+}
+
+.closing-help button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-block-size: 48px;
+  padding: 0 1.2rem;
+  border: 0;
+  border-radius: 10px;
+  background: var(--docent-color-accent);
+  color: var(--docent-color-accent-text);
+  font-size: 0.96rem;
+  font-weight: 600;
+}
+
+.closing-help button:hover {
+  background: var(--docent-color-accent);
+  filter: brightness(1.08);
+}
+
+.closing .btn {
+  min-block-size: 48px;
+  border-color: var(--docent-color-line);
+}
+
+.closing .closing-frameworks {
+  margin: 0;
+  font-size: 0.92rem;
+}
+
+.closing-install {
+  max-inline-size: none;
+}
+
+.closing-install .install-line {
+  background: var(--docent-color-surface);
+}
+
+@container (max-width: 520px) {
+  .how-tabs .tab-list {
+    gap: 0;
+  }
+
+  .how-tabs .tab-list [role="tab"] {
+    gap: 0.35rem;
+    padding: 0.55rem 0.5rem;
+    font-size: 0.86rem;
+  }
+
+  .how-tabs .tab-tail {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
+/* Why page (app/(home)/why/page.tsx) */
+
+.why-hero {
+  max-inline-size: 48rem;
+  padding-block-start: 1.5rem;
+}
+
+.why-hero h1 {
+  margin: 0 0 1.25rem;
+  font-size: clamp(2.6rem, 5.5cqi, 4.4rem);
+  font-weight: 720;
+  letter-spacing: -0.06em;
+  line-height: 1.03;
+}
+
+.why-hero em {
+  display: block;
+  color: var(--docent-color-accent);
+  font:
+    italic 1.04em / 1.05 Georgia,
+    "Times New Roman",
+    serif;
+  letter-spacing: -0.05em;
+}
+
+.why-hero .lede {
+  max-inline-size: 38rem;
+}
+
+.why-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.why-cards li {
+  padding: 1.5rem;
+  border: 1px solid var(--docent-color-line);
+  border-radius: 16px;
+}
+
+.why-cards svg {
+  color: var(--docent-color-muted);
+}
+
+.why-cards h3 {
+  margin: 0.85rem 0 0.4rem;
+  font-size: 1.08rem;
+}
+
+.why-cards p,
+.why-principles p {
+  margin: 0;
+  color: var(--docent-color-muted);
+}
+
+.why-principles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+  gap: 1.75rem 2.5rem;
+  margin: 1.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.why-principles li {
+  display: flex;
+  gap: 1rem;
+}
+
+.why-step {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  inline-size: 2rem;
+  block-size: 2rem;
+  border-radius: 999px;
+  background: var(--docent-color-accent);
+  color: var(--docent-color-accent-text);
+  font-weight: 700;
+}
+
+.why-principles h3 {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin: 0.2rem 0 0.4rem;
+  font-size: 1.1rem;
+}
+
+.why-principles h3 svg {
+  color: var(--docent-color-accent);
+}
+
+.why-compare {
+  display: grid;
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.why-compare > li {
+  display: grid;
+  gap: 1rem 2rem;
+  padding: 1.5rem;
+  border: 1px solid var(--docent-color-line);
+  border-radius: 16px;
+}
+
+@container (min-width: 900px) {
+  .why-compare > li {
+    grid-template-columns: minmax(0, 14rem) minmax(0, 1fr);
+  }
+}
+
+.why-compare h3 {
+  margin: 0 0 0.35rem;
+  font-size: 1.15rem;
+}
+
+.why-examples {
+  margin: 0;
+  color: var(--docent-color-muted);
+  font-size: 0.88rem;
+}
+
+.why-examples a {
+  color: inherit;
+}
+
+.why-compare dl {
+  display: grid;
+  gap: 0.85rem;
+  margin: 0;
+}
+
+@container (min-width: 900px) {
+  .why-compare dl {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.why-compare dt {
+  margin-block-end: 0.25rem;
+  color: var(--docent-color-muted);
+  font-size: 0.75rem;
+  font-weight: 650;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.why-compare dd {
+  margin: 0;
+  font-size: 0.95rem;
+}
+
+.why-compare .why-diff {
+  padding: 0.75rem 0.9rem;
+  border-radius: 10px;
+  background: var(--docent-color-accent-soft);
+}
+
+.why-compare .why-diff dt {
+  color: var(--docent-color-accent);
+}
+
+.why-notfor h2 {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.why-notfor h2 svg {
+  color: var(--docent-color-muted);
+}
+
+.why-notfor ul {
+  display: grid;
+  gap: 0.6rem;
+  max-inline-size: 44rem;
+  margin: 0 0 1.5rem;
+  padding-inline-start: 1.2rem;
+}
+
+.why-together {
+  max-inline-size: 44rem;
+  margin: 0;
+}
+
+.why-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-weight: 650;
+}
+
+.contrast-more {
+  margin: 1.25rem 0 0;
+}
+
+.contrast-more a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.contrast-more a:hover {
+  text-decoration: underline;
+}

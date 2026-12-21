@@ -1,0 +1,25 @@
+---
+title: Canvas controls
+description: You register a control that has no tagged element, and you report its rectangle yourself.
+---
+
+A canvas, a map pin, or a WebGL handle has no DOM node for `data-help`. `registerControl` adds it to the scan. You pass the id, an element that anchors the control (often the canvas), and `getRect`, which returns the viewport rectangle or null when the control is gone.
+
+```ts id="register-canvas"
+import { registerControl } from "@drawerhq/docent-core";
+
+const canvas = document.createElement("canvas");
+
+export const stop = registerControl({
+  id: "map.pin",
+  element: canvas,
+  getRect() {
+    const box = canvas.getBoundingClientRect();
+    return { top: box.top, left: box.left, width: box.width, height: box.height };
+  },
+});
+```
+
+Call the function `stop` returns when the control leaves the screen. The anchor element has to be in the document and inside the open scope. Otherwise the scan skips it.
+
+The id still needs a registry entry. `docent check` does not read `registerControl`, so an entry with no tag warns `Potentially stale definition`. That warning fails the command only with `--strict`. Keep the id in the registry next to the call.

@@ -1,0 +1,1611 @@
+/* Site tokens */
+
+:root {
+  --font-sans:
+    "DM Sans Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono:
+    ui-monospace, "SF Mono", "Cascadia Mono", "Segoe UI Mono", Menlo, monospace;
+  --site-bg: #ffffff;
+  --site-subtle: #f5f8f6;
+  /* Fumadocs' navbar is h-14. */
+  --site-header-height: 56px;
+  --docent-font-family: var(--font-sans);
+  --site-width: 74rem;
+  --color-fd-background: #ffffff;
+  --color-fd-foreground: #152e29;
+  --color-fd-muted-foreground: #546561;
+  --color-fd-border: #dde5e1;
+  --color-fd-primary: #08694f;
+}
+
+html.light {
+  color-scheme: light;
+  --site-bg: #ffffff;
+  --site-subtle: #f5f8f6;
+  --docent-color-surface: #ffffff;
+  --docent-color-text: #152e29;
+  --docent-color-muted: #546561;
+  --docent-color-border: #8a8a8a;
+  --docent-color-line: #dde5e1;
+  --docent-color-hover: #eef4f0;
+  --docent-color-accent: #08694f;
+  --docent-color-accent-text: #ffffff;
+  --docent-shadow: 0 12px 32px rgb(0 0 0 / 16%), 0 2px 6px rgb(0 0 0 / 8%);
+  --color-fd-background: #ffffff;
+  --color-fd-foreground: #152e29;
+  --color-fd-muted-foreground: #546561;
+  --color-fd-border: #dde5e1;
+  --color-fd-primary: #08694f;
+}
+
+html.dark {
+  color-scheme: dark;
+  --site-bg: #101816;
+  --site-subtle: #182320;
+  --docent-color-surface: #182320;
+  --docent-color-text: #f2f2f2;
+  --docent-color-muted: #b0b0b0;
+  --docent-color-border: #6e6e70;
+  --docent-color-line: #344440;
+  --docent-color-hover: #22332e;
+  --docent-color-accent: #80dfbd;
+  --docent-color-accent-text: #10221e;
+  --docent-shadow:
+    0 12px 32px rgb(0 0 0 / 50%), 0 0 0 1px rgb(255 255 255 / 6%);
+  --color-fd-background: #101816;
+  --color-fd-foreground: #f2f2f2;
+  --color-fd-muted-foreground: #b0b0b0;
+  --color-fd-border: #344440;
+  --color-fd-primary: #80dfbd;
+}
+
+/* Fumadocs draws its navbar, sidebar, search and popovers from these, so
+   the Customize accent and the help panel's colours reach them too. */
+html:is(.light, .dark) {
+  --docent-color-highlight: var(--docent-color-accent);
+  --color-fd-background: var(--site-bg);
+  --color-fd-foreground: var(--docent-color-text);
+  --color-fd-muted: var(--site-subtle);
+  --color-fd-muted-foreground: var(--docent-color-muted);
+  --color-fd-popover: var(--docent-color-surface);
+  --color-fd-popover-foreground: var(--docent-color-text);
+  --color-fd-card: var(--site-subtle);
+  --color-fd-card-foreground: var(--docent-color-text);
+  --color-fd-border: var(--docent-color-line);
+  --color-fd-secondary: var(--site-subtle);
+  --color-fd-secondary-foreground: var(--docent-color-text);
+  --color-fd-accent: var(--docent-color-hover);
+  --color-fd-accent-foreground: var(--docent-color-text);
+  --color-fd-primary: var(--docent-color-accent);
+  --color-fd-primary-foreground: var(--docent-color-accent-text);
+  --color-fd-ring: var(--docent-color-accent);
+  --docent-color-accent-soft: color-mix(
+    in srgb,
+    var(--docent-color-accent) 11%,
+    var(--docent-color-surface)
+  );
+}
+
+/* Base */
+
+html {
+  scroll-padding-block-start: calc(
+    var(--navbar-height, var(--site-header-height)) +
+    16px
+  );
+}
+
+body {
+  margin: 0;
+  background: var(--site-bg);
+  color: var(--docent-color-text);
+  font-family: var(--font-sans);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Element rules sit in the base layer, after Tailwind's preflight, so the
+   utilities on Fumadocs' own navbar, sidebar and popovers still win. */
+@layer base {
+  a {
+    color: var(--docent-color-accent);
+    text-underline-offset: 3px;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+  }
+
+  h3 {
+    font-weight: 650;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--docent-color-highlight);
+    outline-offset: 2px;
+  }
+}
+
+.mark {
+  color: var(--docent-color-accent);
+  flex: none;
+}
+
+.sr-only {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Controls in the site's own content. Fumadocs chrome (navbar, sidebar,
+   search, popovers) is left to its own utilities. */
+@layer base {
+  :where(
+      .site-header,
+      .site-content,
+      #nd-page,
+      .dialog-content,
+      .drawer,
+      [data-docent-part="panel"]
+    )
+    :is(button, input, textarea) {
+    font: inherit;
+    color: var(--docent-color-text);
+    background: var(--docent-color-surface);
+    border: 1px solid var(--docent-color-border);
+    border-radius: var(--docent-radius);
+    padding: 0.4rem 0.7rem;
+  }
+
+  :where(
+      .site-header,
+      .site-content,
+      #nd-page,
+      .dialog-content,
+      .drawer,
+      [data-docent-part="panel"]
+    )
+    button {
+    cursor: pointer;
+    font-weight: 500;
+  }
+
+  :where(
+      .site-header,
+      .site-content,
+      #nd-page,
+      .dialog-content,
+      .drawer,
+      [data-docent-part="panel"]
+    )
+    button:not([data-docent-part]):hover {
+    background: var(--docent-color-hover);
+  }
+}
+
+/* Buttons and links that look like buttons */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-block-size: 2.5rem;
+  padding: 0 1.1rem;
+  border: 1px solid var(--docent-color-border);
+  border-radius: 10px;
+  background: var(--docent-color-surface);
+  color: var(--docent-color-text);
+  font-weight: 550;
+  text-decoration: none;
+}
+
+.btn:hover {
+  background: var(--docent-color-hover);
+}
+
+.btn-primary {
+  border-color: transparent;
+  background: var(--docent-color-accent);
+  color: var(--docent-color-accent-text);
+}
+
+.btn-primary:hover {
+  background: var(--docent-color-accent);
+  filter: brightness(1.08);
+}
+
+.btn-ghost,
+.site-tools > button:not([data-docent-part]) {
+  border-color: transparent;
+  background: transparent;
+  color: var(--docent-color-muted);
+}
+
+.btn-ghost:hover,
+.site-tools > button:not([data-docent-part]):hover {
+  color: var(--docent-color-text);
+  background: var(--docent-color-hover);
+}
+
+/* Frame */
+
+.site-frame {
+  display: flex;
+  align-items: stretch;
+  min-height: 100vh;
+}
+
+.site-column {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.site-main {
+  flex: 1 1 auto;
+  min-width: 0;
+  box-sizing: border-box;
+  inline-size: 100%;
+  max-inline-size: var(--site-width);
+  margin-inline: auto;
+  padding: 2.5rem 1.5rem 4rem;
+}
+
+.site-column {
+  container-type: inline-size;
+}
+
+/* Copy buttons on code blocks, on the landing page and in the docs. */
+.code-tools button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+}
+
+/* Site header: the landing page and the playground. */
+
+.site-header,
+.site-footer {
+  color: var(--docent-color-text);
+}
+
+.site-header {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: calc(var(--docent-z-index, 1000) + 2);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.5rem;
+  min-block-size: var(--site-header-height);
+  box-sizing: border-box;
+  padding: 0.5rem max(1.5rem, (100% - var(--site-width)) / 2 + 1.5rem);
+  font-size: 0.93rem;
+  background: var(--site-bg);
+  border-bottom: 1px solid var(--docent-color-line);
+}
+
+.site-brand,
+.site-nav,
+.site-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.site-brand {
+  gap: 0.55rem;
+}
+
+.site-nav a,
+.site-tools > a {
+  padding: 0.4rem 0.7rem;
+  border-radius: 8px;
+  color: var(--docent-color-muted);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.site-nav a:hover,
+.site-tools > a:hover {
+  color: var(--docent-color-text);
+  background: var(--docent-color-hover);
+}
+
+.site-nav a[aria-current="page"] {
+  color: var(--docent-color-text);
+  background: var(--docent-color-hover);
+}
+
+.site-tools {
+  margin-inline-start: auto;
+  gap: 0.35rem;
+}
+
+.site-tools > button:not([data-docent-part]) {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-block-size: 2.25rem;
+}
+
+.site-tools > button.site-search {
+  min-inline-size: 11rem;
+  justify-content: flex-start;
+  border-color: var(--docent-color-line);
+  background: var(--site-subtle);
+}
+
+.site-tools > button.site-search:hover {
+  background: var(--docent-color-hover);
+}
+
+.site-tools svg {
+  flex: none;
+}
+
+.wordmark {
+  font-size: 1.45rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--docent-color-text);
+  text-decoration: none;
+}
+
+.site-tools > a,
+.site-tools > button[data-theme] {
+  display: grid;
+  place-items: center;
+  padding: 0;
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+}
+[data-help="site.header.help"] button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+}
+[data-help="site.header.help"] button {
+  margin-inline-start: 0.4rem;
+  padding: 0.45rem 0.95rem;
+}
+@container (max-width: 850px) {
+  .site-tools > button.site-search {
+    min-inline-size: 0;
+    padding: 0.45rem;
+    background: transparent;
+    border: 0;
+  }
+  .site-search span {
+    display: none;
+  }
+}
+@media (max-width: 640px) {
+  :root {
+    --site-header-height: 96px;
+  }
+}
+@container (max-width: 640px) {
+  .site-header {
+    gap: 0;
+    padding: 0.55rem 0.8rem 0.25rem;
+  }
+  .site-nav {
+    order: 3;
+    width: 100%;
+    margin-inline-start: -0.65rem;
+  }
+  .site-tools {
+    gap: 0;
+  }
+  .site-tools > a,
+  .site-tools > button[data-theme] {
+    width: 32px;
+  }
+  .wordmark {
+    font-size: 1.15rem;
+  }
+  [data-help="site.header.help"] button {
+    padding: 0.4rem 0.6rem;
+    margin: 0;
+  }
+}
+
+/* On the narrowest phones the brand and the tools share one row; GitHub is
+   also in the footer, so it gives way. */
+@container (max-width: 480px) {
+  .site-tools > a[data-help="site.header.github"] {
+    display: none;
+  }
+}
+
+/* Docs sidebar (Fumadocs docs layout) */
+
+#nd-sidebar .wordmark,
+#nd-subnav .wordmark {
+  gap: 0.5rem;
+  font-size: 1.15rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--docent-color-text);
+  text-decoration: none;
+}
+
+/* components/docs/toc.tsx renders an h2 title in place of this h3. */
+[data-help="site.docs.toc"] #toc-title {
+  display: none;
+}
+
+.site-help {
+  display: flex;
+  align-items: center;
+}
+
+#nd-subnav .site-help {
+  justify-content: flex-end;
+  margin-inline-end: 0.25rem;
+}
+
+.site-help [data-docent-part="button"] {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  border-radius: 999px;
+  padding: 0.25rem 0.7rem;
+  font-size: 0.8125rem;
+}
+
+/* Colour dots in the site's select menus. */
+.site-swatch {
+  flex: none;
+  inline-size: 0.75rem;
+  block-size: 0.75rem;
+  border-radius: 999px;
+  box-shadow: inset 0 0 0 1px rgb(0 0 0 / 12%);
+}
+
+.skip-link {
+  position: absolute;
+  inset-inline-start: 0.5rem;
+  inset-block-start: -4rem;
+}
+
+/* Notebook brings its own skip link to the docs page. */
+#nd-subnav .skip-link {
+  display: none;
+}
+
+.skip-link:focus {
+  inset-block-start: 0.5rem;
+  z-index: 2;
+}
+
+.site-footer {
+  border-top: 1px solid var(--docent-color-line);
+  background: var(--site-subtle);
+}
+
+.site-footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  box-sizing: border-box;
+  max-inline-size: var(--site-width);
+  margin-inline: auto;
+  padding: 2rem 1.5rem 2.5rem;
+  font-size: 0.92rem;
+}
+
+.site-footer p {
+  margin: 0;
+}
+
+.site-footer .footer-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 600;
+}
+
+.site-footer .footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+}
+
+.site-footer .footer-links a {
+  color: var(--docent-color-text);
+  text-decoration: none;
+}
+
+.site-footer .footer-links a:hover {
+  text-decoration: underline;
+}
+
+.site-footer .footer-note {
+  flex-basis: 100%;
+  color: var(--docent-color-muted);
+}
+
+/* A top-layer popover ignores z-index. The audit only tags the demo,
+   so its badges and highlights should stop below the sticky navbar. */
+body:has(.audit) [data-docent-host="page"] {
+  --badge-top: var(--navbar-height, var(--site-header-height));
+  clip-path: inset(var(--badge-top) 0 0);
+}
+body:has(.site-header) [data-docent-part="panel"][data-docent-mode="sheet"] {
+  max-block-size: calc(
+    100dvh -
+    var(--navbar-height, var(--site-header-height))
+  );
+}
+body:has([data-docent-sheet="half"]) [data-docent-host="page"] {
+  clip-path: inset(var(--badge-top, 0px) 0 60vh);
+}
+body:has([data-docent-sheet="full"]) [data-docent-host="page"] {
+  clip-path: inset(100%);
+}
+body:has([data-docent-sheet="bar"]) [data-docent-host="page"] {
+  clip-path: inset(var(--badge-top, 0px) 0 65px);
+}
+
+/* Help drawer */
+[data-docent-part="panel"] {
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+[data-docent-part="panel"][data-docent-mode="docked"] {
+  flex: none;
+  box-shadow: -10px 0 30px #123e3109;
+}
+[data-docent-part="panel"] > header {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 1;
+  background: var(--docent-color-surface);
+  padding: 1rem;
+}
+[data-docent-part="panel"] > header h2 {
+  font-size: 1.3em;
+  font-weight: 750;
+}
+[data-docent-part="panel"] [data-docent-action="close"] {
+  inline-size: 32px;
+  block-size: 32px;
+  padding: 0;
+  font-size: 0;
+  background: var(--site-subtle);
+  border-radius: 50%;
+}
+[data-docent-part="panel"] [data-docent-action="close"]::before {
+  content: "";
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  background:
+    linear-gradient(
+      45deg,
+      transparent 44%,
+      currentColor 45% 55%,
+      transparent 56%
+    ),
+    linear-gradient(
+      -45deg,
+      transparent 44%,
+      currentColor 45% 55%,
+      transparent 56%
+    );
+}
+[data-docent-part="panel"] [role="tablist"] {
+  gap: 4px;
+  margin-inline: 1rem;
+  padding: 4px;
+  border: 0;
+  background: var(--docent-color-hover);
+  border-radius: 11px;
+}
+[data-docent-part="panel"] [role="tab"] {
+  flex: 1;
+  border: 0;
+  border-radius: 8px;
+  margin: 0;
+  min-block-size: 32px;
+}
+[data-docent-part="panel"] [role="tab"][aria-selected="true"] {
+  color: var(--docent-color-accent);
+  background: var(--docent-color-surface);
+  box-shadow: 0 1px 4px #142d261c;
+}
+[data-docent-part="panel"] [data-docent-part="group"],
+[data-docent-part="panel"] [data-docent-part="guide-group"] {
+  letter-spacing: 0.1em;
+  color: var(--docent-color-accent);
+  padding: 1rem 1.25rem 0.35rem;
+}
+[data-docent-part="panel"] [data-docent-part="topic"] {
+  margin-inline: 10px;
+  padding-block: 2px 9px;
+  border-radius: 10px;
+}
+[data-docent-part="panel"] [data-docent-part="row-title"] {
+  font-size: 1.06em;
+  font-weight: 680;
+}
+[data-docent-part="panel"] [data-docent-part="row-summary"] {
+  font-size: 0.96em;
+}
+[data-docent-part="panel"] [data-docent-action="go-to"] {
+  background: var(--site-subtle);
+  border: 1px solid var(--docent-color-line);
+}
+[data-docent-part="panel"] [data-docent-action="go-to"]:hover,
+[data-docent-part="panel"] [data-docent-action="close"]:hover {
+  background: var(--docent-color-accent-soft);
+  color: var(--docent-color-accent);
+}
+@media (forced-colors: active) {
+  [data-docent-part="panel"] [data-docent-action="close"] {
+    font-size: inherit;
+    inline-size: auto;
+  }
+  [data-docent-part="panel"] [data-docent-action="close"]::before {
+    display: none;
+  }
+}
+
+/* Landing */
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 6rem;
+  min-width: 0;
+}
+
+.stack > section > h2,
+.section-title {
+  margin: 0 0 0.75rem;
+  font-size: clamp(1.6rem, 2.5vw, 2rem);
+}
+
+.section-lede {
+  max-inline-size: 42rem;
+  margin: 0 0 2rem;
+  color: var(--docent-color-muted);
+  font-size: 1.08rem;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 3rem;
+  align-items: center;
+  padding-block-start: 1.5rem;
+}
+
+.hero h1 {
+  margin: 0 0 1.45rem;
+  font-size: clamp(3.25rem, 6.7cqi, 5.55rem);
+  font-weight: 720;
+  letter-spacing: -0.071em;
+  line-height: 1.01;
+}
+.hero em {
+  display: block;
+  color: var(--docent-color-accent);
+  font:
+    italic 1.06em / 1.04 Georgia,
+    "Times New Roman",
+    serif;
+  letter-spacing: -0.065em;
+}
+.eyebrow,
+.kit-hint strong {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  color: var(--docent-color-accent);
+  font-weight: 650;
+  font-size: 0.86rem;
+}
+.eyebrow {
+  margin: 0 0 1.25rem;
+}
+.eyebrow::before,
+.kit-hint strong::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  background: currentColor;
+  border-radius: 50%;
+  box-shadow: 0 0 0 4px var(--docent-color-accent-soft);
+  margin-inline: 4px;
+}
+.lede {
+  max-inline-size: 28rem;
+  margin: 0 0 1.8rem;
+  font-size: 1.18rem;
+  line-height: 1.55;
+  color: var(--docent-color-muted);
+}
+.hero .btn {
+  min-height: 48px;
+  border-color: var(--docent-color-line);
+  font-size: 0.96rem;
+}
+.hero .btn-primary {
+  border-color: transparent;
+}
+.hero .btn svg {
+  font-size: 1.2rem;
+}
+
+.lede,
+.site-code pre,
+.registry-editor textarea,
+.table-scroll {
+  overflow-wrap: anywhere;
+}
+
+.cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin: 0 0 1.5rem;
+}
+
+.install-line {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  max-inline-size: 28rem;
+  padding: 0.35rem 0.35rem 0.35rem 1rem;
+  border: 1px solid var(--docent-color-line);
+  border-radius: 12px;
+  background: var(--site-subtle);
+}
+
+.install-line code {
+  flex: 1 1 auto;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+  font-family: var(--font-mono);
+  font-size: 0.79rem;
+  color: var(--docent-color-text);
+}
+
+.install-line code span {
+  display: inline-block;
+  max-width: 100%;
+}
+.install-line code::before {
+  content: "$ ";
+  color: var(--docent-color-muted);
+}
+
+.install-line button {
+  flex: none;
+  font-size: 0.85rem;
+  border: 0;
+  background: transparent;
+  color: var(--docent-color-muted);
+  padding: 0.5rem;
+}
+
+.cluster,
+.toolbar,
+.kit-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.demo {
+  position: relative;
+  min-width: 0;
+  margin: 1.2rem auto 0;
+  width: min(100%, 31rem);
+}
+.demo::before {
+  content: "";
+  position: absolute;
+  inset: -3rem -1.4rem -1rem;
+  z-index: -1;
+  background:
+    radial-gradient(
+      color-mix(in srgb, var(--docent-color-accent) 25%, transparent) 1px,
+      transparent 1.2px
+    )
+    center / 16px 16px;
+  mask-image: radial-gradient(ellipse, #000 58%, transparent 78%);
+}
+.kit {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--docent-color-line);
+  border-radius: 18px;
+  background: var(--docent-color-surface);
+  box-shadow:
+    0 20px 45px -14px #0c3f322b,
+    0 3px 10px #16352b0a;
+  font-size: 0.93rem;
+}
+.kit-cover {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.5rem;
+  background: #123b32 url(/ridge.svg) center / cover;
+  min-height: 134px;
+  padding: 1rem 1.4rem;
+}
+.kit-cover h2 {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-size: 1.32rem;
+  color: white;
+  margin: 0;
+  overflow-wrap: anywhere;
+  min-width: 0;
+  text-shadow: 0 1px 4px #14372a;
+}
+.kit-cover svg {
+  flex: none;
+}
+.kit-cover button {
+  background: #fff;
+  color: #143c32;
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+.kit-body {
+  padding: 1rem 1.4rem 1.2rem;
+}
+.kit-toolbar {
+  justify-content: space-between;
+}
+.kit-toolbar h3 {
+  font-size: 1.1rem;
+  margin: 0;
+}
+.kit input {
+  min-width: 0;
+  border-color: var(--docent-color-line);
+}
+.kit-filter {
+  position: relative;
+  display: flex;
+  align-items: center;
+  color: var(--docent-color-muted);
+}
+.kit-filter svg {
+  position: absolute;
+  left: 0.6rem;
+  pointer-events: none;
+}
+.kit-filter input {
+  width: 7.5rem;
+  padding: 0.3rem 0.5rem 0.3rem 2rem;
+  font-size: 0.85rem;
+}
+.kit-items {
+  list-style: none;
+  padding: 0;
+  margin: 0.35rem 0 0.9rem;
+  max-height: 13rem;
+  overflow: auto;
+}
+.kit-items li {
+  padding: 0.55rem 0.2rem;
+  overflow-wrap: anywhere;
+}
+.kit-items li + li {
+  border-top: 1px solid var(--docent-color-line);
+}
+.kit-items label {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  cursor: pointer;
+}
+.kit-items input {
+  width: 17px;
+  height: 17px;
+  flex: none;
+  accent-color: var(--docent-color-accent);
+  cursor: pointer;
+}
+.kit-items input:checked + span {
+  text-decoration: line-through;
+  color: var(--docent-color-muted);
+}
+.kit-add {
+  display: flex;
+  gap: 0.6rem;
+}
+.kit-add input {
+  flex: 1;
+}
+.kit-add button {
+  background: var(--docent-color-accent);
+  color: var(--docent-color-accent-text);
+  border: 0;
+  padding: 0.5rem 1rem;
+}
+.kit-add button::before {
+  content: "+ ";
+}
+.kit-add button:not([data-docent-part]):hover {
+  background: var(--docent-color-accent);
+  filter: brightness(1.1);
+}
+.kit-actions {
+  display: flex;
+  gap: 0.8rem;
+  background: var(--site-subtle);
+  border-top: 1px solid var(--docent-color-line);
+  padding: 0.55rem 1.1rem;
+}
+.kit-actions button {
+  background: transparent;
+  border: none;
+  padding: 0.25rem;
+  color: var(--docent-color-muted);
+  font-size: 0.85rem;
+}
+.kit-actions svg {
+  font-size: 1rem;
+}
+.kit-hint {
+  text-align: center;
+  color: var(--docent-color-muted);
+  margin: 1.25rem 0 0;
+  font-size: 0.88rem;
+}
+.kit-hint strong {
+  margin-right: 0.45rem;
+}
+
+/* How it works */
+
+.step {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+}
+
+.step-text p {
+  margin: 0;
+  color: var(--docent-color-muted);
+}
+
+/* Code blocks: the landing page and docs share this frame. */
+
+.site-code {
+  position: relative;
+  max-width: 100%;
+  min-width: 0;
+  margin-block: 1.25rem;
+}
+
+.step .site-code {
+  margin: 0;
+}
+
+.code-tools {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.4rem 0.75rem 0.4rem 1.1rem;
+  background: var(--docent-color-hover);
+  color: var(--docent-color-muted);
+  border: 1px solid var(--docent-color-line);
+  border-bottom: 0;
+  border-radius: 12px 12px 0 0;
+  font-size: 0.82rem;
+}
+.code-tools > span {
+  font: 600 0.76rem var(--font-mono);
+  text-transform: uppercase;
+}
+.code-tools button {
+  padding: 0.25rem 0.55rem;
+  border-color: var(--docent-color-line);
+}
+
+.site-code pre,
+.prose .site-code pre {
+  margin: 0;
+  padding: 1.1rem;
+  max-width: 100%;
+  overflow-x: auto;
+  box-sizing: border-box;
+  border: 1px solid var(--docent-color-line);
+  border-radius: 0 0 12px 12px;
+  background: var(--site-subtle);
+  color: var(--docent-color-text);
+  font-family: var(--font-mono);
+  font-size: 0.84rem;
+  line-height: 1.65;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.site-code pre code,
+.site-code pre code span,
+.site-code pre .line {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  background: none;
+  font: inherit;
+  white-space: inherit;
+  box-shadow: none;
+}
+
+/* Shiki colours arrive as classes, because the strict style policy drops
+   inline style attributes. app/shiki.css maps each class to a colour. */
+.site-code pre.shiki code span {
+  color: var(--shiki-light, var(--docent-color-text));
+}
+
+html.dark .site-code pre.shiki code span {
+  color: var(--shiki-dark, var(--docent-color-text));
+}
+
+.sizes {
+  margin-block-start: 2.5rem;
+}
+
+.size-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 21rem), 1fr));
+  grid-auto-rows: 1fr;
+  gap: 0.5rem;
+  margin: 0;
+}
+
+.size-grid div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-width: 0;
+  padding: 0.55rem 0.8rem;
+  border: 1px solid var(--docent-color-line);
+  border-radius: 10px;
+  font-size: 0.88rem;
+}
+
+.size-grid dt {
+  min-width: 0;
+  overflow: hidden;
+  color: var(--docent-color-muted);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.size-grid dd {
+  flex: none;
+  margin: 0;
+  white-space: nowrap;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+
+/* Comparison */
+
+.table-scroll {
+  position: relative;
+  max-width: 100%;
+  min-width: 0;
+  overflow-x: auto;
+  border: 1px solid var(--docent-color-line);
+  border-radius: 14px;
+}
+
+.table-scroll table {
+  inline-size: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  min-width: 52rem;
+  font-size: 0.9rem;
+}
+
+/* Five equal columns: the topic and the four tools. */
+.table-scroll thead th {
+  inline-size: calc(100% / 5);
+}
+
+.table-scroll caption {
+  padding: 0.75rem 1rem;
+  text-align: start;
+  color: var(--docent-color-muted);
+  font-size: 0.85rem;
+  border-bottom: 1px solid var(--docent-color-line);
+}
+
+.table-scroll th,
+.table-scroll td {
+  padding: 0.75rem 1rem;
+  text-align: start;
+  vertical-align: top;
+  border-bottom: 1px solid var(--docent-color-line);
+}
+
+.table-scroll tbody tr:last-child > * {
+  border-bottom: 0;
+}
+
+.table-scroll thead th {
+  background: var(--site-subtle);
+  font-weight: 600;
+}
+
+.table-scroll th[scope="row"] {
+  font-weight: 600;
+}
+
+.table-scroll td a,
+.table-scroll thead a,
+.compare-cards dd a {
+  color: inherit;
+  text-decoration: underline dotted;
+  text-decoration-color: var(--docent-color-border);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+
+.table-scroll td a:hover,
+.table-scroll thead a:hover,
+.compare-cards dd a:hover {
+  text-decoration-color: currentColor;
+}
+
+.table-scroll tr > :nth-child(2) {
+  background: var(--docent-color-accent-soft);
+}
+
+.table-scroll thead th:nth-child(2) {
+  color: var(--docent-color-accent);
+}
+
+.table-scroll tbody tr:hover > :not(:nth-child(2)) {
+  background: var(--site-subtle);
+}
+
+.compare-none {
+  color: var(--docent-color-muted);
+}
+
+.compare-cards {
+  display: none;
+}
+
+.frameworks,
+.framework-grid,
+.framework-grid a {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1.25rem;
+}
+.frameworks {
+  padding: 2rem 0;
+  border-block: 1px solid var(--docent-color-line);
+  gap: 3rem;
+  margin-block: -1.75rem;
+  color: var(--docent-color-muted);
+}
+.framework-grid {
+  flex: 1;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+.framework-grid a {
+  gap: 0.55rem;
+  font-weight: 650;
+  font-size: 1.08rem;
+  color: inherit;
+  text-decoration: none;
+}
+.framework-grid a:hover {
+  color: var(--docent-color-accent);
+}
+@container (max-width: 819px) {
+  .frameworks {
+    flex-direction: column;
+    gap: 1rem;
+  }
+  .framework-grid {
+    justify-content: center;
+  }
+  .hero {
+    width: min(100%, 31rem);
+    margin: auto;
+  }
+  .hero-grid {
+    gap: 2rem;
+  }
+  .demo::before {
+    inset-inline: -0.8rem;
+  }
+  .hero .btn {
+    padding-inline: 0.8rem;
+    font-size: 0.86rem;
+  }
+  .kit-cover,
+  .kit-body {
+    padding-inline: 1rem;
+  }
+}
+
+/* Playground */
+
+.play-panel {
+  padding: 1.5rem;
+  border: 1px solid var(--docent-color-line);
+  border-radius: 16px;
+  background: var(--docent-color-surface);
+}
+
+.play-panel > h2,
+.play-panel > h3 {
+  margin: 0 0 1rem;
+  font-size: 1.1rem;
+}
+
+.registry-editor {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 1rem;
+  border: 1px solid var(--docent-color-line);
+  border-radius: 16px;
+  background: var(--site-subtle);
+}
+
+.registry-editor label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.registry-editor textarea {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  min-height: 22rem;
+  padding: 0.85rem;
+  border-color: var(--docent-color-line);
+  border-radius: 10px;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  line-height: 1.6;
+  resize: vertical;
+}
+
+.registry-editor > button {
+  align-self: flex-start;
+}
+
+.example-links h2 {
+  margin: 1rem 0 0.35rem;
+  font-size: 1.25rem;
+}
+
+.example-links > p {
+  margin: 0 0 1rem;
+  color: var(--docent-color-muted);
+}
+
+.example-links ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 11rem), 1fr));
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.example-links a {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--docent-color-line);
+  border-radius: 12px;
+  color: var(--docent-color-text);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.example-links a::after {
+  content: "\2197";
+  color: var(--docent-color-muted);
+}
+
+.example-links a:hover {
+  border-color: var(--docent-color-accent);
+  background: var(--docent-color-accent-soft);
+}
+
+.toolbar {
+  align-items: flex-start;
+  min-width: 0;
+  max-width: 100%;
+  margin: 0;
+  padding: 0.5rem;
+}
+
+.ledger,
+.scroller-outer,
+.scroller-inner {
+  max-width: 100%;
+  overflow: auto;
+  border: 1px solid var(--docent-color-line);
+  border-radius: 10px;
+}
+
+.ledger {
+  height: 20rem;
+  position: relative;
+}
+
+.ledger-key {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--site-subtle);
+  font-weight: 600;
+}
+
+.ledger-row {
+  display: flex;
+  align-items: center;
+  padding-inline: 0.75rem;
+  box-sizing: border-box;
+}
+
+.scroller-outer {
+  height: 18rem;
+}
+
+.scroller-inner {
+  height: 12rem;
+  margin: 0.5rem;
+}
+
+.sticky-bar {
+  position: sticky;
+  top: 0;
+  background: var(--docent-color-surface);
+  padding: 0.5rem;
+  border-bottom: 1px solid var(--docent-color-line);
+}
+
+.spacer {
+  height: 40rem;
+}
+
+/* Dialogs and the drawer */
+
+/* The search dialog is Fumadocs-styled; these are the playground's. */
+:where(dialog:not(.site-search-dialog)),
+.dialog-content,
+.drawer {
+  background: var(--docent-color-surface);
+  color: var(--docent-color-text);
+  border: 1px solid var(--docent-color-line);
+  border-radius: 14px;
+  box-shadow: 0 24px 64px rgb(0 0 0 / 25%);
+}
+
+:where(dialog:not(.site-search-dialog)) {
+  padding: 1.5rem;
+  max-width: min(26rem, calc(100vw - 2rem));
+}
+
+:where(dialog:not(.site-search-dialog)) h2,
+:where(dialog:not(.site-search-dialog)) h3,
+.dialog-content h2,
+.dialog-content h3,
+.drawer h2,
+.drawer h3 {
+  margin: 0 0 1rem;
+  font-size: 1.15rem;
+}
+
+:where(dialog:not(.site-search-dialog)) label,
+.dialog-content label,
+.drawer label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  margin-block-end: 1rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+:where(dialog:not(.site-search-dialog))::backdrop,
+.dialog-overlay {
+  background: rgb(0 0 0 / 45%);
+}
+
+.dialog-overlay {
+  position: fixed;
+  inset: 0;
+}
+
+.dialog-content {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  padding: 1.5rem;
+  max-width: min(26rem, calc(100vw - 2rem));
+  max-height: calc(100vh - 2rem);
+  overflow: auto;
+}
+
+.drawer {
+  position: fixed;
+  inset-block: 0;
+  inset-inline-end: 0;
+  width: min(22rem, 100vw);
+  box-sizing: border-box;
+  padding: 1.5rem;
+  overflow: auto;
+  z-index: 20;
+  border-radius: 0;
+}
+
+.drawer textarea {
+  min-block-size: 8rem;
+}
+
+.issue-list {
+  margin: 0;
+  padding: 0.75rem 0.75rem 0.75rem 2rem;
+  border: 1px solid #d93025;
+  border-radius: 10px;
+  color: var(--docent-color-text);
+  font-size: 0.85rem;
+}
+
+/* Breakpoints */
+
+@container (max-width: 720px) {
+  .site-main {
+    padding: 1.75rem 1rem 3rem;
+  }
+
+  .stack {
+    gap: 4rem;
+  }
+}
+
+@container (max-width: 720px) {
+  .compare-table {
+    display: none;
+  }
+
+  .compare-cards {
+    display: grid;
+    gap: 0.75rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .compare-cards > li {
+    padding: 1rem;
+    border: 1px solid var(--docent-color-line);
+    border-radius: 14px;
+  }
+
+  .compare-cards h3 {
+    margin: 0 0 0.75rem;
+    font-size: 1.05rem;
+  }
+
+  .compare-cards dl {
+    display: grid;
+    gap: 0.65rem;
+    margin: 0;
+  }
+
+  .compare-cards dl > div {
+    display: grid;
+    gap: 0.15rem;
+  }
+
+  .compare-cards dt {
+    color: var(--docent-color-muted);
+    font-size: 0.75rem;
+    font-weight: 650;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .compare-cards dd {
+    margin: 0;
+    font-size: 0.92rem;
+  }
+
+  .compare-cards dl > div:has(.compare-none) {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+}
+
+@container (min-width: 820px) {
+  .hero-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(2rem, 4cqi, 4rem);
+  }
+}
+@container (min-width: 960px) {
+  .step {
+    grid-template-columns: minmax(0, 18rem) minmax(0, 1fr);
+    gap: 2.5rem;
+    align-items: start;
+  }
+
+  .step-text {
+    padding-block-start: 0.5rem;
+  }
+}
+
+@media (forced-colors: active) {
+  [data-site-header],
+  .site-footer,
+  body,
+  .kit,
+  .play-panel,
+  .registry-editor,
+  dialog,
+  .dialog-content,
+  .drawer {
+    background: Canvas;
+    color: CanvasText;
+    border-color: CanvasText;
+  }
+
+  a,
+  .wordmark {
+    color: LinkText;
+  }
+
+  .btn,
+  .framework-grid a,
+  .example-links a {
+    border-color: ButtonText;
+  }
+}

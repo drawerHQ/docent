@@ -1,0 +1,306 @@
+/* The Customize drawer (components/customize/customizer.tsx). */
+
+.cz-trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 34px;
+  block-size: 34px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--color-fd-muted-foreground, var(--docent-color-muted));
+  cursor: pointer;
+}
+
+.cz-trigger:hover,
+.cz-trigger[aria-expanded="true"] {
+  background: var(--docent-color-hover);
+  color: var(--docent-color-text);
+}
+
+.cz {
+  position: fixed;
+  z-index: 40;
+  inset-block: calc(var(--site-header-height, 56px) + 0.5rem) 0.75rem;
+  inset-inline-start: 0.75rem;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  /* Ends 12px inside the docs sidebar's edge (Fumadocs' 268px sidebar). */
+  inline-size: min(244px, calc(100vw - 1.5rem));
+  border: 1px solid var(--docent-color-line);
+  border-radius: 16px;
+  background: var(--docent-color-surface);
+  color: var(--docent-color-text);
+  box-shadow: var(--docent-shadow);
+  font-family: var(--font-sans, system-ui, sans-serif);
+  overflow: hidden;
+}
+
+.cz-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 1rem 0.25rem 1.25rem;
+}
+
+.cz-head h2 {
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+.cz-close {
+  display: inline-flex;
+  padding: 0.35rem;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--docent-color-muted);
+  cursor: pointer;
+}
+
+.cz-close:hover {
+  background: var(--docent-color-hover);
+  color: var(--docent-color-text);
+}
+
+.cz-intro {
+  margin: 0;
+  padding: 0 1.25rem 0.75rem;
+  border-block-end: 1px solid var(--docent-color-line);
+  color: var(--docent-color-muted);
+  font-size: 0.85rem;
+}
+
+.cz-rows {
+  flex: 1;
+  overflow-y: auto;
+  padding-block: 0.25rem;
+}
+
+/* Each row is one button: the site's popover select, with a trigger that
+   shows the label, the value, and a picture of it. */
+.cz-row {
+  padding-inline: 0.5rem;
+}
+
+.cz .cz-pick {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  box-sizing: border-box;
+  inline-size: 100%;
+  block-size: auto;
+  min-block-size: 3.4rem;
+  padding: 0.5rem 0.75rem;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--docent-color-text);
+  text-align: start;
+  font: inherit;
+  cursor: pointer;
+}
+
+.cz .cz-pick:hover,
+.cz .cz-pick[aria-expanded="true"] {
+  background: var(--docent-color-hover);
+}
+
+.cz .cz-pick:focus-visible {
+  outline: 2px solid var(--docent-color-highlight);
+  outline-offset: -2px;
+}
+
+.cz-label {
+  display: grid;
+  gap: 0.05rem;
+}
+
+.cz-label > span {
+  color: var(--docent-color-muted);
+  font-size: 0.8rem;
+  font-weight: 400;
+}
+
+.cz-label strong {
+  font-size: 0.98rem;
+  font-weight: 600;
+}
+
+.cz-icon {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  inline-size: 28px;
+  block-size: 28px;
+  color: var(--docent-color-text);
+}
+
+/* Option swatches in the popover list. */
+.site-swatch.cz-sw-accent-forest {
+  background: #08694f;
+}
+.site-swatch.cz-sw-accent-ocean {
+  background: #205ac4;
+}
+.site-swatch.cz-sw-accent-plum {
+  background: #7842ab;
+}
+.site-swatch.cz-sw-accent-ember {
+  background: #af411f;
+}
+.site-swatch.cz-sw-accent-slate {
+  background: #3d5166;
+}
+.site-swatch.cz-sw-accent-rose {
+  background: #b02458;
+}
+html.dark .site-swatch.cz-sw-accent-forest {
+  background: #80dfbd;
+}
+html.dark .site-swatch.cz-sw-accent-ocean {
+  background: #96baff;
+}
+html.dark .site-swatch.cz-sw-accent-plum {
+  background: #d6adff;
+}
+html.dark .site-swatch.cz-sw-accent-ember {
+  background: #ffab89;
+}
+html.dark .site-swatch.cz-sw-accent-slate {
+  background: #a7bdd4;
+}
+html.dark .site-swatch.cz-sw-accent-rose {
+  background: #ff9dbf;
+}
+.site-swatch.cz-sw-base-sage {
+  background: linear-gradient(135deg, #f5f8f6 50%, #344440 50%);
+}
+.site-swatch.cz-sw-base-neutral {
+  background: linear-gradient(135deg, #fafafa 50%, #333333 50%);
+}
+.site-swatch.cz-sw-base-stone {
+  background: linear-gradient(135deg, #fafaf9 50%, #35312e 50%);
+}
+.site-swatch.cz-sw-base-zinc {
+  background: linear-gradient(135deg, #fafafa 50%, #323238 50%);
+}
+
+.cz-swatch {
+  inline-size: 20px;
+  block-size: 20px;
+  border-radius: 999px;
+  background: var(--cz-swatch, var(--docent-color-accent));
+}
+
+.cz-base {
+  inline-size: 20px;
+  block-size: 20px;
+  border: 1px solid var(--docent-color-line);
+  border-radius: 999px;
+}
+.cz-base[data-base="Sage"] {
+  background: linear-gradient(135deg, #f5f8f6 50%, #344440 50%);
+}
+.cz-base[data-base="Neutral"] {
+  background: linear-gradient(135deg, #fafafa 50%, #333333 50%);
+}
+.cz-base[data-base="Stone"] {
+  background: linear-gradient(135deg, #fafaf9 50%, #35312e 50%);
+}
+.cz-base[data-base="Zinc"] {
+  background: linear-gradient(135deg, #fafafa 50%, #323238 50%);
+}
+
+.cz-radius {
+  inline-size: 16px;
+  block-size: 16px;
+  border-block-start: 2px solid currentColor;
+  border-inline-end: 2px solid currentColor;
+}
+.cz-radius[data-radius="Sharp"] {
+  border-start-end-radius: 1px;
+}
+.cz-radius[data-radius="Default"] {
+  border-start-end-radius: 6px;
+}
+.cz-radius[data-radius="Round"] {
+  border-start-end-radius: 14px;
+}
+
+.cz-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  background: var(--docent-color-accent);
+  color: var(--docent-color-accent-text);
+  font-weight: 700;
+}
+.cz-badge[data-badge="Small"] {
+  inline-size: 16px;
+  block-size: 16px;
+  font-size: 0.6rem;
+}
+.cz-badge[data-badge="Default"] {
+  inline-size: 20px;
+  block-size: 20px;
+  font-size: 0.7rem;
+}
+.cz-badge[data-badge="Large"] {
+  inline-size: 24px;
+  block-size: 24px;
+  font-size: 0.78rem;
+}
+
+.cz-aa {
+  font-size: 1.15rem;
+  font-weight: 500;
+}
+
+/* Copy CSS, Shuffle and Reset share one row. */
+.cz-actions {
+  display: flex;
+  gap: 0.3rem;
+  padding: 0.75rem 0.6rem;
+  border-block-start: 1px solid var(--docent-color-line);
+}
+
+.cz-actions button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1 1 auto;
+  min-inline-size: 0;
+  gap: 0.25rem;
+  min-block-size: 2.25rem;
+  padding: 0 0.3rem;
+  border: 1px solid var(--docent-color-line);
+  border-radius: 10px;
+  background: var(--docent-color-surface);
+  color: var(--docent-color-text);
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 550;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.cz-actions button:hover {
+  background: var(--docent-color-hover);
+}
+
+@media (forced-colors: active) {
+  .cz {
+    border-color: CanvasText;
+  }
+
+  .cz .cz-pick:focus-visible {
+    outline: 2px solid Highlight;
+  }
+}

@@ -1,0 +1,10 @@
+---
+title: Ark, Chakra, and Zag
+description: An Ark UI dialog is detected from aria-modal. Ark is built on Zag.js, and Chakra UI v3 uses Ark.
+---
+
+Ark UI sets `aria-modal="true"` on an open modal dialog. Ark UI is built on Zag.js. Chakra UI v3 uses Ark, so a Chakra dialog that goes through Ark sets the same attribute. docent records reason `aria-modal` and lists the tagged controls inside the dialog. The tests cover Ark. They do not cover Chakra or Zag on their own.
+
+While the modal is open, the docked panel is read-only and shows “Use the list inside the dialog”. The scope index inside the dialog stays interactive. See [Radix and shadcn](/docs/dialogs/radix). A manual screen-reader pass has not been done yet.
+
+`/modal/ark` expects reason `aria-modal` and topics `modal.primary` and `modal.secondary`.

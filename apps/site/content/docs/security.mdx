@@ -1,0 +1,20 @@
+---
+title: Security and privacy
+description: Apart from its own code-split chunk, docent makes no network requests.
+---
+
+Apart from loading their own code-split chunk from your origin, the packages make no network requests. A remote provider calls the `load` function you pass. That request is yours. The cache object is also yours. Core never touches it except to read and write through the methods you implement.
+
+`e2e/security.spec.ts` checks this on the React, DOM, Vue, and Svelte apps and on six examples (react-vite, Next.js, React Router, Vue, Svelte, and vanilla), in Chromium, Firefox, and WebKit. It records every request and expects nothing beyond the app's own assets, except the remote page, which may fetch its help payload. It expects zero `setItem`, `removeItem`, and `clear` calls on `Storage`, zero cookie writes, zero IndexedDB opens, zero Cache API opens, and zero `sendBeacon` calls. It does not claim anything beyond that.
+
+This website counts pages with self-hosted Umami when the build enables it. Umami sets no cookies.
+
+`onEvent` emits `select-topic` with the id and the instance count when you select a topic. Nothing is posted unless your adapter does it.
+
+Descriptions use a small Markdown subset: bold, code, links, and lists. `safeHref` allows `http` and `https` URLs and relative URLs. It rejects other schemes, control characters, whitespace, a raw backslash, and a protocol-relative URL that starts with `//`. It also rejects character references that decode to a blocked scheme. A link counts as internal only when it stays on the base origin for both an `https` base and an `http` base. Anything that can resolve to another host is external and rendered as such.
+
+A custom article renderer is your responsibility to keep safe. The built-in renderer does not use raw HTML from the registry.
+
+`docent draft` redaction is best effort. It replaces string literals that use a known key prefix (`sk-`, `pk_`, `ghp_`, `gho_`, `xox`, `AKIA`, `AIza`, `eyJ`), high-entropy tokens of 20 characters or more, and URLs that contain credentials. It also redacts a value whose name contains key, token, secret, or password. Visible text on the control is sent. The command prints a preview line (files, candidates, provider, model, and how many literals were redacted) before the request. Check that line. `--no-context` sends the element facts only, without the surrounding source lines. `--provider` and `--model` are required. There is no default model. `--yes` is required when stdout is not a terminal.
+
+To report a vulnerability, follow [SECURITY.md](https://github.com/drawerHQ/docent/blob/main/SECURITY.md) in the repository. Please don't open a public issue for it.

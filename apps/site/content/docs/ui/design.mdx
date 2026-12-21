@@ -1,0 +1,46 @@
+---
+title: The UX of in-app help
+description: Why docent pairs numbered controls with a help panel, how that design changes inside a dialog, and when a clearer label would do more good.
+---
+
+You change a trip name, then think better of it. Two buttons sit below the field. **Save trip name** is clear enough. But if you choose **Close settings**, will the old name survive?
+
+Try it on the [home page](/#kit-title). Press **Help** on the kit list, open **Settings**, and look for **Close settings** in the index. Its summary says “Close the dialog without saving.” Those last two words answer the question while the choice is still in front of you.
+
+That small interaction explains why we built docent. People can know exactly where a button is and still hesitate to press it.
+
+## Give people control over timing
+
+A tour works well when the order matters. If someone needs to create a project before they can invite a teammate, showing the sequence gives them a path through setup. The [Why docent page](/why#compare-title) compares that approach with other ways to offer help.
+
+Renaming a trip has a different rhythm. Someone might do it for the first time weeks after setup. Asking them to remember a detail from a welcome tour adds work at both ends. They have to learn it before they care and recall it when they do.
+
+We keep Help available so they can ask at the point of hesitation. The trade-off is discoverability. On the home page, the kit shows a preview of the numbered rows and a **Try it** prompt. The prompt disappears after the first click. Once someone knows where Help lives, the prompt has done its job.
+
+## Make the connection visible
+
+Look at **Filter** in the kit preview. The same number appears beside the field and its explanation. You can start at the field and find its meaning, or start with the explanation and find the field. Neither direction requires knowing what to call the filter icon.
+
+Numbers also let us keep the explanation outside the work area. Imagine a separate tooltip covering each item as you try to compare the list. With the panel open, you can keep reading while you check off a headlamp.
+
+There is a cost to every marker. Three checkboxes that all mean “packed” need one explanation. We group them under **Kit line** with a count. Select that row repeatedly to move the highlight between items. Use [one shared topic](/docs/concepts/topics) only when the action has the same consequence each time.
+
+## Keep help inside the current task
+
+Open the [Dialogs playground](/play?scenario=dialogs) and turn on Help. Choose **Open outer dialog**, then **Open inner dialog**. Watch what happens to **Outer note**.
+
+The outer field still exists, but you can't edit it while the inner dialog is open. Listing it beside **Inner note** would suggest both fields are available. The index follows the active dialog so the choices it presents match the choices you can make. Close the inner dialog and **Outer note** becomes relevant again.
+
+Screen space changes the same decision. On a wide display, a docked panel lets you compare a field and its explanation side by side. On a phone, that column would squeeze the form. A [resizable sheet](/docs/ui/panel) gives the form its width back, at the cost of covering part of it. Check that the field you're explaining stays visible when highlighted.
+
+## Decide what belongs in the interface
+
+Go back to **Close settings**. If people regularly open Help to find out whether that button saves changes, we'd try **Discard changes** when the form has edits. That puts the consequence where everyone can see it. A warning about permanent data loss belongs beside the action even if nobody ever opens Help.
+
+Use the panel for details some people need occasionally. Use a [longer guide](/docs/concepts/articles) when the answer spans several screens. The [docs introduction](/docs) shows how to connect a control to its explanation.
+
+## Test whether the answer helps
+
+Give someone a fresh kit list and ask them to change the trip name, then keep the original after all. Before they click, ask what they expect to happen. Avoid mentioning Help. Watch where they look, whether they leave the dialog to search, and whether the original name survives.
+
+Repeat with a second group using the clearer button label. Compare correct predictions and accidental saves. If the label alone resolves the hesitation, keep it. A successful design can mean fewer people need Help.

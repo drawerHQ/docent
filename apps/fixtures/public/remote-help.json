@@ -1,0 +1,6 @@
+{
+  "remote.topic": {
+    "title": "Remote topic",
+    "summary": "Loaded from a local JSON file."
+  }
+}

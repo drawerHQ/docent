@@ -1,0 +1,14 @@
+{
+  "registry": "src/help/registry.ts",
+  "articles": "src/help/articles.ts",
+  "include": ["src/**/*.{ts,tsx,js,jsx,mjs,vue,svelte,html,astro}"],
+  "exclude": ["**/*.test.*", "**/node_modules/**"],
+  "idPattern": "^[a-z0-9-]+(\\.[a-z0-9-]+)*$",
+  "coverage": [
+    {
+      "files": "src/projects/**/*.tsx",
+      "component": "Button",
+      "props": { "variant": "primary" }
+    }
+  ]
+}

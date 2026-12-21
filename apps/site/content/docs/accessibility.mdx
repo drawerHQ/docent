@@ -1,0 +1,20 @@
+---
+title: Accessibility
+description: docent aims at WCAG 2.2 AA. This page says what is automated and what has not been done.
+---
+
+The target is WCAG 2.2 level AA. The panel is a labelled complementary landmark. Rows expose their names. Badges sit in a separate layer. When a tagged control is focused, docent adds one `aria-describedby` id and leaves the accessible name alone.
+
+What is automated:
+
+- Whole-page axe, for WCAG 2.0, 2.1, and 2.2 at levels A and AA, on the React, DOM, Vue, and Svelte apps, in Chromium, Firefox, and WebKit, including every dialog that app mounts.
+- Panel axe in docked, floating, and sheet modes, and axe on each dialog's scope index, in the same three engines.
+- The forced-colours highlight outline stays drawn.
+- Reduced motion: docent runs no animation.
+- On this site, axe runs on the docs index. Contrast of at least 4.5:1 is measured here on the header, the body text, and the badges, in the light theme, the dark theme, and forced colours. Panel contrast is checked by axe.
+
+A manual screen-reader pass has not been done yet. Until that pass is recorded, treat the axe results as the automated bar, not as a substitute for VoiceOver, NVDA, or TalkBack.
+
+Known limit: while a modal is open, the docked panel is read-only and shows “Use the list inside the dialog”. When the dialog hides the rest of the page, the docked panel is hidden with it. The in-dialog scope index is the path. See [Radix and shadcn](/docs/dialogs/radix).
+
+Report a bug on [GitHub](https://github.com/drawerHQ/docent/issues).

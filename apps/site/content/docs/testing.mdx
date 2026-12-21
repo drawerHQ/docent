@@ -1,0 +1,43 @@
+---
+title: Testing
+description: You check that tagged controls have registry entries, in unit tests and in the browser.
+---
+
+`diagnose` walks the current document and returns a JSON-safe report: missing ids, repeated ids, `notRendered`, deprecated ids that are still in use, issues, and counts. It does not change the DOM. Pass `lookup` and, when you have one, the `registry`. `notRendered` lists registry entries whose level is `control` (the default) and that have no tagged control on the page. Screen and section entries are left out.
+
+```ts id="diagnose-call"
+import { defineHelp, diagnose } from "@drawerhq/docent-core";
+
+const registry = defineHelp({
+  "slips.add": { title: "Add slip", summary: "Add a slip to the inbox." },
+});
+
+export function report(): void {
+  const result = diagnose({
+    lookup: (id) => registry.get(id),
+    registry,
+  });
+  void result.counts;
+}
+```
+
+In Playwright, `docentDiagnose` injects the core IIFE and returns the same report. `expectNoMissing` fails the test when the report lists a missing id. Both come from `@drawerhq/docent-cli/playwright`.
+
+```ts
+import { docentDiagnose, expectNoMissing } from "@drawerhq/docent-cli/playwright";
+import type { Page } from "@playwright/test";
+
+export async function checkPage(page: Page): Promise<void> {
+  const result = await docentDiagnose(page, {
+    registry: "src/help/registry.ts",
+    pathname: "/inbox",
+  });
+  expectNoMissing(result);
+}
+```
+
+`docent coverage` is off until `docent.config.json` lists `coverage` rules. Each rule names files, a component, and props. `data-help-ignore` is the exclusion. With no rules, the command reports that coverage is not configured and exits 0. `docent coverage --strict` exits 1 when a configured rule finds a gap. Without `--strict` the exit code stays 0. Flags are listed on the [CLI](/docs/cli) page.
+
+`docent check` is the static pass. It exits 1 when a tag has no definition. Dynamic ids are warnings. `docent check --strict` exits 1 on those warnings too.
+
+Under a strict Content-Security-Policy, `docentDiagnose` needs Playwright `bypassCSP: true`, because it injects an inline script. See [Strict CSP](/docs/csp).

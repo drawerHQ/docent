@@ -1,0 +1,81 @@
+---
+title: React Router
+description: You pass the current location and navigate into the docent adapter so the index follows the route.
+---
+
+Install the packages, then generate the config and the registry:
+
+```text
+npm install @drawerhq/docent-core @drawerhq/docent-react @drawerhq/docent-theme
+npm install -D @drawerhq/docent-cli
+npx docent init
+```
+
+Import `@drawerhq/docent-theme/theme.css` once, at the root of the app, as the [React quickstart](/docs/quickstart/react) does.
+
+`docent init` writes `src/help/registry.ts`. That file default-exports `defineHelp` with two seed entries: `app.home` (a screen) and `app.help` (a control). Replace those entries, and import the file as `content`.
+
+If you leave `app.help` and no control is tagged `data-help="app.help"`, `docent check` warns `Potentially stale definition "app.help"`. Delete that seed entry, or tag a control with the id. The warning fails the command only with `--strict`.
+
+```ts path="help/registry.ts" also="vue,svelte" id="router-registry"
+import { defineHelp } from "@drawerhq/docent-core";
+
+export default defineHelp({
+  "slips.add": {
+    title: "Add slip",
+    summary: "Add a slip to the inbox.",
+  },
+  "slip-list.sort": {
+    title: "Sort",
+    summary: "Sort the list of slips.",
+  },
+});
+```
+
+Read the location and the navigate function from React Router and put them on the adapter:
+
+```tsx id="router-shell"
+import {
+  HelpButton,
+  HelpOverlay,
+  HelpPanel,
+  HelpProvider,
+} from "@drawerhq/docent-react";
+import type { ReactElement } from "react";
+import { useLocation, useNavigate } from "react-router";
+import content from "./help/registry";
+
+export function Shell(): ReactElement {
+  const { pathname } = useLocation();
+  const navigate = useNavigate();
+  return (
+    <HelpProvider
+      content={content}
+      adapter={{
+        pathname,
+        navigate(href: string) {
+          void navigate(href);
+        },
+      }}
+    >
+      <button type="button" data-help="slips.add">
+        Add
+      </button>
+      <button type="button" data-help="slip-list.sort">
+        Sort
+      </button>
+      <HelpButton>Help</HelpButton>
+      <HelpPanel />
+      <HelpOverlay />
+    </HelpProvider>
+  );
+}
+```
+
+The adapter is the only place docent hears about the router. Help links call `navigate`.
+
+```text
+npx docent check
+```
+
+The worked example is [react-router](https://github.com/drawerHQ/docent/tree/main/examples/react-router). Open it on [StackBlitz](https://stackblitz.com/github/drawerHQ/docent/tree/main/examples/react-router).

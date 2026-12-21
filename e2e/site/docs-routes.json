@@ -1,0 +1,237 @@
+[
+  {
+    "href": "/docs",
+    "title": "Introduction",
+    "sectionSample": true
+  },
+  {
+    "href": "/docs/quickstart/react",
+    "title": "React",
+    "sectionSample": true
+  },
+  {
+    "href": "/docs/quickstart/nextjs",
+    "title": "Next.js",
+    "sectionSample": false
+  },
+  {
+    "href": "/docs/quickstart/react-router",
+    "title": "React Router",
+    "sectionSample": false
+  },
+  {
+    "href": "/docs/quickstart/vue",
+    "title": "Vue",
+    "sectionSample": false
+  },
+  {
+    "href": "/docs/quickstart/svelte",
+    "title": "Svelte",
+    "sectionSample": false
+  },
+  {
+    "href": "/docs/quickstart/vanilla",
+    "title": "Vanilla",
+    "sectionSample": false
+  },
+  {
+    "href": "/docs/concepts/tags",
+    "title": "Tags and ids",
+    "sectionSample": true
+  },
+  {
+    "href": "/docs/concepts/topics",
+    "title": "Topics and instances",
+    "sectionSample": false
+  },
+  {
+    "href": "/docs/concepts/visibility",
+    "title": "Rendered, visible, and relevant",
+    "sectionSample": false
+  },
+  {
+    "href": "/docs/concepts/scopes",
+    "title": "Scopes, dialogs, and drawers",
+    "sectionSample": false
+  },
+  {
+    "href": "/docs/concepts/reading-order",
+    "title": "Reading order",
+    "sectionSample": false
+  },
+  {
+    "href": "/docs/concepts/articles",
+    "title": "Articles and route matching",
+    "sectionSample": false
+  },
+  {
+    "href": "/docs/concepts/lifecycle",
+    "title": "Content lifecycle",
+    "sectionSample": false
+  },
+  {
+    "href": "/docs/concepts/providers",
+    "title": "Content providers",
+    "sectionSample": false
+  },
+  {
+    "href": "/docs/concepts/shadow-dom",
+    "title": "Shadow DOM",
+    "sectionSample": false
+  },
+  {
+    "href": "/docs/concepts/canvas",
+    "title": "Canvas controls",
+    "sectionSample": false
+  },
+  {
+    "href": "/docs/dialogs/radix",
+    "title": "Radix and shadcn",
+    "sectionSample": true
+  },
+  {
+    "href": "/docs/dialogs/react-aria",
+    "title": "React Aria",
+    "sectionSample": false
+  },
+  {
+    "href": "/docs/dialogs/headless-ui",
+    "title": "Headless UI",
+    "sectionSample": false
+  },
+  {
+    "href": "/docs/dialogs/mui",
+    "title": "MUI",
+    "sectionSample": false
+  },
+  {
+    "href": "/docs/dialogs/ark",
+    "title": "Ark, Chakra, and Zag",
+    "sectionSample": false
+  },
+  {
+    "href": "/docs/dialogs/mantine",
+    "title": "Mantine",
+    "sectionSample": false
+  },
+  {
+    "href": "/docs/dialogs/native",
+    "title": "Native dialog",
+    "sectionSample": false
+  },
+  {
+    "href": "/docs/ui/panel",
+    "title": "Panel modes",
+    "sectionSample": true
+  },
+  {
+    "href": "/docs/ui/design",
+    "title": "The UX of in-app help",
+    "sectionSample": false
+  },
+  {
+    "href": "/docs/ui/icons",
+    "title": "Row icons",
+    "sectionSample": false
+  },
+  {
+    "href": "/docs/ui/theming",
+    "title": "Theming",
+    "sectionSample": false
+  },
+  {
+    "href": "/docs/ui/i18n",
+    "title": "Translations and RTL",
+    "sectionSample": false
+  },
+  {
+    "href": "/docs/ui/hotkeys",
+    "title": "Hotkeys",
+    "sectionSample": false
+  },
+  {
+    "href": "/docs/api/core",
+    "title": "@drawerhq/docent-core",
+    "sectionSample": true
+  },
+  {
+    "href": "/docs/api/react",
+    "title": "@drawerhq/docent-react",
+    "sectionSample": false
+  },
+  {
+    "href": "/docs/api/dom",
+    "title": "@drawerhq/docent-dom",
+    "sectionSample": false
+  },
+  {
+    "href": "/docs/api/vue",
+    "title": "@drawerhq/docent-vue",
+    "sectionSample": false
+  },
+  {
+    "href": "/docs/api/svelte",
+    "title": "@drawerhq/docent-svelte",
+    "sectionSample": false
+  },
+  {
+    "href": "/docs/api/theme",
+    "title": "@drawerhq/docent-theme",
+    "sectionSample": false
+  },
+  {
+    "href": "/docs/api/ai",
+    "title": "@drawerhq/docent-ai",
+    "sectionSample": false
+  },
+  {
+    "href": "/docs/api/cli",
+    "title": "@drawerhq/docent-cli",
+    "sectionSample": false
+  },
+  {
+    "href": "/docs/cli",
+    "title": "CLI",
+    "sectionSample": true
+  },
+  {
+    "href": "/docs/accessibility",
+    "title": "Accessibility",
+    "sectionSample": true
+  },
+  {
+    "href": "/docs/security",
+    "title": "Security and privacy",
+    "sectionSample": true
+  },
+  {
+    "href": "/docs/csp",
+    "title": "Strict CSP",
+    "sectionSample": true
+  },
+  {
+    "href": "/docs/ai",
+    "title": "AI",
+    "sectionSample": true
+  },
+  {
+    "href": "/docs/testing",
+    "title": "Testing",
+    "sectionSample": true
+  },
+  {
+    "href": "/docs/migration/introjs",
+    "title": "From Intro.js",
+    "sectionSample": true
+  },
+  {
+    "href": "/docs/migration/driverjs",
+    "title": "From Driver.js",
+    "sectionSample": false
+  },
+  {
+    "href": "/docs/changelog",
+    "title": "Changelog",
+    "sectionSample": true
+  }
+]

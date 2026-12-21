@@ -1,0 +1,15 @@
+{
+  "title": "Concepts",
+  "pages": [
+    "tags",
+    "topics",
+    "visibility",
+    "scopes",
+    "reading-order",
+    "articles",
+    "lifecycle",
+    "providers",
+    "shadow-dom",
+    "canvas"
+  ]
+}

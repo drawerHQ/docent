@@ -1,0 +1,11 @@
+{
+  "registry": "help/registry.ts",
+  "articles": "help/articles.ts",
+  "include": [
+    "app/**/*.{ts,tsx}",
+    "components/**/*.{ts,tsx}",
+    "help/**/*.{ts,tsx}",
+    "snippets/**/*.{ts,tsx}"
+  ],
+  "exclude": ["**/*.test.*", "**/node_modules/**", "**/.next/**", "**/out/**"]
+}

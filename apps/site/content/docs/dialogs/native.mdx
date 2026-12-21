@@ -1,0 +1,14 @@
+---
+title: Native dialog
+description: A native dialog element that is showing as a modal is the top layer, and docent scopes help to it.
+---
+
+When a `dialog` matches the `:modal` selector, docent records reason `native`. The dialog is the top layer. Tag the controls inside it. A dialog that is open but not modal does not take the scope.
+
+`closedby` and a transformed dialog are both covered. `/modal/native-transform` and `/modal/native-closedby` expect reason `native` and topics `modal.primary` and `modal.secondary`. The closed-by dialog is in the React app. Vue and Svelte cover `/modal/native-transform`.
+
+Vue and Svelte also serve `/modal/radix-latest`, and on those apps that page is a generic `aria-modal` dialog, not Radix. Radix itself is covered from the React app, with the DOM help UI tested against the same app. shadcn/ui wraps Radix Dialog and is not tested on its own. See [Radix and shadcn](/docs/dialogs/radix).
+
+While the native dialog is modal, the docked panel is read-only and shows “Use the list inside the dialog”. The scope index inside the dialog stays interactive. That index is the path. A manual screen-reader pass has not been done yet.
+
+The [vanilla quickstart](/docs/quickstart/vanilla) builds its settings UI with a native dialog.

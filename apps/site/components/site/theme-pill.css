@@ -1,0 +1,42 @@
+/* The static light/dark pill in the navbar (components/site/chrome.tsx). */
+
+.theme-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid var(--color-fd-border);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--color-fd-muted-foreground);
+  cursor: pointer;
+  transition: none;
+}
+
+.theme-pill:hover {
+  background: transparent;
+}
+
+.theme-pill svg {
+  box-sizing: content-box;
+  inline-size: 14px;
+  block-size: 14px;
+  padding: 5px;
+  border-radius: 999px;
+  transition: none;
+}
+
+/* next-themes sets the class before paint, so this is right on load. */
+html:not(.dark) .theme-pill-light,
+html.dark .theme-pill-dark {
+  background: var(--docent-color-accent-soft, var(--color-fd-accent));
+  color: var(--docent-color-accent, var(--color-fd-accent-foreground));
+}
+
+@media (forced-colors: active) {
+  html:not(.dark) .theme-pill-light,
+  html.dark .theme-pill-dark {
+    background: Highlight;
+    color: HighlightText;
+  }
+}

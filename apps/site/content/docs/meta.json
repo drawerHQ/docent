@@ -1,0 +1,19 @@
+{
+  "title": "Docs",
+  "pages": [
+    "index",
+    "quickstart",
+    "concepts",
+    "dialogs",
+    "ui",
+    "api",
+    "cli",
+    "accessibility",
+    "security",
+    "csp",
+    "ai",
+    "testing",
+    "migration",
+    "changelog"
+  ]
+}

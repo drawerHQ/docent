@@ -1,0 +1,23 @@
+/*
+ * Keep the docked panel out of the viewport so badge hit targets stay clear
+ * on a 1280px desktop and on a Pixel 7. The panel stays in the document.
+ */
+button:not([data-docent-part]),
+input:not([data-docent-part]),
+select:not([data-docent-part]) {
+  min-block-size: 24px;
+  min-inline-size: 24px;
+}
+
+#root > main a {
+  display: inline-block;
+  min-block-size: 24px;
+  min-inline-size: 24px;
+}
+
+.docent-fixture-panel {
+  position: fixed;
+  inset-block-start: calc(100vh + 24px);
+  inset-inline-start: 0;
+  z-index: 0;
+}

@@ -1,0 +1,53 @@
+---
+title: AI
+description: You can hand a host assistant a screen summary built from registry text, and you can highlight a control by id.
+---
+
+`@drawerhq/docent-ai` builds that summary from registry entries, from matching articles when you pass `articles`, from the route you pass, and from the dialog's label. The label is `aria-label` or `aria-labelledby` on the layer, or `data-help-scope-label` when you set it. The summary never includes input values or form state.
+
+`includeOffscreen` defaults to true, so controls that are scrolled out of view stay in the list. Set it to false to keep visible controls only. Each control carries the registry title, summary, and description, the badge number, the instance count, and the parent title. `toPromptText` turns the object into a short Markdown block you can pass to your own model. `maxControls` defaults to 100.
+
+`getScreenSnapshot()` returns the watcher snapshot. Call it on the help object: `useHelp()` in React, the value `createHelp()` returns in the DOM package, `useDocent()` in Vue, or `getDocent()` in Svelte. It is null until help has opened and scanned. `highlightById(help, id)` opens help and selects that topic. It returns false when the id is empty. When `help` has `selectTopic`, that method runs, so a `select-topic` event fires.
+
+```tsx id="screen-context"
+import { getScreenContext, highlightById, toPromptText } from "@drawerhq/docent-ai";
+import { defineHelp, type HelpArticle } from "@drawerhq/docent-core";
+import { useHelp } from "@drawerhq/docent-react";
+
+const registry = defineHelp({
+  "slips.add": { title: "Add slip", summary: "Add a slip to the inbox." },
+});
+
+const articles: readonly HelpArticle[] = [
+  {
+    id: "inbox",
+    title: "Inbox",
+    summary: "Slips you have not archived.",
+    routes: ["/inbox"],
+    body: ["The inbox lists slips."],
+  },
+];
+
+export function useScreenAssistant() {
+  const help = useHelp();
+  return {
+    prompt(): string | null {
+      const snapshot = help.getScreenSnapshot();
+      if (snapshot === null) return null;
+      const context = getScreenContext({
+        snapshot,
+        lookup: (id) => registry.get(id),
+        articles,
+        pathname: location.pathname,
+        includeOffscreen: true,
+      });
+      return toPromptText(context);
+    },
+    showAdd: (): boolean => highlightById(help, "slips.add"),
+  };
+}
+```
+
+Wire this inside the assistant you already run. docent does not choose a model and does not send the prompt.
+
+`docent draft` is the CLI that proposes registry text from a component file. It redacts likely secrets first. The flags and the exit codes are on the [CLI](/docs/cli) page, under `draft`.

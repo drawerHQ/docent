@@ -1,0 +1,1 @@
+<button>Svelte action</button>

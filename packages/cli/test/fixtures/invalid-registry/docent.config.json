@@ -1,0 +1,4 @@
+{
+  "registry": "registry.ts",
+  "include": ["src/**/*.ts"]
+}

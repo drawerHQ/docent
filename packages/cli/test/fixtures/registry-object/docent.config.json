@@ -1,0 +1,5 @@
+{
+  "registry": "src/help/registry-object.ts",
+  "include": ["src/**/*.ts"],
+  "exclude": ["**/*.test.*", "**/node_modules/**"]
+}

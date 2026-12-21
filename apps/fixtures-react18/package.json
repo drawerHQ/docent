@@ -1,0 +1,27 @@
+{
+  "name": "fixtures-react18",
+  "private": true,
+  "license": "UNLICENSED",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "pnpm --dir ../fixtures exec vite build --config vite.react18.config.ts",
+    "preview": "pnpm --dir ../fixtures exec vite preview --config vite.react18.config.ts --host 127.0.0.1 --port 4180 --strictPort",
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "dependencies": {
+    "@drawerhq/docent-core": "workspace:*",
+    "@drawerhq/docent-dom": "workspace:*",
+    "@drawerhq/docent-react": "workspace:*",
+    "@drawerhq/docent-theme": "workspace:*",
+    "react": "catalog:react18",
+    "react-dom": "catalog:react18"
+  },
+  "devDependencies": {
+    "@types/react": "catalog:react18",
+    "@types/react-dom": "catalog:react18",
+    "typescript": "catalog:"
+  }
+}

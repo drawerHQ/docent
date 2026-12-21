@@ -1,0 +1,93 @@
+---
+title: "@drawerhq/docent-vue"
+description: "Every public export of the Vue adapter, including the router entry."
+---
+
+This page lists every public export of `@drawerhq/docent-vue`, taken from the built declaration files.
+
+Import these from `@drawerhq/docent-vue`.
+
+## DocentApi
+
+```ts
+export interface DocentApi {
+  readonly state: Readonly<HelpState>;
+  open: () => void;
+  close: () => void;
+  toggle: () => void;
+  selectTopic: (id: string) => void;
+  openArticle: (id: string | null) => void;
+  setTab: (tab: HelpState["tab"]) => void;
+  setMode: (mode: HelpState["mode"]) => void;
+  toggleBadges: () => void;
+  setQuery: (query: string) => void;
+  clearHighlight: () => void;
+  getScreenSnapshot: Help["getScreenSnapshot"];
+}
+```
+
+Store state plus the actions an app calls.
+
+## createDocent
+
+```ts
+export declare function createDocent(options: CreateHelpOptions): Plugin;
+```
+
+Vue plugin. `app.use(createDocent(\{ content, articles, adapter \}))` calls
+`createHelp` and `defineElements` from `@drawerhq/docent-dom` and provides
+the instance.
+
+Single-file components that write the `\<docent-*\>` tags in a template must
+set `compilerOptions.isCustomElement` to
+`(tag) =\> tag.startsWith("docent-")`. The components below call `h()` with
+those tag names, so they do not need the compiler option.
+
+## useDocent
+
+```ts
+export declare function useDocent(): DocentApi;
+```
+
+Live store state and actions. Unsubscribes when the scope is disposed.
+
+## DocentButton
+
+```ts
+export declare const DocentButton: DefineComponent;
+```
+
+## DocentPanel
+
+```ts
+export declare const DocentPanel: DefineComponent;
+```
+
+## DocentOverlay
+
+```ts
+export declare const DocentOverlay: DefineComponent;
+```
+
+## DocentLink
+
+```ts
+export declare const DocentLink: DefineComponent;
+```
+
+`@experimental`
+
+Import these from `@drawerhq/docent-vue/router`.
+
+## vueRouterAdapter
+
+```ts
+export declare function vueRouterAdapter(router: Router): HelpAdapter;
+```
+
+`\{ pathname, navigate, subscribe \}` for `createDocent`. `pathname` follows
+`router.currentRoute`, `navigate` calls `router.push`, and `subscribe`
+re-reads the pathname after each navigation (`router.afterEach`).
+
+`vue-router` is an optional peer. Import this from
+`@drawerhq/docent-vue/router` so the main entry does not load it.

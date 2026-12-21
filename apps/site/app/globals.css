@@ -1,0 +1,7 @@
+@import "@fontsource-variable/dm-sans/index.css";
+@import "tailwindcss";
+@import "fumadocs-ui/css/neutral.css";
+@import "fumadocs-ui/css/preset.css";
+@import "@drawerhq/docent-theme/theme.css";
+@import "./shiki.css";
+@import "./brand.css";

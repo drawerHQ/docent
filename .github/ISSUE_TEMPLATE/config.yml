@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Documentation
+    url: https://docent.drawer.sh/docs
+    about: Read the docs before opening an issue.
+  - name: Security report
+    url: https://github.com/drawerHQ/docent/security/advisories/new
+    about: Report a vulnerability in private. Do not open a public issue.

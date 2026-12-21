@@ -1,0 +1,46 @@
+button,
+input,
+select {
+  min-block-size: 24px;
+  min-inline-size: 24px;
+}
+
+body {
+  margin: 0;
+  font-family: sans-serif;
+}
+
+.offscreen-spacer {
+  block-size: 150vh;
+}
+
+.modal-input {
+  display: block;
+  margin-block: 8px;
+  margin-inline: 0;
+}
+
+.docent-fixture-panel {
+  position: fixed;
+  inset-block-start: calc(100vh + 24px);
+  inset-inline-start: 0;
+  z-index: 0;
+}
+
+.native-dialog {
+  transform-origin: center;
+}
+
+.native-dialog[open] {
+  animation: docent-native-transform 0.3s ease;
+}
+
+@keyframes docent-native-transform {
+  from {
+    transform: scale(0.9);
+  }
+
+  to {
+    transform: scale(1);
+  }
+}

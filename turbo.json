@@ -1,0 +1,61 @@
+{
+  "$schema": "https://turbo.build/schema.json",
+  "tasks": {
+    "build": {
+      "dependsOn": ["^build"],
+      "outputs": ["dist/**", ".next/**", "out/**"]
+    },
+    "site#build": {
+      "dependsOn": [
+        "^build",
+        "@drawerhq/docent-vue#build",
+        "@drawerhq/docent-svelte#build"
+      ],
+      "env": ["DOCENT_UMAMI_SRC", "DOCENT_UMAMI_WEBSITE_ID"],
+      "outputs": ["dist/**", ".next/**", "out/**"]
+    },
+    "lint": {
+      "dependsOn": ["^build"]
+    },
+    "typecheck": {
+      "dependsOn": ["^build"]
+    },
+    "test": {
+      "dependsOn": [
+        "@drawerhq/docent-core#build",
+        "@drawerhq/docent-react#build",
+        "@drawerhq/docent-dom#build",
+        "@drawerhq/docent-vue#build",
+        "@drawerhq/docent-svelte#build",
+        "@drawerhq/docent-ai#build"
+      ]
+    },
+    "e2e": {
+      "dependsOn": ["^build"],
+      "cache": false
+    },
+    "check:packages": {
+      "dependsOn": ["^build"],
+      "cache": false
+    },
+    "site#typecheck": {
+      "dependsOn": ["^build", "site#build"]
+    },
+    "site#lint": {
+      "dependsOn": [
+        "@drawerhq/docent-cli#build",
+        "@drawerhq/docent-core#build",
+        "@drawerhq/docent-react#build",
+        "@drawerhq/docent-dom#build",
+        "@drawerhq/docent-vue#build",
+        "@drawerhq/docent-svelte#build",
+        "@drawerhq/docent-ai#build"
+      ]
+    },
+    "e2e:site": {
+      "dependsOn": ["site#build"],
+      "cache": false,
+      "passThroughEnv": ["DOCENT_SITE_PORT"]
+    }
+  }
+}

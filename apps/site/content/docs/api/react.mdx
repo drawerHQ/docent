@@ -1,0 +1,245 @@
+---
+title: "@drawerhq/docent-react"
+description: "Every public export of the React adapter, including the guides entry."
+---
+
+This page lists every public export of `@drawerhq/docent-react`, taken from the built declaration files.
+
+Import these from `@drawerhq/docent-react`.
+
+## HelpButton
+
+```ts
+export declare function HelpButton({ children, className }: HelpButtonProps): ReactElement;
+```
+
+## HelpLink
+
+```ts
+export declare function HelpLink({ article, topic, className, children }: HelpLinkProps): ReactElement;
+```
+
+`@experimental`
+
+## HelpProvider
+
+```ts
+export declare function HelpProvider({ content, articles, adapter, locale, messages, initial, prefetch, orderOptions, dir, describe, icon, children }: HelpProviderProps): ReactElement;
+```
+
+## useHelp
+
+```ts
+export declare function useHelp(): HelpApi;
+```
+
+## HelpPanel
+
+```ts
+export declare function HelpPanel({ className }: HelpPanelProps): ReactElement | null;
+```
+
+## HelpOverlay
+
+```ts
+export declare function HelpOverlay({ className }: HelpOverlayProps): ReactElement | null;
+```
+
+## HelpAdapter
+
+```ts
+interface HelpAdapter {
+  pathname?: string;
+  navigate?: (href: string) => void;
+  Link?: ComponentType<{
+    href: string;
+    children?: ReactNode;
+    className?: string;
+    "aria-current"?: "page";
+    onClick?: (event: MouseEvent<HTMLAnchorElement>) => void;
+  }>;
+  isVisible?: (item: HelpEntry | HelpArticle, context: HelpVisibilityContext) => boolean;
+  onEvent?: (name: string, props: Readonly<Record<string, string | number>>) => void;
+  onOpenChange?: (open: boolean) => void;
+}
+```
+
+Host integration. The UI calls these; it never imports the app's router.
+
+## HelpApi
+
+```ts
+interface HelpApi {
+  state: HelpState;
+  open: () => void;
+  close: () => void;
+  toggle: () => void;
+  setTab: (tab: HelpState["tab"]) => void;
+  setMode: (mode: HelpState["mode"]) => void;
+  toggleBadges: () => void;
+  openArticle: (id: string | null) => void;
+  setQuery: (query: string) => void;
+  selectTopic: (id: string) => void;
+  /** Latest watcher snapshot. Null before help mode has loaded and scanned. */
+  getScreenSnapshot: () => WatchSnapshot | null;
+  clearHighlight: () => void;
+  t: HelpTranslate;
+  locale: string;
+  direction: "ltr" | "rtl";
+}
+```
+
+Value returned by `useHelp()`.
+
+## HelpButtonProps
+
+```ts
+interface HelpButtonProps {
+  children?: ReactNode;
+  className?: string;
+}
+```
+
+## HelpLinkProps
+
+```ts
+interface HelpLinkProps {
+  article?: string;
+  topic?: string;
+  className?: string;
+  children?: ReactNode | ((props: HelpLinkRenderProps) => ReactNode);
+}
+```
+
+## HelpLinkRenderProps
+
+```ts
+interface HelpLinkRenderProps {
+  onClick: () => void;
+  type: "button";
+}
+```
+
+## HelpOverlayProps
+
+```ts
+interface HelpOverlayProps {
+  className?: string;
+}
+```
+
+## HelpPanelProps
+
+```ts
+interface HelpPanelProps {
+  className?: string;
+}
+```
+
+## HelpProviderProps
+
+```ts
+interface HelpProviderProps {
+  content: HelpRegistry | HelpContentProvider;
+  articles?: readonly HelpArticle[];
+  adapter?: HelpAdapter;
+  locale?: string;
+  messages?: Partial<Messages>;
+  initial?: Partial<HelpState>;
+  prefetch?: "idle" | "hover" | "none";
+  orderOptions?: {
+    rowPx?: number;
+    globalPrefix?: string;
+  };
+  /** Overrides `textDirection(locale)` on every docent root. */
+  dir?: "ltr" | "rtl";
+  /** When false, help does not add `aria-describedby` on focused controls. */
+  describe?: boolean;
+  /**
+   * Draws the icon an entry names with `icon`, shown in its panel row.
+   * Return null to show no icon for that name.
+   */
+  icon?: (name: string) => ReactNode;
+  children?: ReactNode;
+}
+```
+
+## HelpTranslate
+
+```ts
+type HelpTranslate = (key: string, params?: Readonly<Record<string, string | number>>) => string;
+```
+
+## HelpVisibilityContext
+
+```ts
+interface HelpVisibilityContext {
+  pathname: string;
+  scope: HelpScope | null;
+}
+```
+
+Where the app is, and which scope help is drawing.
+
+Import these from `@drawerhq/docent-react/guides`.
+
+## ArticleBody
+
+```ts
+export declare function ArticleBody({ article, className, headingLevel, components }: ArticleBodyProps): ReactElement;
+```
+
+`@experimental`
+
+## GuideNav
+
+```ts
+export declare function GuideNav({ articles, activeId, onSelect, hrefFor, className }: GuideNavProps): ReactElement;
+```
+
+`@experimental`
+
+## ArticleBodyComponents
+
+```ts
+interface ArticleBodyComponents {
+  Link?: ComponentType<{
+    href: string;
+    children?: ReactNode;
+    external?: boolean;
+  }>;
+  Code?: ComponentType<{
+    children?: ReactNode;
+  }>;
+  Strong?: ComponentType<{
+    children?: ReactNode;
+  }>;
+}
+```
+
+Renderers for inline marks.
+Renderers you supply are your responsibility to keep safe.
+
+## ArticleBodyProps
+
+```ts
+interface ArticleBodyProps {
+  article: HelpArticle;
+  className?: string;
+  /** Heading blocks render at this level. Defaults to 3 (`h3`). */
+  headingLevel?: number;
+  components?: ArticleBodyComponents;
+}
+```
+
+## GuideNavProps
+
+```ts
+interface GuideNavProps {
+  articles?: readonly HelpArticle[];
+  activeId?: string;
+  onSelect?: (id: string) => void;
+  hrefFor?: (id: string) => string;
+  className?: string;
+}
+```
