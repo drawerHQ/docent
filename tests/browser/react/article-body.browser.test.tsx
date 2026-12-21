@@ -151,6 +151,10 @@ test("an internal click calls navigate, and a modifier click does not", async ()
   if (!(internal instanceof HTMLAnchorElement)) {
     throw new Error("missing internal link");
   }
+  // Keep the browser from following the link, so the test frame never
+  // navigates: on Linux, Meta+click is an ordinary click, not "open in a new
+  // tab". ArticleBody decides from the modifier keys, not defaultPrevented.
+  internal.addEventListener("click", (event) => event.preventDefault(), true);
   const link = page.elementLocator(internal);
   await link.click({ modifiers: ["Meta"] });
   expect(hrefs).toEqual([]);

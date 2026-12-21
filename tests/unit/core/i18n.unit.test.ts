@@ -91,21 +91,29 @@ test("textDirection follows Intl and rejects invalid locales", () => {
 });
 
 test("textDirection uses the language and script lists when Intl has no direction", () => {
-  const descriptor = Object.getOwnPropertyDescriptor(
-    Intl.Locale.prototype,
-    "textInfo",
+  // Newer engines (Node 26, current browsers) have Intl.Locale#getTextInfo();
+  // older ones only the textInfo getter. Stub both so every engine takes the
+  // same path.
+  const proto = Intl.Locale.prototype;
+  const saved = (["getTextInfo", "textInfo"] as const).map(
+    (key) => [key, Object.getOwnPropertyDescriptor(proto, key)] as const,
   );
-  try {
-    Object.defineProperty(Intl.Locale.prototype, "textInfo", {
+  const stubTextInfo = (info: { direction: string } | undefined) => {
+    Object.defineProperty(proto, "getTextInfo", {
       configurable: true,
-      get: () => ({ direction: "ltr" }),
+      writable: true,
+      value: () => info,
     });
+    Object.defineProperty(proto, "textInfo", {
+      configurable: true,
+      get: () => info,
+    });
+  };
+  try {
+    stubTextInfo({ direction: "ltr" });
     expect(textDirection("ar")).toBe("ltr");
 
-    Object.defineProperty(Intl.Locale.prototype, "textInfo", {
-      configurable: true,
-      get: () => undefined,
-    });
+    stubTextInfo(undefined);
     for (const locale of [
       "ar",
       "arc",
@@ -129,7 +137,9 @@ test("textDirection uses the language and script lists when Intl has no directio
     expect(textDirection("fr")).toBe("ltr");
     expect(textDirection("zh-Hant")).toBe("ltr");
   } finally {
-    if (descriptor)
-      Object.defineProperty(Intl.Locale.prototype, "textInfo", descriptor);
+    for (const [key, descriptor] of saved) {
+      if (descriptor) Object.defineProperty(proto, key, descriptor);
+      else Reflect.deleteProperty(proto, key);
+    }
   }
 });
