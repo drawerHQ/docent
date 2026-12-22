@@ -20,3 +20,5 @@ The stylesheet is counted on its own. Brotli budget: 3 kB.
 
 - [Theming](https://docent.drawer.sh/docs/ui/theming)
 - [API reference](https://docent.drawer.sh/docs/api/theme)
+
+docent is part of [drawer.sh](https://drawer.sh): small, open-source tools, helpers and scripts for people who build software.

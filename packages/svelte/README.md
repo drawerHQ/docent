@@ -44,3 +44,5 @@ Brotli budgets. Svelte is not counted. The always-loaded tier includes `@drawerh
 
 - [Svelte quickstart](https://docent.drawer.sh/docs/quickstart/svelte)
 - [API reference](https://docent.drawer.sh/docs/api/svelte)
+
+docent is part of [drawer.sh](https://drawer.sh): small, open-source tools, helpers and scripts for people who build software.

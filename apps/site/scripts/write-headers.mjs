@@ -68,7 +68,10 @@ function absorb(scan, html) {
   const withoutScripts = withoutNotes.replace(
     /<script\b([^>]*)>([\s\S]*?)<\/script>/gi,
     (_full, attrs, body) => {
-      if (!/\bsrc\s*=/i.test(attrs)) scan.scripts.add(body);
+      // A JSON-LD block is data, not script: browsers never run it, so the
+      // policy needs no hash for it.
+      const data = /\btype\s*=\s*["']?application\/ld\+json/i.test(attrs);
+      if (!data && !/\bsrc\s*=/i.test(attrs)) scan.scripts.add(body);
       return "";
     },
   );

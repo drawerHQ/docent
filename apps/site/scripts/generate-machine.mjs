@@ -169,6 +169,8 @@ function llmsTxt(pages) {
     "",
     "> docent tags the controls in your app and shows a live, numbered map of the current screen, with the help text next to each control. These links are the Markdown copy of the docs.",
     "",
+    "docent is part of [drawer.sh](https://drawer.sh): small, open-source tools, helpers and scripts for people who build software.",
+    "",
   ];
   let section = "";
   for (const page of pages) {

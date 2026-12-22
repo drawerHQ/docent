@@ -163,6 +163,23 @@ function listen(
   });
 }
 
+test("a JSON-LD block adds no script hash", () => {
+  const dir = mkdtempSync(join(tmpdir(), "docent-headers-"));
+  const data = '{"@context":"https://schema.org","@type":"WebSite"}';
+  try {
+    writeFileSync(
+      join(dir, "index.html"),
+      `<!doctype html><script>${SCRIPT}</script><script type="application/ld+json">${data}</script><div style="${STYLE}"></div>`,
+    );
+    const [policy] = policies(generate(dir, {}));
+    if (!policy) throw new Error("no policy written");
+    expectBasePolicy(policy);
+    expect(directive(policy, "script-src")).not.toContain(sha256(data));
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
 test("serve-static applies the /* policy from --headers", async () => {
   const dir = mkdtempSync(join(tmpdir(), "docent-serve-"));
   const port = 4591;

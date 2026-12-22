@@ -3,6 +3,8 @@ export const site = {
   licence: "Apache-2.0",
   github: "https://github.com/drawerHQ/docent",
   npm: "https://www.npmjs.com/org/drawerhq",
+  /** The collection docent belongs to. */
+  drawer: "https://drawer.sh",
   description:
     "Tag the controls in your app. docent turns them into a live, numbered map of the current screen, with the help text next to each one.",
 } as const;

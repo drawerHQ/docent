@@ -77,7 +77,12 @@ export function SiteFooter(): ReactElement {
         <div className="footer-about">
           <p className="footer-brand">
             <Wordmark />
-            <span className="footer-part">part of drawer.sh</span>
+            <span className="footer-part">
+              part of{" "}
+              <a href={site.drawer} data-help="site.footer.drawer">
+                drawer.sh
+              </a>
+            </span>
           </p>
           <p className="footer-links">
             <a href={site.github} data-help="site.footer.github">

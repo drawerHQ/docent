@@ -12,3 +12,5 @@ Inside this monorepo, install from the repo root, then run `pnpm --filter exampl
 Docent is wired in `src/main.ts`. `createHelp` takes `src/help/registry.ts` and `src/help/articles.ts`. `defineElements` registers `<docent-button>`, `<docent-panel>`, and `<docent-overlay>`. The panel and overlay stay on `document.body`, outside the node the router redraws. The page router uses `history.pushState` and dispatches `popstate`, which is when this host re-reads `location.pathname`. `@drawerhq/docent-theme/theme.css` is imported once from `src/main.ts`. Controls are tagged with `data-help`.
 
 `pnpm check` compares those tags with the registry. `pnpm build` and `pnpm preview` serve the production build.
+
+docent is part of [drawer.sh](https://drawer.sh): small, open-source tools, helpers and scripts for people who build software.

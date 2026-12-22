@@ -83,9 +83,9 @@ export function ThemePill(): ReactElement {
   );
 }
 
-/* The sidebar's footer bar: GitHub and Customize on the left, light/dark
-   on the right. They share the theme-switch slot, the one place Fumadocs
-   renders controls there. */
+/* The sidebar's footer bar: GitHub, Customize and drawer.sh on the left,
+   light/dark on the right. They share the theme-switch slot, the one place
+   Fumadocs renders controls there. */
 export function SiteThemeSwitch(_props: ThemeSwitchProps): ReactElement {
   return (
     <div className="flex flex-1 items-center gap-0.5">
@@ -99,6 +99,13 @@ export function SiteThemeSwitch(_props: ThemeSwitchProps): ReactElement {
         <SiGithub aria-hidden />
       </a>
       <Customize />
+      <a
+        href={site.drawer}
+        data-help="site.footer.drawer"
+        className={buttonVariants({ variant: "ghost", size: "sm" })}
+      >
+        drawer.sh
+      </a>
       <span data-help="site.header.theme" className="ms-auto inline-flex">
         <ThemePill />
       </span>

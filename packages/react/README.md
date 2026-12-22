@@ -66,3 +66,5 @@ Brotli budgets. React and React DOM are not counted.
 
 - [React quickstart](https://docent.drawer.sh/docs/quickstart/react)
 - [API reference](https://docent.drawer.sh/docs/api/react)
+
+docent is part of [drawer.sh](https://drawer.sh): small, open-source tools, helpers and scripts for people who build software.

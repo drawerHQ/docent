@@ -12,3 +12,5 @@ Inside this monorepo, install from the repo root, then run `pnpm --filter exampl
 Docent is wired in `src/app/providers.tsx`. That client component passes `src/help/registry.ts` and `src/help/articles.ts` to `HelpProvider`, and reads the pathname from Next's `usePathname` / `useRouter`. `HelpButton` sits in `src/app/slips.tsx`. `HelpPanel` and `HelpOverlay` stay mounted across the two routes. `@drawerhq/docent-theme/theme.css` is imported once from `src/app/layout.tsx`. Controls are tagged with `data-help`.
 
 `pnpm build` writes a static export to `out/`. `pnpm preview` serves that folder. `pnpm check` compares the tags with the registry.
+
+docent is part of [drawer.sh](https://drawer.sh): small, open-source tools, helpers and scripts for people who build software.

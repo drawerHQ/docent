@@ -54,3 +54,5 @@ Brotli budgets. Vue is not counted. The always-loaded tier includes `@drawerhq/d
 
 - [Vue quickstart](https://docent.drawer.sh/docs/quickstart/vue)
 - [API reference](https://docent.drawer.sh/docs/api/vue)
+
+docent is part of [drawer.sh](https://drawer.sh): small, open-source tools, helpers and scripts for people who build software.

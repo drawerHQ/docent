@@ -107,6 +107,10 @@ const record = {
   ),
   "site.footer.github": chrome("GitHub", "Open the docent repository."),
   "site.footer.npm": chrome("npm", "Open the drawer.sh packages on npm."),
+  "site.footer.drawer": chrome(
+    "drawer.sh",
+    "Open drawer.sh, the collection of tools docent is part of.",
+  ),
   "site.hero.copy": control(
     "Copy install command",
     "Copy the npm install command.",
@@ -464,6 +468,7 @@ const icons: Partial<Record<keyof typeof record, string>> = {
   "site.search.close": "close",
   "site.footer.github": "github",
   "site.footer.npm": "npm",
+  "site.footer.drawer": "external",
   "site.hero.copy": "copy",
   "site.hero.docs": "docs",
   "site.hero.play": "terminal",

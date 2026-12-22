@@ -6,6 +6,8 @@ The app stays usable while help is on. The index follows the active dialog or dr
 
 Docs: [docent.drawer.sh/docs](https://docent.drawer.sh/docs). Playground: [docent.drawer.sh/play](https://docent.drawer.sh/play). Examples: [examples/](https://github.com/drawerHQ/docent/tree/main/examples).
 
+docent is part of [drawer.sh](https://drawer.sh): small, open-source tools, helpers and scripts for people who build software.
+
 ## React, in one file
 
 ```bash

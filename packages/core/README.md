@@ -37,3 +37,5 @@ Brotli budgets, measured the same way as the rest of the repository:
 
 - [Introduction](https://docent.drawer.sh/docs)
 - [API reference](https://docent.drawer.sh/docs/api/core)
+
+docent is part of [drawer.sh](https://drawer.sh): small, open-source tools, helpers and scripts for people who build software.

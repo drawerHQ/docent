@@ -81,6 +81,16 @@
   font-weight: 500;
 }
 
+.footer-part a {
+  color: var(--docent-color-text);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.footer-part a:hover {
+  color: var(--docent-color-accent);
+}
+
 .footer-about .footer-brand {
   align-items: baseline;
   gap: 0.6rem;

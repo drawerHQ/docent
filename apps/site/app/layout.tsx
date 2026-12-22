@@ -11,6 +11,33 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://docent.drawer.sh"),
   title: "docent",
   description: site.description,
+  authors: [{ name: "drawer.sh", url: site.drawer }],
+  publisher: "drawer.sh",
+};
+
+/* Search engines read this to tie the site to drawer.sh. The @id values
+   match the ones drawer.sh publishes for itself. A JSON-LD block is data,
+   not script, so the CSP does not need its hash. */
+const structuredData = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://docent.drawer.sh/#website",
+      url: "https://docent.drawer.sh/",
+      name: "docent",
+      description: site.description,
+      inLanguage: "en",
+      publisher: { "@id": `${site.drawer}/#org` },
+      isPartOf: { "@id": `${site.drawer}/#website` },
+    },
+    {
+      "@type": "Organization",
+      "@id": `${site.drawer}/#org`,
+      name: "drawer.sh",
+      url: `${site.drawer}/`,
+    },
+  ],
 };
 
 const umamiSrc = process.env.DOCENT_UMAMI_SRC?.trim();
@@ -31,6 +58,12 @@ export default function Layout({
         {/* Applies saved Customize colours before first paint. */}
         {/* A fixed string from this repo; the build hashes it for the CSP. */}
         <script dangerouslySetInnerHTML={{ __html: earlyScript }} />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(structuredData).replace(/</g, "\\u003c"),
+          }}
+        />
         {umami ? (
           <script
             defer

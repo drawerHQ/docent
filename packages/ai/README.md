@@ -48,3 +48,5 @@ Brotli budget for the screen-context entry, not counting `@drawerhq/docent-core`
 
 - [AI](https://docent.drawer.sh/docs/ai)
 - [API reference](https://docent.drawer.sh/docs/api/ai)
+
+docent is part of [drawer.sh](https://drawer.sh): small, open-source tools, helpers and scripts for people who build software.

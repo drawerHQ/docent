@@ -41,3 +41,5 @@ Brotli budgets:
 
 - [CLI](https://docent.drawer.sh/docs/cli)
 - [Testing](https://docent.drawer.sh/docs/testing)
+
+docent is part of [drawer.sh](https://drawer.sh): small, open-source tools, helpers and scripts for people who build software.

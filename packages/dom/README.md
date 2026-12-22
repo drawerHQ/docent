@@ -54,3 +54,5 @@ Brotli budgets:
 
 - [Vanilla quickstart](https://docent.drawer.sh/docs/quickstart/vanilla)
 - [API reference](https://docent.drawer.sh/docs/api/dom)
+
+docent is part of [drawer.sh](https://drawer.sh): small, open-source tools, helpers and scripts for people who build software.
