@@ -4,6 +4,14 @@ const RUNS = 3;
 // Only the dedicated CI step (and a quiet local run) sets this. The full
 // parallel e2e run is itself load, so it measures without gating.
 const gate = process.env.DOCENT_PERF_GATE === "1";
+// The budget (cold scan 16 ms, rescan p95 8 ms at 500 tags) holds on a quiet
+// developer machine, which is where a release checks it. A shared CI runner
+// is several times slower, so CI sets a scale and gates only on a large
+// regression. Long frames keep their 50 ms limit everywhere.
+const scale = Number(process.env.DOCENT_PERF_SCALE ?? "1");
+if (!Number.isFinite(scale) || scale < 1) {
+  throw new Error("DOCENT_PERF_SCALE must be a number of at least 1");
+}
 
 interface Sample {
   median: number;
@@ -190,11 +198,15 @@ test("perf table", async ({ page }, testInfo) => {
     }
     if (gate && engine === "chromium" && route.tag === "500") {
       gates.push(
-        { label: "cold scan median at 500 tags", value: cold, limit: 16 },
+        {
+          label: "cold scan median at 500 tags",
+          value: cold,
+          limit: 16 * scale,
+        },
         {
           label: "incremental rescan p95 at 500 tags",
           value: rescanP95,
-          limit: 8,
+          limit: 8 * scale,
         },
       );
     }

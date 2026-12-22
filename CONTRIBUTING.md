@@ -38,6 +38,17 @@ DOCENT_EXAMPLES_PORT_BASE=4500 pnpm e2e:examples
 
 WebKit on macOS follows Safari's setting “Tab moves between text fields only”. Keyboard tests on WebKit for Darwin press Alt+Tab instead of Tab.
 
+## Performance budget
+
+At 500 tags, a cold scan takes at most 16 ms and an incremental rescan's p95 at most 8 ms. No frame takes more than 50 ms. Check it on a quiet machine before each release, with nothing else running:
+
+```bash
+pnpm turbo run build --filter=fixtures
+DOCENT_PERF_GATE=1 pnpm exec playwright test e2e/perf.spec.ts --project=chromium
+```
+
+CI runs the same test with `DOCENT_PERF_SCALE=2.5`. A shared runner is several times slower, so CI fails only on a large regression.
+
 ## Changesets
 
 Run `pnpm changeset` for a user-facing change to a package, so the changelog entry exists at release. Skip it for docs, tests, and repository files that do not change package behaviour.

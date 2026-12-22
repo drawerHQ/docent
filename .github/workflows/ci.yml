@@ -44,10 +44,15 @@ jobs:
       - name: Whole-page axe
         run: pnpm e2e:axe
 
+      # GitHub's runner is several times slower than a developer machine, so
+      # CI gates on 2.5x the budget to catch large regressions. The budget
+      # itself is checked on a quiet machine before each release (see
+      # CONTRIBUTING.md).
       - name: Performance gate
         run: pnpm exec playwright test e2e/perf.spec.ts --project=chromium
         env:
           DOCENT_PERF_GATE: "1"
+          DOCENT_PERF_SCALE: "2.5"
 
       - name: Site end-to-end tests
         run: pnpm e2e:site
