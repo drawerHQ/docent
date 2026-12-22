@@ -279,6 +279,7 @@ export function mountOverlay(
     }
     syncScope(modalElement, rows, state.highlightId);
     descriptions?.sync();
+    scope.slot?.place();
     const box = scope.slot?.measure() ?? null;
     const used = modalElement ? box : null;
     if (!sameRect(obstacle, used)) {

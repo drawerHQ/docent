@@ -1,9 +1,15 @@
-import { pinDocentGroup, type Rect } from "@drawerhq/docent-core";
+import {
+  pinDocentGroup,
+  placeScopeIndex,
+  type Rect,
+} from "@drawerhq/docent-core";
 import { sameRect } from "./badges.js";
 
 export interface ScopeIndexSlot {
   element: HTMLElement;
   dispose: () => void;
+  /** Picks the corner again, or the row. Call before `measure`. */
+  place: () => void;
   measure: () => Rect | null;
 }
 
@@ -26,6 +32,9 @@ export function ensureScopeIndex(scopeElement: Element): ScopeIndexSlot {
   let reported: Rect | null = null;
   return {
     element: el,
+    place() {
+      placeScopeIndex(el, scopeElement);
+    },
     dispose() {
       observer.disconnect();
       el.remove();
@@ -44,29 +53,4 @@ export function ensureScopeIndex(scopeElement: Element): ScopeIndexSlot {
       return next;
     },
   };
-}
-
-/**
- * Absolute at the inline-end bottom corner when the scope is positioned.
- * Sticky, shrink-wrapped, when it is static.
- */
-function placeScopeIndex(el: HTMLElement, scope: Element): void {
-  const position = getComputedStyle(scope).position;
-  el.style.pointerEvents = "auto";
-  el.style.zIndex = "1";
-  el.style.margin = "0";
-  el.style.padding = "0";
-  el.style.border = "0";
-  el.style.background = "transparent";
-  el.style.inlineSize = "fit-content";
-  el.style.maxInlineSize = "100%";
-  el.style.insetInlineEnd = "0px";
-  el.style.insetBlockEnd = "0px";
-  if (position === "static") {
-    el.style.position = "sticky";
-    el.style.marginInlineStart = "auto";
-    return;
-  }
-  el.style.position = "absolute";
-  el.style.insetInlineStart = "auto";
 }

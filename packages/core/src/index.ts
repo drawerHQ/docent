@@ -72,6 +72,7 @@ export {
   validateHelp,
 } from "./registry.js";
 export { createScopeTracker, type ScopeTracker } from "./scope.js";
+export { placeScopeIndex } from "./scope-index-place.js";
 export { createHelpStore, type HelpState, type HelpStore } from "./store.js";
 export type {
   BadgePlacement,

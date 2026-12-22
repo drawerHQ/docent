@@ -1,4 +1,8 @@
-import { pinDocentGroup, type Rect } from "@drawerhq/docent-core";
+import {
+  pinDocentGroup,
+  placeScopeIndex,
+  type Rect,
+} from "@drawerhq/docent-core";
 import {
   type ReactElement,
   type ReactNode,
@@ -53,8 +57,11 @@ export function ScopeIndexHost({
     };
   }, [scopeElement]);
 
+  // Every render: the dialog's layout may have moved a control into the
+  // corner the index uses.
   useLayoutEffect(() => {
     if (!host) return;
+    placeScopeIndex(host, scopeElement);
     const box = host.getBoundingClientRect();
     const next: Rect = {
       left: box.left,
@@ -69,30 +76,4 @@ export function ScopeIndexHost({
 
   if (!host) return null;
   return createPortal(children, host);
-}
-
-/**
- * Absolute at the inline-end bottom corner when the scope is positioned
- * (dialogs). Sticky, shrink-wrapped, when it is static, so a collapsed
- * disclosure adds only its own box to the scroll area.
- */
-function placeScopeIndex(el: HTMLElement, scope: Element): void {
-  const position = getComputedStyle(scope).position;
-  el.style.pointerEvents = "auto";
-  el.style.zIndex = "1";
-  el.style.margin = "0";
-  el.style.padding = "0";
-  el.style.border = "0";
-  el.style.background = "transparent";
-  el.style.inlineSize = "fit-content";
-  el.style.maxInlineSize = "100%";
-  el.style.insetInlineEnd = "0px";
-  el.style.insetBlockEnd = "0px";
-  if (position === "static") {
-    el.style.position = "sticky";
-    el.style.marginInlineStart = "auto";
-    return;
-  }
-  el.style.position = "absolute";
-  el.style.insetInlineStart = "auto";
 }
