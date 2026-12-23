@@ -579,7 +579,10 @@ test("packing an item survives filtering the demo", async ({ page }) => {
   const draft = page.getByRole("textbox", { name: "New item" });
   const bottle = page.getByRole("checkbox", { name: "Water bottle" });
   // Typing before hydration can be lost, so retry the add until it lands.
+  // Text typed before hydration stays in the field, and React then sees the
+  // same value again and fires no change, so clear the field first.
   await expect(async () => {
+    await draft.fill("");
     await draft.fill("Water bottle");
     await draft.press("Enter");
     await expect(bottle).toHaveCount(1, { timeout: 1_000 });
