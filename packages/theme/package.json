@@ -1,7 +1,7 @@
 {
   "name": "@drawerhq/docent-theme",
   "version": "0.0.0",
-  "private": true,
+  "private": false,
   "description": "Stylesheet for docent badges, the help panel, and the overlay.",
   "keywords": [
     "help",

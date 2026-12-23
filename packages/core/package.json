@@ -1,7 +1,7 @@
 {
   "name": "@drawerhq/docent-core",
   "version": "0.0.0",
-  "private": true,
+  "private": false,
   "description": "Registry, store, and scanning for in-app help that follows the current screen.",
   "keywords": [
     "help",
