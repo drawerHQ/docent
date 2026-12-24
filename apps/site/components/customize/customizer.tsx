@@ -20,8 +20,8 @@ import {
   LuMonitorSmartphone,
   LuMoon,
   LuMoveHorizontal,
-  LuPanelLeftClose,
   LuPanelRight,
+  LuPanelRightClose,
   LuPause,
   LuRotateCcw,
   LuShapes,
@@ -261,7 +261,7 @@ export function Customize(): ReactElement {
           aria-label="Close customize"
           onClick={close}
         >
-          <LuPanelLeftClose aria-hidden size={18} />
+          <LuPanelRightClose aria-hidden size={18} />
         </button>
       </div>
       <p className="cz-intro">

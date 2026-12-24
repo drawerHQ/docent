@@ -248,7 +248,10 @@ export function Canvas(): ReactElement {
                 );
             }}
           >
-            <div style={{ zoom: scale }}>
+            {/* Zoom reflows like page zoom: the wrapper keeps the screen's
+                width, and as the container the kit's layout queries read, it
+                measures that width divided by the zoom. */}
+            <div className="audit-zoom" style={{ zoom: scale }}>
               <Kit />
             </div>
           </div>

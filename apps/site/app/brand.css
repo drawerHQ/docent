@@ -448,7 +448,7 @@ body {
 }
 
 /* components/docs/toc.tsx renders an h2 title in place of this h3. */
-[data-help="site.docs.toc"] #toc-title {
+[data-site-toc] #toc-title {
   display: none;
 }
 
@@ -1323,9 +1323,10 @@ html.dark .site-code pre.shiki code span {
   color: var(--docent-color-muted);
 }
 
+/* Six examples: one, two or three columns, never four and two. */
 .example-links ul {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 11rem), 1fr));
+  grid-template-columns: minmax(0, 1fr);
   gap: 0.75rem;
   margin: 0;
   padding: 0;
@@ -1607,5 +1608,17 @@ html.dark .site-code pre.shiki code span {
   .framework-grid a,
   .example-links a {
     border-color: ButtonText;
+  }
+}
+
+@media (min-width: 30rem) {
+  .example-links ul {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 52rem) {
+  .example-links ul {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }

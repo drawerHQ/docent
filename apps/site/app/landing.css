@@ -575,9 +575,10 @@ html:has([data-docent-part="panel"]) .try-it {
 
 /* Features */
 
+/* Three highlights: one column, or three (auto-fit left one alone). */
 .feature-highlights {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  grid-template-columns: minmax(0, 1fr);
   gap: 1rem;
   margin: 1.75rem 0 0;
   padding: 0;
@@ -620,9 +621,10 @@ html:has([data-docent-part="panel"]) .try-it {
   text-decoration: underline;
 }
 
+/* Five features: one column, two (the fifth across both), or three. */
 .feature-list {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+  grid-template-columns: minmax(0, 1fr);
   gap: 1.5rem 2.5rem;
   margin: 0;
   padding: 2.25rem 0.25rem 0;
@@ -901,13 +903,21 @@ html:has([data-docent-part="panel"]) .try-it {
   max-inline-size: 38rem;
 }
 
+/* Three cards: one column, or three. auto-fit left one card alone on a
+   second row at some widths and zoom levels. */
 .why-cards {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  grid-template-columns: minmax(0, 1fr);
   gap: 1rem;
   margin: 0;
   padding: 0;
   list-style: none;
+}
+
+@media (min-width: 52rem) {
+  .why-cards {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
 }
 
 .why-cards li {
@@ -931,13 +941,25 @@ html:has([data-docent-part="panel"]) .try-it {
   color: var(--docent-color-muted);
 }
 
+/* Four principles: one column, or two by two. auto-fit gave three and an
+   orphan at some widths and zoom levels. */
 .why-principles {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+  grid-template-columns: minmax(0, 1fr);
   gap: 1.75rem 2.5rem;
   margin: 1.5rem 0 0;
   padding: 0;
   list-style: none;
+}
+
+@media (min-width: 46rem) {
+  .why-principles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.why-principles + .section-lede {
+  margin-block-start: 2.5rem;
 }
 
 .why-principles li {
@@ -1087,4 +1109,28 @@ html:has([data-docent-part="panel"]) .try-it {
 
 .contrast-more a:hover {
   text-decoration: underline;
+}
+
+@media (min-width: 56rem) {
+  .feature-highlights {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 48rem) {
+  .feature-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .feature-list > :last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (min-width: 68rem) {
+  .feature-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .feature-list > :last-child:nth-child(odd) {
+    grid-column: auto;
+  }
 }

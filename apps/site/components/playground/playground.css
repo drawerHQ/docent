@@ -379,10 +379,6 @@ html.dark .pg-status[data-state="error"] {
   margin: 0.5rem 0 0.35rem;
 }
 
-.pg .example-links ul {
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr));
-}
-
 .pg .example-links a {
   justify-content: flex-start;
   white-space: nowrap;

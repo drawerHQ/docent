@@ -24,11 +24,10 @@
   position: fixed;
   z-index: 40;
   inset-block: calc(var(--site-header-height, 56px) + 0.5rem) 0.75rem;
-  inset-inline-start: 0.75rem;
+  inset-inline-end: 0.75rem;
   display: flex;
   flex-direction: column;
   box-sizing: border-box;
-  /* Ends 12px inside the docs sidebar's edge (Fumadocs' 268px sidebar). */
   inline-size: min(244px, calc(100vw - 1.5rem));
   border: 1px solid var(--docent-color-line);
   border-radius: 16px;
@@ -37,6 +36,12 @@
   box-shadow: var(--docent-shadow);
   font-family: var(--font-sans, system-ui, sans-serif);
   overflow: hidden;
+}
+
+/* Opens on the right. With Help docked there, it opens just left of the
+   panel, so the panel it restyles stays in view. */
+:root:has([data-docent-part="panel"][data-docent-mode="docked"]) .cz {
+  inset-inline-end: calc(var(--docent-panel-width, 380px) + 0.75rem);
 }
 
 .cz-head {

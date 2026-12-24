@@ -8,7 +8,6 @@ import {
   useSidebar,
 } from "fumadocs-ui/layouts/docs/slots/sidebar";
 import type { ReactElement, ReactNode } from "react";
-import { LuHouse, LuSparkles, LuSquareTerminal } from "react-icons/lu";
 import {
   HelpAction,
   NavTitle,
@@ -21,7 +20,8 @@ import {
 
 /**
  * Fumadocs' docs layout, driven from the sidebar: title and Help, search,
- * site links, the page tree, then GitHub, Customize and theme at the foot.
+ * the site links (in SiteSidebar's banner), the page tree, then GitHub,
+ * Customize and theme at the foot.
  * Phones get Fumadocs' slim bar and a drawer.
  */
 export function SiteDocsLayout({
@@ -35,15 +35,6 @@ export function SiteDocsLayout({
     <DocsLayout
       tree={tree}
       nav={{ children: <HelpAction /> }}
-      links={[
-        { text: "Home", url: "/", icon: <LuHouse aria-hidden /> },
-        { text: "Why docent", url: "/why", icon: <LuSparkles aria-hidden /> },
-        {
-          text: "Playground",
-          url: "/play",
-          icon: <LuSquareTerminal aria-hidden />,
-        },
-      ]}
       slots={{
         navTitle: NavTitle,
         header: SiteDocsHeader,

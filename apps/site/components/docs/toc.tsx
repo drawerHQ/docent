@@ -5,8 +5,9 @@ import type { ReactElement } from "react";
 import { LuAlignLeft } from "react-icons/lu";
 
 /**
- * Fumadocs' table of contents in a tagged landmark: docent check reads
- * data-help only as a JSX attribute. The wrapper takes the grid slot, the
+ * Fumadocs' table of contents in a landmark. Its help tag is on the "On this
+ * page" heading, so the badge sits by the heading rather than at the top of
+ * the sticky column. The wrapper takes the grid slot, the
  * sticky offset and the layout variant that widens the TOC column (it only
  * matches a direct child of the layout); the TOC inside fills it.
  *
@@ -21,7 +22,7 @@ export function SiteTOC({
   return (
     <nav
       aria-labelledby="site-toc-title"
-      data-help="site.docs.toc"
+      data-site-toc=""
       className="sticky top-(--fd-docs-row-1) [grid-area:toc] h-[calc(var(--fd-docs-height)-var(--fd-docs-row-1))] max-xl:hidden xl:layout:[--fd-toc-width:268px]"
     >
       <TOC
@@ -31,6 +32,7 @@ export function SiteTOC({
             {header}
             <h2
               id="site-toc-title"
+              data-help="site.docs.toc"
               className="inline-flex items-center gap-1.5 text-sm font-normal text-fd-muted-foreground"
             >
               <LuAlignLeft aria-hidden className="size-4" />

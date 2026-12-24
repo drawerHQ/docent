@@ -228,8 +228,8 @@
   font-size: 18px;
   min-width: min(100%, 350px);
 }
-.audit-screen[data-pan="true"] .trip {
-  min-width: 100cqw;
+.audit-zoom {
+  container-type: inline-size;
 }
 .trip-nav {
   height: 66px;
