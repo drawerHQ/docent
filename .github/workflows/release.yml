@@ -1,7 +1,8 @@
 # Versions and publishes the @drawerhq/docent-* packages with Changesets.
 # Run it by hand from the Actions tab. With changesets pending it opens a
 # "Version Packages" pull request; once that is merged, running it again packs
-# and publishes, with provenance (it needs the repo public).
+# and publishes, with provenance (it needs the repo public), then creates one
+# GitHub release for the version.
 #
 # Actions are pinned to a commit, with its version in the comment.
 name: Release
@@ -147,5 +148,13 @@ jobs:
         uses: changesets/action/publish@8e7ff653316c02f4d48119ea3c54515d9625d65a # v2.2.0
         with:
           pack-dir-artifact-id: ${{ needs.pack.outputs.pack-dir-artifact-id }}
+          # Package tags are still pushed. The step below makes one release for
+          # the version, instead of one for each of the eight packages.
+          create-github-releases: false
         env:
           NPM_CONFIG_PROVENANCE: "true"
+
+      - name: Create the GitHub release
+        run: node scripts/github-release.mjs --create --target "$GITHUB_SHA"
+        env:
+          GH_TOKEN: ${{ github.token }}

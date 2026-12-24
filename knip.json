@@ -3,6 +3,7 @@
   "ignore": [
     "packages/cli/test/fixtures/**",
     "scripts/examples-standalone.d.mts",
+    "scripts/github-release.d.mts",
     "apps/site/scripts/lib/markdown.d.mts",
     "apps/site/scripts/generate-changelog.d.mts",
     "apps/site/content/docs/_contexts/**"
