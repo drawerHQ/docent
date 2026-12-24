@@ -16,6 +16,7 @@ import {
   useMemo,
   useRef,
   useState,
+  useSyncExternalStore,
 } from "react";
 import type { IconType } from "react-icons";
 import {
@@ -176,9 +177,19 @@ function pageOf(url: string): string {
   return url.split("#")[0] ?? url;
 }
 
-const isMac =
-  typeof navigator !== "undefined" &&
+// Read in the browser only. The static build runs in Node, whose navigator
+// describes the build machine, so reading it at module scope rendered "Ctrl"
+// or "⌘" by where the site was built and failed hydration on the other kind
+// of computer (React error 418). The build renders "Ctrl"; a Mac switches to
+// "⌘" right after hydration.
+const noSubscribe = () => () => {};
+const readIsMac = () =>
   /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);
+const serverIsMac = () => false;
+
+function useIsMac(): boolean {
+  return useSyncExternalStore(noSubscribe, readIsMac, serverIsMac);
+}
 
 /**
  * The site search: a native modal <dialog> (the strict style policy blocks
@@ -191,6 +202,7 @@ export function SiteSearchDialog({
   onOpenChange,
 }: SharedProps): ReactElement {
   const router = useRouter();
+  const isMac = useIsMac();
   const { search, onSearchChange, data, isLoading } = useStaticSearch({
     from: "/search.json",
   });
