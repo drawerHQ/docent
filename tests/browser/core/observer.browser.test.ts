@@ -103,15 +103,20 @@ async function waitForStableMeasures(
   const start = Date.now();
   let prev = measureCounts();
   let stableSince = Date.now();
+  let stableFrames = 0;
   while (Date.now() - start < timeoutMs) {
     await nextFrame();
     const next = measureCounts();
     if (next.position !== prev.position || next.scan !== prev.scan) {
       prev = next;
       stableSince = Date.now();
+      stableFrames = 0;
       continue;
     }
-    if (Date.now() - stableSince >= 200) {
+    stableFrames += 1;
+    // Both a time and a frame count: on a slow runner one stalled frame can
+    // last 200ms on its own, which is not the loop having stopped.
+    if (Date.now() - stableSince >= 200 && stableFrames >= 12) {
       return next;
     }
   }
@@ -699,8 +704,13 @@ test("an infinite animation stops the settle loop after 60 frames", async () => 
     // allows. What matters is that the loop stops.
     expect(counts.position).toBeGreaterThanOrEqual(60);
     expect(counts.position).toBeLessThanOrEqual(70);
-    await wait(300);
-    expect(measureCounts().position).toBe(counts.position);
+    // The loop has stopped. WebKit's IntersectionObserver can still report the
+    // spinning button at 0.99 and then 1 on the next frame (rounding of the
+    // rotated box), which crosses the 1 threshold twice and repositions twice.
+    // A loop still running would add a frame every frame, 30 or more a second.
+    const before = measureCounts().position;
+    await wait(1000);
+    expect(measureCounts().position - before).toBeLessThanOrEqual(6);
     expect(measureCounts().scan).toBe(1);
   } finally {
     watcher.stop();
