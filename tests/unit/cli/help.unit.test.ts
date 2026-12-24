@@ -1,3 +1,5 @@
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import { expect, test } from "vitest";
 import { cli, repoRoot } from "./cli.ts";
 
@@ -40,7 +42,10 @@ test("command help lists that command's options", async () => {
 test("docent --version prints the package version", async () => {
   const result = await cli(["--version"], root);
   expect(result.code).toBe(0);
-  expect(result.stdout.trim()).toBe("0.0.0");
+  const manifest = JSON.parse(
+    readFileSync(join(repoRoot, "packages/cli/package.json"), "utf8"),
+  ) as { version: string };
+  expect(result.stdout.trim()).toBe(manifest.version);
 });
 
 test("usage errors exit 2", async () => {
