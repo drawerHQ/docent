@@ -1,3 +1,5 @@
+![Slips, the docent example app in Vue](https://raw.githubusercontent.com/drawerHQ/docent/main/.github/assets/readme/example-vue.png)
+
 # Slips (Vue)
 
 A small notes strip: pin a slip, search the strip, and open settings. The Help button opens a docent panel of the controls on this page. Inbox (`/`) and Archive (`/archive`) each have their own guide.

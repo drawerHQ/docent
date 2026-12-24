@@ -1,3 +1,5 @@
+![@drawerhq/docent-theme, the docent Styles package](https://raw.githubusercontent.com/drawerHQ/docent/main/.github/assets/readme/theme.png)
+
 # @drawerhq/docent-theme
 
 Stylesheet for docent badges, the help panel, and the overlay.

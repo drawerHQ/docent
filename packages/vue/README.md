@@ -1,3 +1,5 @@
+![@drawerhq/docent-vue, the docent Vue package](https://raw.githubusercontent.com/drawerHQ/docent/main/.github/assets/readme/vue.png)
+
 # @drawerhq/docent-vue
 
 Vue plugin and components that show docent help for the current screen.

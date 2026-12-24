@@ -1,3 +1,5 @@
+![docent, in-app help that maps the screen. Part of drawer.sh.](https://raw.githubusercontent.com/drawerHQ/docent/main/.github/assets/readme/docent.png)
+
 # docent
 
 Tag the controls in your app. docent turns them into a live, numbered map of the current screen, with the help text next to each one.

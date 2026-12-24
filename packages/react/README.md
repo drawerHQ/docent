@@ -1,3 +1,5 @@
+![@drawerhq/docent-react, the docent React package](https://raw.githubusercontent.com/drawerHQ/docent/main/.github/assets/readme/react.png)
+
 # @drawerhq/docent-react
 
 React provider, button, panel, and overlay for docent help.

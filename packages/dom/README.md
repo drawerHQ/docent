@@ -1,3 +1,5 @@
+![@drawerhq/docent-dom, the docent Vanilla package](https://raw.githubusercontent.com/drawerHQ/docent/main/.github/assets/readme/dom.png)
+
 # @drawerhq/docent-dom
 
 Framework-free custom elements that show docent help for the current screen.

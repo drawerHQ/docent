@@ -1,3 +1,5 @@
+![@drawerhq/docent-ai, the docent AI package](https://raw.githubusercontent.com/drawerHQ/docent/main/.github/assets/readme/ai.png)
+
 # @drawerhq/docent-ai
 
 Screen summary built only from docent registry text, for a host assistant.

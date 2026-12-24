@@ -1,3 +1,5 @@
+![@drawerhq/docent-svelte, the docent Svelte package](https://raw.githubusercontent.com/drawerHQ/docent/main/.github/assets/readme/svelte.png)
+
 # @drawerhq/docent-svelte
 
 Svelte components that show docent help for the current screen.

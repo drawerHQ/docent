@@ -1,3 +1,5 @@
+![@drawerhq/docent-cli, the docent CLI package](https://raw.githubusercontent.com/drawerHQ/docent/main/.github/assets/readme/cli.png)
+
 # @drawerhq/docent-cli
 
 Command line for docent init, check, diagnose, coverage, freshness, and draft.

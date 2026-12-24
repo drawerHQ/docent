@@ -19,6 +19,7 @@
     "test:react18": "vitest run --config vitest.react18.config.ts",
     "e2e:react18": "turbo run build --filter=fixtures-react18 && DOCENT_FIXTURES_PORT=4180 DOCENT_FIXTURES_REACT18=1 playwright test --config playwright.react18.config.ts",
     "stress:tests": "node scripts/stress-tests.mjs",
+    "banners": "node scripts/readme-banners.mjs",
     "check:packages": "for dir in packages/*; do (cd \"$dir\" && publint && attw --pack . --profile esm-only) || exit 1; done && size-limit --config .size-limit.mjs && knip",
     "release:dry-run": "node scripts/release-dry-run.mjs",
     "e2e:examples:registry": "DOCENT_EXAMPLES_FROM=registry playwright test --config playwright.examples.config.ts"

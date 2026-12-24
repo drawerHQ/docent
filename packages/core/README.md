@@ -1,3 +1,5 @@
+![@drawerhq/docent-core, the docent Engine package](https://raw.githubusercontent.com/drawerHQ/docent/main/.github/assets/readme/core.png)
+
 # @drawerhq/docent-core
 
 Registry, store, and scanning for in-app help that follows the current screen.
