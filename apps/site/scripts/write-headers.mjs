@@ -219,7 +219,18 @@ function render(htmlRoot) {
   }
 
   const umami = umamiOrigin();
-  const starScan = notFound ?? byUrl.get("/") ?? filesScan(byUrl);
+  // On Cloudflare a "/" rule does not replace the /* policy: the home page got
+  // both, and the browser enforced both, which blocked its inline scripts. So
+  // the home page has no rule of its own; /* covers it and the 404 page.
+  const home = byUrl.get("/");
+  let starScan;
+  if (notFound || home) {
+    starScan = emptyScan();
+    if (notFound) merge(starScan, notFound);
+    if (home) merge(starScan, home);
+  } else {
+    starScan = filesScan(byUrl);
+  }
   const star = fitPolicy(starScan, umami);
   const modes = new Map([[star.mode, 1]]);
   let longest = star.length;
@@ -230,6 +241,7 @@ function render(htmlRoot) {
     return a.localeCompare(b);
   });
   for (const url of urls) {
+    if (url === "/") continue;
     const scan = byUrl.get(url);
     if (!scan) continue;
     const fitted = fitPolicy(scan, umami);

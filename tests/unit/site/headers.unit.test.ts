@@ -163,6 +163,41 @@ function listen(
   });
 }
 
+test("the home page has no rule of its own; /* covers it and the 404 page", () => {
+  // Cloudflare does not let a "/" rule replace the /* policy, so a home page
+  // rule would leave it with two policies, both enforced.
+  const dir = mkdtempSync(join(tmpdir(), "docent-headers-"));
+  const homeScript = "window.__home = 1;";
+  const missingScript = "window.__missing = 1;";
+  const pageScript = "window.__page = 1;";
+  try {
+    writeFileSync(
+      join(dir, "index.html"),
+      `<!doctype html><script>${homeScript}</script>`,
+    );
+    writeFileSync(
+      join(dir, "404.html"),
+      `<!doctype html><script>${missingScript}</script>`,
+    );
+    writeFileSync(
+      join(dir, "page.html"),
+      `<!doctype html><script>${pageScript}</script>`,
+    );
+    const text = generate(dir, {});
+    const rules = text.split("\n").filter((line) => line.startsWith("/"));
+    // /404 (the page at its own address) keeps a narrower policy; unknown
+    // addresses get 404.html under /*.
+    expect(rules).toEqual(["/*", "/_next/static/*", "/404", "/page"]);
+    const [star] = policies(text);
+    if (!star) throw new Error("no policy written");
+    expect(directive(star, "script-src")).toContain(sha256(homeScript));
+    expect(directive(star, "script-src")).toContain(sha256(missingScript));
+    expect(directive(star, "script-src")).not.toContain(sha256(pageScript));
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
 test("a JSON-LD block adds no script hash", () => {
   const dir = mkdtempSync(join(tmpdir(), "docent-headers-"));
   const data = '{"@context":"https://schema.org","@type":"WebSite"}';
