@@ -119,8 +119,8 @@ export function SiteFooter(): ReactElement {
           </nav>
         ))}
         <p className="footer-note">
-          Cookieless page counts via self-hosted Umami when enabled. No cookies
-          and no personal data. The packages never send anything.
+          This site sets no cookies. It counts visits with Cloudflare Web
+          Analytics, which uses none either. The packages never send anything.
         </p>
       </div>
     </footer>

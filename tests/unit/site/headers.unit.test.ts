@@ -79,6 +79,13 @@ function expectBasePolicy(policy: string): void {
   expect(directive(policy, "style-src")).toContain("'unsafe-hashes'");
   expect(directive(policy, "style-src")).toContain(sha256(STYLE));
   expect(directive(policy, "connect-src")).toContain("'self'");
+  // Cloudflare Web Analytics, injected on the live site.
+  expect(directive(policy, "script-src")).toContain(
+    "https://static.cloudflareinsights.com",
+  );
+  expect(directive(policy, "connect-src")).toContain(
+    "https://cloudflareinsights.com",
+  );
   expect(policy).not.toContain("unsafe-eval");
   expect(policy).not.toContain("unsafe-inline");
 }

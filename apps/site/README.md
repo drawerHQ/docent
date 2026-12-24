@@ -12,9 +12,11 @@ The build writes `apps/site/out/_headers`, which Cloudflare applies to the stati
 
 ## Page counts
 
-Cookieless page counts use a self-hosted Umami, and only on this site. The script stays off unless both of these are set for the build:
+Cloudflare injects its Web Analytics script on the live site (the drawer.sh zone has it on). It is cookieless, and `_headers` always allows it: `https://static.cloudflareinsights.com` in `script-src` and `https://cloudflareinsights.com` in `connect-src`. The footer and the security page say so; change them too if it is turned off.
+
+Self-hosted Umami can count pages as well, and only on this site. Its script stays off unless both of these are set for the build:
 
 - `DOCENT_UMAMI_SRC`: URL of the Umami script
 - `DOCENT_UMAMI_WEBSITE_ID`: the Umami website id
 
-When both are set, the root layout adds one deferred script with `data-do-not-track="true"` and `data-exclude-search="true"`, and `_headers` allows that script's origin in `script-src` and `connect-src`. When either is missing, the script is omitted and the policy names no analytics origin. Packages, examples, and fixtures never load it.
+When both are set, the root layout adds one deferred script with `data-do-not-track="true"` and `data-exclude-search="true"`, and `_headers` allows that script's origin in `script-src` and `connect-src`. When either is missing, the script is omitted and the policy names no Umami origin. Packages, examples, and fixtures never load it.

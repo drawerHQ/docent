@@ -17,6 +17,11 @@ import { fileURLToPath } from "node:url";
 const LINE_LIMIT = 2000;
 const MAX_RULES = 100;
 const SHORT_CACHE = "public, max-age=0, must-revalidate";
+// Cloudflare Web Analytics, which Cloudflare injects on the live site: its
+// script, and where that script reports. Cookieless; disclosed in the footer
+// and on the security page.
+const CF_ANALYTICS_SCRIPT = "https://static.cloudflareinsights.com";
+const CF_ANALYTICS_CONNECT = "https://cloudflareinsights.com";
 const LONG_CACHE = "public, max-age=31536000, immutable";
 
 const siteRoot = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -117,6 +122,7 @@ function policyFor(scan, umami, scriptInline, styleInline) {
     if (handlerHashes.length > 0) script.push("'unsafe-hashes'");
     script.push(...hashesOf(scan.scripts), ...handlerHashes);
   }
+  script.push(CF_ANALYTICS_SCRIPT);
   if (umami) script.push(umami);
 
   const style = ["'self'"];
@@ -128,7 +134,7 @@ function policyFor(scan, umami, scriptInline, styleInline) {
     style.push(...hashesOf(scan.styles), ...attrHashes);
   }
 
-  const connect = ["'self'"];
+  const connect = ["'self'", CF_ANALYTICS_CONNECT];
   if (umami) connect.push(umami);
 
   return [

@@ -7,7 +7,7 @@ Apart from loading their own code-split chunk from your origin, the packages mak
 
 `e2e/security.spec.ts` checks this on the React, DOM, Vue, and Svelte apps and on six examples (react-vite, Next.js, React Router, Vue, Svelte, and vanilla), in Chromium, Firefox, and WebKit. It records every request and expects nothing beyond the app's own assets, except the remote page, which may fetch its help payload. It expects zero `setItem`, `removeItem`, and `clear` calls on `Storage`, zero cookie writes, zero IndexedDB opens, zero Cache API opens, and zero `sendBeacon` calls. It does not claim anything beyond that.
 
-This website counts pages with self-hosted Umami when the build enables it. Umami sets no cookies.
+This website, docent.drawer.sh, counts visits with Cloudflare Web Analytics, which records the page, your browser and how fast the page loaded, without cookies. Its script, from static.cloudflareinsights.com, is the only request the site makes to another host. When the build enables it, the site also counts pages with self-hosted Umami, which sets no cookies either. None of this is in the packages.
 
 `onEvent` emits `select-topic` with the id and the instance count when you select a topic. Nothing is posted unless your adapter does it.
 
