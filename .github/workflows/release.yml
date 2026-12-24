@@ -1,7 +1,7 @@
 # Versions and publishes the @drawerhq/docent-* packages with Changesets.
 # Run it by hand from the Actions tab. With changesets pending it opens a
 # "Version Packages" pull request; once that is merged, running it again packs
-# and publishes. npm adds provenance on its own, which needs the repo public.
+# and publishes, with provenance (it needs the repo public).
 #
 # Actions are pinned to a commit, with its version in the comment.
 name: Release
@@ -139,20 +139,13 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
-      # First release only. npm trusted publishing can be set up only for a
-      # package that already exists, so 1.0.0 goes out with a short-lived
-      # token in the NPM_TOKEN secret. Once trusted publishing is set up for
-      # all eight packages, delete this step and the secret; later releases
-      # then authenticate through GitHub's OIDC token (id-token: write).
-      - name: Use the one-time npm token
-        run: |
-          if [ -n "$NPM_TOKEN" ]; then
-            echo "//registry.npmjs.org/:_authToken=${NPM_TOKEN}" >> "$HOME/.npmrc"
-          fi
-        env:
-          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
-
+      # Publishing authenticates through npm trusted publishing (GitHub's OIDC
+      # token, id-token: write); 1.0.0 went out with a one-time token. Changesets
+      # publishes each packed tarball with `pnpm publish <tarball>`, which does
+      # not read publishConfig.provenance, so provenance is asked for here.
       - name: Publish packages
         uses: changesets/action/publish@8e7ff653316c02f4d48119ea3c54515d9625d65a # v2.2.0
         with:
           pack-dir-artifact-id: ${{ needs.pack.outputs.pack-dir-artifact-id }}
+        env:
+          NPM_CONFIG_PROVENANCE: "true"
