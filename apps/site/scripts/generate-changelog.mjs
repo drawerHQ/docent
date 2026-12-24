@@ -43,7 +43,8 @@ function render(released, pending) {
     );
   }
   for (const item of released) {
-    lines.push(`## ${item.name}`, "", item.text, "");
+    const { title, body } = nestChangelog(item.text);
+    lines.push(`## ${title ?? item.name}`, "", body, "");
   }
   if (pending.length > 0) {
     const heading = released.length === 0 ? "1.0.0 (pending)" : "Pending";
@@ -58,6 +59,32 @@ function render(released, pending) {
     }
   }
   return `${lines.join("\n").trim()}\n`;
+}
+
+// A package CHANGELOG.md starts with its own "# @drawerhq/docent-x" title and
+// puts versions at "##". On this page each package is a "##" section, so the
+// title becomes the section heading and every other heading moves down a
+// level. Lines inside fenced code blocks are left alone.
+export function nestChangelog(text) {
+  const lines = text.split("\n");
+  let title;
+  const first = /^#\s+(.+?)\s*$/.exec(lines[0] ?? "");
+  if (first) {
+    title = first[1];
+    lines.shift();
+  }
+  let fence = null;
+  const body = lines.map((line) => {
+    const marker = /^\s*(`{3,}|~{3,})/.exec(line)?.[1];
+    if (marker) {
+      if (fence === null) fence = marker[0];
+      else if (marker[0] === fence) fence = null;
+      return line;
+    }
+    if (fence === null && /^#{1,5}\s/.test(line)) return `#${line}`;
+    return line;
+  });
+  return { title, body: body.join("\n").trim() };
 }
 
 function parseChangeset(text) {
