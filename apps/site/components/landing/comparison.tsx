@@ -1,5 +1,4 @@
 import type { ReactElement } from "react";
-import { LuChevronDown } from "react-icons/lu";
 import {
   type ComparisonCell,
   type ComparisonRow,
@@ -92,22 +91,24 @@ function CompareTable(): ReactElement {
   );
 }
 
-/** Narrow screens: one card per topic with docent's answer; the others fold. */
-function CompareCards(): ReactElement {
+/** Narrow screens: one list of topics with docent's answers. A single switch
+    adds the other tools to every topic; it is plain CSS, so it needs no
+    script. */
+function CompareList(): ReactElement {
   return (
-    <ul className="compare-cards">
-      {comparisonRows.map((row) => (
-        <li key={row.topic}>
-          <h3>{row.topic}</h3>
-          <p className="compare-card-docent">
-            <span className="compare-card-tool">docent</span>
-            <Cell cell={row.docent} />
-          </p>
-          <details>
-            <summary>
-              Driver.js, Intro.js, HelpLayer
-              <LuChevronDown aria-hidden />
-            </summary>
+    <div className="compare-cards">
+      <label className="compare-switch">
+        <input type="checkbox" />
+        Show Driver.js, Intro.js and HelpLayer
+      </label>
+      <ul>
+        {comparisonRows.map((row) => (
+          <li key={row.topic}>
+            <h3>{row.topic}</h3>
+            <p className="compare-card-docent">
+              <span className="compare-card-tool">docent</span>
+              <Cell cell={row.docent} />
+            </p>
             <dl>
               {others.map((tool) => (
                 <div key={tool.key}>
@@ -118,10 +119,10 @@ function CompareCards(): ReactElement {
                 </div>
               ))}
             </dl>
-          </details>
-        </li>
-      ))}
-    </ul>
+          </li>
+        ))}
+      </ul>
+    </div>
   );
 }
 
@@ -135,7 +136,7 @@ export function Comparison(): ReactElement {
         that shows it. A dash means we found no published fact.
       </p>
       <CompareTable />
-      <CompareCards />
+      <CompareList />
     </section>
   );
 }

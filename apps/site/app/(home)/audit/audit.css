@@ -435,8 +435,9 @@
     min-height: auto;
     gap: 24px;
   }
+  /* The whole list, so no row is cut and nothing scrolls inside the page. */
   .audit-window {
-    height: clamp(490px, 72dvh, 760px);
+    height: auto;
   }
   .audit-notes p {
     min-height: calc(4.5em + 10px);
@@ -469,8 +470,8 @@
 }
 @container (max-width: 640px) {
   .audit-heading {
-    padding: 12px;
-    gap: 8px;
+    padding: 12px 16px;
+    gap: 0 8px;
   }
   .audit-heading a {
     font-size: 13px;
@@ -491,7 +492,7 @@
     padding: 6px;
   }
   .site-main:has(.audit) {
-    --audit-gutter: 12px;
+    --audit-gutter: 16px;
   }
   .audit-board {
     padding-block: 24px;
@@ -501,6 +502,14 @@
   }
   .audit-notes strong {
     justify-content: flex-start;
+  }
+}
+
+/* The narrowest phones: Notes stays by the title and the link goes under. */
+@container (max-width: 359px) {
+  .audit-heading a {
+    order: 3;
+    width: 100%;
   }
 }
 

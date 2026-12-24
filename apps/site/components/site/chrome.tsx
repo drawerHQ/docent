@@ -1,6 +1,7 @@
 "use client";
 
 import { HelpButton } from "@drawerhq/docent-react";
+import { useSidebar } from "fumadocs-ui/components/sidebar/base";
 import { buttonVariants } from "fumadocs-ui/components/ui/button";
 import { Header } from "fumadocs-ui/layouts/docs/slots/header";
 import {
@@ -20,6 +21,7 @@ import { type ComponentProps, type ReactElement, useEffect } from "react";
 import {
   LuArrowUpRight,
   LuCircleHelp,
+  LuFrame,
   LuHouse,
   LuMoon,
   LuSparkles,
@@ -60,13 +62,14 @@ export function SiteDocsHeader(props: ComponentProps<"header">): ReactElement {
 const sidebarLink =
   "relative flex flex-row items-center gap-2 rounded-lg p-2 text-start text-fd-muted-foreground wrap-anywhere [&_svg]:size-4 [&_svg]:shrink-0 transition-colors hover:bg-fd-accent/50 hover:text-fd-accent-foreground/80 hover:transition-none";
 
-/* The docs sidebar. The site links (drawer.sh first, then Home, Why docent
-   and Playground) sit in the banner, under Search, so the scroll area below
+/* The docs sidebar. The site links (drawer.sh first, then Home, Why docent,
+   UI/UX and Playground) sit in the banner, under Search, so the scroll area below
    holds only the page tree. The sidebar's help tag goes on that scroll area:
    on the whole sidebar its badge sat on docent's logo, and with the site
    links inside it the badge had no free corner. Fumadocs renders the scroll
    area itself, so the tag is set after render. */
 export function SiteSidebar(props: SidebarProps): ReactElement {
+  const { open } = useSidebar();
   useEffect(() => {
     // The scroll area's content box, inset like the rest of the sidebar, so
     // its badge has room on the start side.
@@ -75,6 +78,11 @@ export function SiteSidebar(props: SidebarProps): ReactElement {
         "[data-site-sidebar] [data-radix-scroll-area-viewport] > div",
       )
       ?.setAttribute("data-help", "site.docs.sidebar");
+    // The phone drawer stays mounted while closed, only made invisible, and
+    // docent 1.0 still lists what is in it. Keep it out of the index.
+    document
+      .getElementById("nd-sidebar-mobile")
+      ?.toggleAttribute("data-help-ignore", !open);
   });
   return (
     <Sidebar
@@ -100,6 +108,10 @@ export function SiteSidebar(props: SidebarProps): ReactElement {
             <Link href="/why" className={sidebarLink}>
               <LuSparkles aria-hidden />
               Why docent
+            </Link>
+            <Link href="/audit" className={sidebarLink}>
+              <LuFrame aria-hidden />
+              UI/UX
             </Link>
             <Link href="/play" className={sidebarLink}>
               <LuSquareTerminal aria-hidden />

@@ -7,9 +7,13 @@ import { type ReactElement, useEffect, useRef } from "react";
 import { LuCircleHelp, LuSearch } from "react-icons/lu";
 import { SiGithub } from "react-icons/si";
 import { Wordmark } from "@/components/brand/wordmark";
-import { Customize } from "@/components/customize/customizer";
+import {
+  Customize,
+  type CustomizeHandle,
+} from "@/components/customize/customizer";
 import { site } from "@/lib/site";
 import { ThemePill } from "./chrome";
+import { SiteMenu } from "./menu";
 
 function current(pathname: string, href: string): "page" | undefined {
   return pathname === href || pathname.startsWith(`${href}/`)
@@ -18,11 +22,13 @@ function current(pathname: string, href: string): "page" | undefined {
 }
 
 /** The header on the landing page and the playground; the docs use the
- * Fumadocs sidebar instead. */
+ * Fumadocs sidebar instead. Where one row cannot hold it all, the pages and
+ * the lesser tools move into the menu. */
 export function SiteHeader(): ReactElement {
   const pathname = usePathname() ?? "/";
   const { setOpenSearch } = useSearchContext();
   const header = useRef<HTMLElement>(null);
+  const customize = useRef<CustomizeHandle>(null);
   useEffect(() => {
     const element = header.current;
     if (!element) return;
@@ -84,7 +90,7 @@ export function SiteHeader(): ReactElement {
         >
           <SiGithub aria-hidden size={21} />
         </a>
-        <Customize />
+        <Customize ref={customize} />
         <span data-help="site.header.theme" className="inline-flex">
           <ThemePill />
         </span>
@@ -94,6 +100,10 @@ export function SiteHeader(): ReactElement {
             Help
           </HelpButton>
         </span>
+        <SiteMenu
+          current={(href) => current(pathname, href)}
+          onCustomize={(returnTo) => customize.current?.open(returnTo)}
+        />
       </div>
     </header>
   );

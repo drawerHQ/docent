@@ -255,6 +255,13 @@
   }
 }
 
+/* Touch screens have no keys to hint at. */
+@media (hover: none) and (pointer: coarse) {
+  .ss-foot {
+    display: none;
+  }
+}
+
 @media (forced-colors: active) {
   .ss {
     border-color: CanvasText;
