@@ -6,7 +6,7 @@ import {
 } from "@drawerhq/docent-core";
 import type { HelpRuntime } from "../types.js";
 import { activateBadge, findTopic } from "./actions.js";
-import { placeBadgesClearOf, sameRect } from "./badges.js";
+import { placeBadgesClearOf, sameRect, watchPanels } from "./badges.js";
 import { bindCatalogue } from "./catalogue.js";
 import { handleDocentClick } from "./clicks.js";
 import { mountDescriptions } from "./describe.js";
@@ -83,6 +83,7 @@ export function mountOverlay(
       )
     : null;
 
+  const panels = watchPanels(host.ownerDocument, () => render());
   const render = () => {
     if (!alive) return;
     if (painting) {
@@ -229,6 +230,7 @@ export function mountOverlay(
                 size: badgeSize,
               },
               modalHost ? obstacle : null,
+              item.scope.kind === "page",
             )
           : [];
       patchChildren(layer, [
@@ -278,6 +280,7 @@ export function mountOverlay(
       interactive.delete(element);
     }
     syncScope(modalElement, rows, state.highlightId);
+    panels.sync();
     descriptions?.sync();
     scope.slot?.place();
     const box = scope.slot?.measure() ?? null;
@@ -381,6 +384,7 @@ export function mountOverlay(
   return () => {
     if (!alive) return;
     alive = false;
+    panels.stop();
     unsub();
     unsubHover();
     descriptions?.dispose();

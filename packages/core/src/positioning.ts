@@ -140,6 +140,7 @@ function validCandidate(
   cx: number,
   cy: number,
   vp: Rect,
+  exclude: readonly Rect[] = [],
 ): boolean {
   const expanded = expandRect(clip, size / 2);
   if (
@@ -155,12 +156,16 @@ function validCandidate(
     box.left >= vp.left &&
     box.top >= vp.top &&
     box.left + box.width <= vp.left + vp.width &&
-    box.top + box.height <= vp.top + vp.height
+    box.top + box.height <= vp.top + vp.height &&
+    !exclude.some((area) => overlaps(area, box, 0))
   );
 }
 
 /**
  * Places numbered badges for visible topic rows without writing to the DOM.
+ * `occupied` boxes are taken already, so badges avoid them where they can.
+ * No badge goes on an `exclude` area, such as docent's own panel over the
+ * page; a badge with no corner left is not placed. Both are in viewport space.
  * @internal Not covered by semver.
  */
 export function placeBadges(
@@ -170,13 +175,16 @@ export function placeBadges(
     size?: number;
     gap?: number;
     direction?: "ltr" | "rtl";
+    occupied?: readonly Rect[];
+    exclude?: readonly Rect[];
   },
 ): BadgePlacement[] {
   const size = options.size ?? 24;
   const gap = options.gap ?? 4;
   const direction = options.direction ?? "ltr";
+  const exclude = options.exclude ?? [];
   const vp = viewport();
-  const placed: PlacedRect[] = [];
+  const placed: PlacedRect[] = [...(options.occupied ?? [])];
   const out: BadgePlacement[] = [];
 
   for (const row of rows) {
@@ -192,7 +200,7 @@ export function placeBadges(
     let crowded = false;
 
     for (const cand of candidates) {
-      if (!validCandidate(clip, size, cand.cx, cand.cy, vp)) {
+      if (!validCandidate(clip, size, cand.cx, cand.cy, vp, exclude)) {
         continue;
       }
       const box = badgeBox(cand.cx, cand.cy, size);
@@ -205,7 +213,7 @@ export function placeBadges(
     if (!chosen) {
       let best: { cand: (typeof candidates)[0]; area: number } | null = null;
       for (const cand of candidates) {
-        if (!validCandidate(clip, size, cand.cx, cand.cy, vp)) {
+        if (!validCandidate(clip, size, cand.cx, cand.cy, vp, exclude)) {
           continue;
         }
         const box = badgeBox(cand.cx, cand.cy, size);

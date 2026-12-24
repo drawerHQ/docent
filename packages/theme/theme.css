@@ -208,6 +208,18 @@
   padding-block: 6px 16px;
 }
 
+/* The header and the tabs stay put; only the tab's content scrolls. */
+[data-docent-part="panel"] > :not([data-docent-part="tabpanel"]) {
+  flex: none;
+}
+
+[data-docent-part="panel"] > [data-docent-part="tabpanel"] {
+  flex: 1 1 auto;
+  min-block-size: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
 /* Topics */
 
 [data-docent-part="group"],

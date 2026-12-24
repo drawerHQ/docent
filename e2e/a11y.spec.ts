@@ -24,10 +24,14 @@ const MODAL_ROUTES = [
   "native-closedby",
 ] as const;
 
+// On the right, clear of the fixture's controls: docent leaves out the badge
+// of a control its own panel covers.
 async function parkOnScreen(page: Page): Promise<void> {
   await page.locator(".docent-fixture-panel").evaluate((el) => {
     if (!(el instanceof HTMLElement)) return;
     el.style.insetBlockStart = "0px";
+    el.style.insetInlineStart = "auto";
+    el.style.insetInlineEnd = "0px";
     el.style.maxBlockSize = "100vh";
     el.style.overflow = "auto";
     el.style.zIndex = "2";

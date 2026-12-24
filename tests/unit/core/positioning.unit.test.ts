@@ -157,4 +157,47 @@ describe("placeBadges", () => {
     expect(placed.map((p) => p.id)).toEqual(["t2", "t5"]);
     expect(placed.map((p) => p.n)).toEqual([2, 5]);
   });
+
+  it("moves a badge off an excluded area to a free corner", () => {
+    const host = document.createElement("div");
+    host.style.position = "fixed";
+    host.style.inset = "0";
+    const clip = { top: 100, left: 100, width: 40, height: 40 };
+    // The area covers the control's top edge, so both top corners are out.
+    const exclude = [{ top: 0, left: 0, width: 300, height: 110 }];
+    const placed = placeBadges([visibleTopic("a", clip, 1)], {
+      host,
+      size: 24,
+      exclude,
+    });
+    expect(placed[0]?.corner).toBe("bottom-start");
+  });
+
+  it("drops a badge when every corner is on an excluded area", () => {
+    const host = document.createElement("div");
+    host.style.position = "fixed";
+    host.style.inset = "0";
+    const rows = [
+      visibleTopic("under", { top: 100, left: 100, width: 40, height: 40 }, 1),
+      visibleTopic("clear", { top: 100, left: 400, width: 40, height: 40 }, 2),
+    ];
+    const exclude = [{ top: 50, left: 50, width: 200, height: 200 }];
+    const placed = placeBadges(rows, { host, size: 24, exclude });
+    expect(placed.map((p) => p.id)).toEqual(["clear"]);
+  });
+
+  it("treats occupied boxes as taken but still places when crowded", () => {
+    const host = document.createElement("div");
+    host.style.position = "fixed";
+    host.style.inset = "0";
+    const clip = { top: 100, left: 100, width: 40, height: 40 };
+    const occupied = [{ top: 80, left: 80, width: 30, height: 30 }];
+    const placed = placeBadges([visibleTopic("a", clip, 1)], {
+      host,
+      size: 24,
+      occupied,
+    });
+    expect(placed[0]?.corner).toBe("top-end");
+    expect(placed[0]?.crowded).toBe(false);
+  });
 });

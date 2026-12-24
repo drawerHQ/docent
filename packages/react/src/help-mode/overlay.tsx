@@ -22,7 +22,7 @@ import type {
   HelpView,
 } from "../types.js";
 import { activateBadge, findTopic } from "./actions.js";
-import { placeBadgesClearOf, sameRect } from "./badges.js";
+import { placeBadgesClearOf, sameRect, watchPanels } from "./badges.js";
 import { bindCatalogue } from "./catalogue.js";
 import { handleDocentClick } from "./clicks.js";
 import { Descriptions } from "./describe.js";
@@ -229,6 +229,23 @@ function HostLayer({
   const onBox = useCallback((box: Rect | null) => {
     setObstacle((prev) => (sameRect(prev, box) ? prev : box));
   }, []);
+  // Repaint when docent's panel appears, moves on screen or resizes, so no
+  // badge is left on it.
+  const [, repaint] = useState(0);
+  const panels = useRef<ReturnType<typeof watchPanels> | null>(null);
+  useEffect(() => {
+    panels.current ??= watchPanels(host.element.ownerDocument, () =>
+      repaint((n) => n + 1),
+    );
+    panels.current.sync();
+  });
+  useEffect(
+    () => () => {
+      panels.current?.stop();
+      panels.current = null;
+    },
+    [],
+  );
   const modalHost =
     host.interactive &&
     host.scope.modal &&
@@ -239,6 +256,7 @@ function HostLayer({
         rows,
         { host: host.element, direction, size: badgeSize },
         modalHost ? obstacle : null,
+        host.scope.kind === "page",
       )
     : [];
   const handler = useRef<(event: Event) => void>(() => {});
