@@ -21,6 +21,7 @@
     "stress:tests": "node scripts/stress-tests.mjs",
     "banners": "node scripts/readme-banners.mjs",
     "check:packages": "for dir in packages/*; do (cd \"$dir\" && publint && attw --pack . --profile esm-only) || exit 1; done && size-limit --config .size-limit.mjs && knip",
+    "release:notes": "node scripts/github-release.mjs",
     "release:dry-run": "node scripts/release-dry-run.mjs",
     "e2e:examples:registry": "DOCENT_EXAMPLES_FROM=registry playwright test --config playwright.examples.config.ts"
   },
