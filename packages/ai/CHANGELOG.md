@@ -1,5 +1,12 @@
 # @drawerhq/docent-ai
 
+## 1.0.1
+
+### Patch Changes
+
+- Updated dependencies [00cca7a]
+  - @drawerhq/docent-core@1.0.1
+
 ## 1.0.0
 
 ### Major Changes

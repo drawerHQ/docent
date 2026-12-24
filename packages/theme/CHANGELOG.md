@@ -1,5 +1,11 @@
 # @drawerhq/docent-theme
 
+## 1.0.1
+
+### Patch Changes
+
+- 00cca7a: The Help panel's header and its On this page / Guides tabs stay in place; only the tab's content scrolls. Page badges no longer draw on docent's own panel: a badge that would land on it moves to a free corner of its control, or is left out when the panel covers the control.
+
 ## 1.0.0
 
 ### Major Changes
