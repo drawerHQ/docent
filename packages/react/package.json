@@ -1,6 +1,6 @@
 {
   "name": "@drawerhq/docent-react",
-  "version": "0.0.0",
+  "version": "1.0.0",
   "private": false,
   "description": "React provider, button, panel, and overlay for docent help.",
   "keywords": [

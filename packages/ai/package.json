@@ -1,6 +1,6 @@
 {
   "name": "@drawerhq/docent-ai",
-  "version": "0.0.0",
+  "version": "1.0.0",
   "private": false,
   "description": "Screen summary built only from docent registry text, for a host assistant.",
   "keywords": [
