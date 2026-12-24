@@ -1,6 +1,6 @@
 {
   "name": "@drawerhq/docent-svelte",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": false,
   "description": "Svelte components that show docent help for the current screen.",
   "keywords": [
