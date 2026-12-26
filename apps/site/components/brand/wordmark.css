@@ -16,3 +16,17 @@
   align-self: baseline;
   transform: translateY(calc(1.18em * 1.5 / 24));
 }
+
+/* In the docs sidebar, with Help on, the logo link's badge goes on the top
+   start corner of its box, which was the mark's own "1". There the link's
+   box starts at the name: the link moves in by the mark and its gap, and the
+   lockup moves back out by the same amount. Nothing shifts on screen, and
+   the mark, still inside the link, still follows it. The site header puts
+   that badge under the mark, clear of the "1", so it keeps the whole box. */
+[data-site-sidebar] [data-help]:has(> .lockup) {
+  margin-inline-start: 1.46em;
+}
+
+[data-site-sidebar] [data-help] > .lockup {
+  margin-inline-start: -1.46em;
+}
