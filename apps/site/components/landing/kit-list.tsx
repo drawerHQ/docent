@@ -1,6 +1,6 @@
 "use client";
 
-import { HelpButton } from "@drawerhq/docent-react";
+import { HelpButton, useHelp } from "@drawerhq/docent-react";
 import { type ReactElement, useEffect, useId, useRef, useState } from "react";
 import {
   LuBackpack,
@@ -104,6 +104,8 @@ export function KitList(): ReactElement {
   const [notes, setNotes] = useState("");
   // The Help nudge stops once someone has pressed Help on the card.
   const [tried, setTried] = useState(false);
+  const kit = useRef<HTMLElement>(null);
+  const help = useHelp();
   const dialogRef = useRef<HTMLDialogElement>(null);
   const titleId = useId();
   const drawerTitleId = useId();
@@ -123,13 +125,26 @@ export function KitList(): ReactElement {
     setFilter("");
   }
 
+  // On a phone help opens as a sheet over the lower part of the screen, so
+  // bring the card it numbers above it. 767px is where docent uses a sheet.
+  function pressHelp() {
+    setTried(true);
+    if (help.state.open) return;
+    if (!window.matchMedia("(max-width: 767px)").matches) return;
+    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    kit.current?.scrollIntoView({
+      block: "start",
+      behavior: still ? "auto" : "smooth",
+    });
+  }
+
   const visible = items.filter((item) =>
     item.toLowerCase().includes(filter.trim().toLowerCase()),
   );
 
   return (
     <div className="demo">
-      <section className="kit" aria-labelledby="kit-title">
+      <section ref={kit} className="kit" aria-labelledby="kit-title">
         <div className="kit-cover">
           <h2 id="kit-title">
             <LuBackpack aria-hidden />
@@ -143,7 +158,7 @@ export function KitList(): ReactElement {
           <span
             data-help="demo.help"
             className={tried ? undefined : "nudge"}
-            onClickCapture={() => setTried(true)}
+            onClickCapture={pressHelp}
           >
             <PeekBadge n={1} />
             <HelpButton>

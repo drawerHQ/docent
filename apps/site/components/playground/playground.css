@@ -2,6 +2,7 @@
    controls keep their own rules in brand.css. */
 
 .pg {
+  --pg-gutter: 1.5rem;
   display: flex;
   flex-direction: column;
   gap: 1.75rem;
@@ -61,12 +62,23 @@
   gap: 0.6rem;
 }
 
+/* .site-main narrows its side padding here (brand.css). */
+@container (max-width: 720px) {
+  .pg {
+    --pg-gutter: 1rem;
+  }
+}
+
 @container (max-width: 900px) {
   .pg-tabs {
     display: flex;
     overflow-x: auto;
-    padding-block-end: 0.25rem;
+    /* Run to the screen edge, so a cut-off card reads as more to scroll. */
+    margin-inline: calc(-1 * var(--pg-gutter));
+    padding: 0 var(--pg-gutter) 0.25rem;
+    scroll-padding-inline: var(--pg-gutter);
     scroll-snap-type: x mandatory;
+    scrollbar-width: none;
   }
 
   .pg-tab {

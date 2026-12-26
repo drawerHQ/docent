@@ -621,6 +621,31 @@ html:has([data-docent-part="panel"]) .try-it {
   text-decoration: underline;
 }
 
+/* On phones the icon sits beside the title, so three cards stay short. */
+@container (max-width: 720px) {
+  .feature-highlights li {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    column-gap: 0.7rem;
+    padding: 1.15rem 1.2rem;
+  }
+  .feature-highlights svg {
+    inline-size: 22px;
+    margin: 0;
+  }
+  .feature-highlights h3 {
+    margin: 0;
+    font-size: 1.08rem;
+  }
+  .feature-highlights :is(p, a) {
+    grid-column: 1 / -1;
+  }
+  .feature-highlights p {
+    margin: 0.5rem 0 0.7rem;
+  }
+}
+
 /* Five features: one column, two (the fifth across both), or three. */
 .feature-list {
   display: grid;
@@ -717,26 +742,37 @@ html:has([data-docent-part="panel"]) .try-it {
   margin-block-end: 0.85rem;
 }
 
-/* Comparison: narrow screens */
+/* Comparison: narrow screens. One bordered list; the switch above it adds
+   the other tools to every topic. */
 
 @container (max-width: 720px) {
-  .compare-cards > li {
+  .compare-cards > ul {
+    margin: 0;
+    padding: 0;
+    border: 1px solid var(--docent-color-line);
+    border-radius: 16px;
+    list-style: none;
+  }
+
+  .compare-cards li {
+    position: relative;
     display: grid;
-    gap: 0.75rem;
+    gap: 0.25rem;
+    padding: 0.9rem 1rem;
+  }
+
+  .compare-cards li + li {
+    border-block-start: 1px solid var(--docent-color-line);
   }
 
   .compare-cards h3 {
     margin: 0;
+    font-size: 1rem;
   }
 
   .compare-card-docent {
-    display: grid;
-    gap: 0.15rem;
     margin: 0;
-    padding: 0.6rem 0.75rem;
-    border-radius: 10px;
-    background: var(--docent-color-accent-soft);
-    font-size: 0.92rem;
+    font-size: 0.94rem;
   }
 
   .compare-card-docent a {
@@ -746,7 +782,36 @@ html:has([data-docent-part="panel"]) .try-it {
     text-underline-offset: 4px;
   }
 
+  .compare-switch {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    min-block-size: 44px;
+    margin-block-end: 0.5rem;
+    font-size: 0.94rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .compare-switch input {
+    flex: none;
+    inline-size: 18px;
+    block-size: 18px;
+    accent-color: var(--docent-color-accent);
+  }
+
+  .compare-cards dl {
+    display: none;
+    gap: 0.65rem;
+    margin: 0.5rem 0 0;
+    padding-block-start: 0.7rem;
+    border-block-start: 1px dashed var(--docent-color-line);
+  }
+
+  /* docent's answer stands alone until the others join it, then it needs its
+     name on screen too. */
   .compare-card-tool {
+    display: block;
     color: var(--docent-color-accent);
     font-size: 0.75rem;
     font-weight: 650;
@@ -754,28 +819,16 @@ html:has([data-docent-part="panel"]) .try-it {
     text-transform: uppercase;
   }
 
-  .compare-cards summary {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.5rem;
-    color: var(--docent-color-muted);
-    font-size: 0.88rem;
-    font-weight: 600;
-    list-style: none;
-    cursor: pointer;
+  .compare-cards:not(:has(.compare-switch input:checked)) .compare-card-tool {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
   }
 
-  .compare-cards summary::-webkit-details-marker {
-    display: none;
-  }
-
-  .compare-cards details[open] summary {
-    margin-block-end: 0.75rem;
-  }
-
-  .compare-cards details[open] summary svg {
-    transform: rotate(180deg);
+  .compare-cards:has(.compare-switch input:checked) dl {
+    display: grid;
   }
 }
 
@@ -1081,6 +1134,11 @@ html:has([data-docent-part="panel"]) .try-it {
   max-inline-size: 44rem;
   margin: 0 0 1.5rem;
   padding-inline-start: 1.2rem;
+  list-style: disc;
+}
+
+.why-notfor li::marker {
+  color: var(--docent-color-muted);
 }
 
 .why-together {
@@ -1100,11 +1158,18 @@ html:has([data-docent-part="panel"]) .try-it {
 }
 
 .contrast-more a {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
   font-weight: 650;
   text-decoration: none;
+}
+
+/* The arrow stays with the last word when the link wraps. */
+.contrast-more .nowrap {
+  white-space: nowrap;
+}
+
+.contrast-more svg {
+  display: inline;
+  vertical-align: -0.15em;
 }
 
 .contrast-more a:hover {

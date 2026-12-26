@@ -5,9 +5,11 @@ import { useTheme } from "fumadocs-ui/provider/base";
 import {
   type ReactElement,
   type ReactNode,
+  type Ref,
   useCallback,
   useEffect,
   useId,
+  useImperativeHandle,
   useRef,
   useState,
 } from "react";
@@ -141,18 +143,28 @@ function shuffled(): Choices {
   };
 }
 
+/** Opens the drawer from elsewhere; closing focuses `returnTo`. */
+export type CustomizeHandle = {
+  open: (returnTo: HTMLElement | null) => void;
+};
+
 /**
  * The navbar button and the drawer it opens. The drawer restyles the live
  * help panel through a constructed stylesheet, which the strict style policy
  * allows, and Copy CSS gives the same choices as plain theme variables.
  */
-export function Customize(): ReactElement {
+export function Customize({
+  ref,
+}: {
+  ref?: Ref<CustomizeHandle>;
+}): ReactElement {
   const [open, setOpen] = useState(false);
   const [mounted, setMounted] = useState(false);
   const [choices, setChoices] = useState<Choices>(defaults);
   const [copied, setCopied] = useState(false);
   const sheet = useRef<CSSStyleSheet | null>(null);
   const trigger = useRef<HTMLButtonElement>(null);
+  const opener = useRef<HTMLElement | null>(null);
   const drawer = useRef<HTMLDivElement>(null);
   const titleId = useId();
   const help = useHelp();
@@ -211,8 +223,20 @@ export function Customize(): ReactElement {
 
   const close = useCallback(() => {
     setOpen(false);
-    trigger.current?.focus();
+    (opener.current ?? trigger.current)?.focus();
+    opener.current = null;
   }, []);
+
+  useImperativeHandle(
+    ref,
+    () => ({
+      open: (returnTo) => {
+        opener.current = returnTo;
+        setOpen(true);
+      },
+    }),
+    [],
+  );
 
   useEffect(() => {
     if (!open) return;

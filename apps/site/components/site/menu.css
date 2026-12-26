@@ -1,0 +1,108 @@
+/* The header menu on phones and tablets (components/site/menu.tsx). */
+
+.site-tools > button.site-menu-trigger:not([data-docent-part]) {
+  display: none;
+}
+
+/* The width where the full header stops fitting on one row. */
+@container (max-width: 819px) {
+  .site-tools > button.site-menu-trigger:not([data-docent-part]) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    inline-size: 40px;
+    block-size: 40px;
+    padding: 0;
+    margin-inline-end: -8px;
+    color: var(--docent-color-text);
+  }
+}
+
+.site-menu {
+  position: fixed;
+  inset: 0.5rem 0.5rem auto auto;
+  box-sizing: border-box;
+  inline-size: min(22rem, calc(100vw - 1rem));
+  max-inline-size: none;
+  max-block-size: calc(100dvh - 1rem);
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  border-radius: 16px;
+}
+
+.site-menu-body {
+  padding: 0.5rem;
+  outline: none;
+}
+
+.site-menu-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-inline-start: 0.75rem;
+}
+
+.site-menu .site-menu-head h2 {
+  margin: 0;
+  color: var(--docent-color-muted);
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+.site-menu .site-menu-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 40px;
+  block-size: 40px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+.site-menu nav,
+.site-menu-tools {
+  display: grid;
+}
+
+.site-menu-tools {
+  margin-block-start: 0.5rem;
+  padding-block-start: 0.5rem;
+  border-block-start: 1px solid var(--docent-color-line);
+}
+
+.site-menu nav a,
+.site-menu-tools > * {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  box-sizing: border-box;
+  min-block-size: 48px;
+  padding: 0 0.75rem;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--docent-color-text);
+  font-size: 1rem;
+  font-weight: 500;
+  text-align: start;
+  text-decoration: none;
+}
+
+.site-menu nav svg,
+.site-menu-tools > * > svg {
+  flex: none;
+  color: var(--docent-color-muted);
+}
+
+.site-menu nav a:hover,
+.site-menu nav a[aria-current="page"],
+.site-menu-tools > :is(a, button):hover {
+  background: var(--docent-color-hover);
+}
+
+.site-menu-theme > span {
+  margin-inline-start: auto;
+}

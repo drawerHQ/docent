@@ -87,6 +87,10 @@ const record = {
     "Site navigation",
     "Why docent, the UI/UX audit, docs, and the playground.",
   ),
+  "site.header.menu": chrome(
+    "Menu",
+    "Open the site's pages, GitHub, Customize, and the theme switch.",
+  ),
   "site.header.search": chrome("Search", "Find a page on this site."),
   "site.header.theme": chrome("Theme", "Switch between light and dark."),
   "site.header.customize": chrome(
@@ -459,6 +463,7 @@ const icons: Partial<Record<keyof typeof record, string>> = {
   "site.header.skip": "skip",
   "site.header.home": "home",
   "site.header.nav": "compass",
+  "site.header.menu": "menu",
   "site.header.search": "search",
   "site.header.theme": "theme",
   "site.header.customize": "sliders",

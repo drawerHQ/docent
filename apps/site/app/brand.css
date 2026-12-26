@@ -95,6 +95,12 @@ html {
   );
 }
 
+/* Picking a row folds the phone sheet to a bar at the foot of the screen, and
+   the control then scrolls just into view. Keep it clear of that bar. */
+html:has([data-docent-part="panel"][data-docent-mode="sheet"]) {
+  scroll-padding-block-end: 88px;
+}
+
 body {
   margin: 0;
   background: var(--site-bg);
@@ -396,42 +402,44 @@ body {
     display: none;
   }
 }
-@media (max-width: 640px) {
-  :root {
-    --site-header-height: 96px;
-  }
-}
-@container (max-width: 640px) {
+
+/* Where one row cannot hold the full header, it keeps the brand, search and
+   Help. The pages, GitHub, Customize and the theme are in the menu
+   (components/site/menu.css), so the bar is as tall as the docs' one. */
+@container (max-width: 819px) {
   .site-header {
-    gap: 0;
-    padding: 0.55rem 0.8rem 0.25rem;
+    flex-wrap: nowrap;
+    padding-block: 0;
   }
-  .site-nav {
-    order: 3;
-    width: 100%;
-    margin-inline-start: -0.65rem;
+  .site-nav,
+  .site-tools > button.cz-trigger:not([data-docent-part]),
+  .site-tools > a[data-help="site.header.github"],
+  .site-tools > [data-help="site.header.theme"] {
+    display: none;
   }
   .site-tools {
-    gap: 0;
+    flex-wrap: nowrap;
+    gap: 0.5rem;
   }
-  .site-tools > a,
-  .site-tools > button[data-theme] {
-    width: 32px;
+  .site-tools > button.site-search {
+    justify-content: center;
+    inline-size: 40px;
+    block-size: 40px;
+    padding: 0;
+    color: var(--docent-color-text);
   }
   .wordmark {
     font-size: 1.15rem;
   }
-  [data-help="site.header.help"] button {
-    padding: 0.4rem 0.6rem;
+  .site-tools [data-help="site.header.help"] button {
+    min-block-size: 38px;
+    padding: 0.4rem 0.8rem;
     margin: 0;
   }
 }
-
-/* On the narrowest phones the brand and the tools share one row; GitHub is
-   also in the footer, so it gives way. */
-@container (max-width: 480px) {
-  .site-tools > a[data-help="site.header.github"] {
-    display: none;
+@container (max-width: 720px) {
+  .site-header {
+    padding-inline: 1rem;
   }
 }
 
@@ -1062,6 +1070,34 @@ body:has([data-docent-sheet="bar"]) [data-docent-host="page"] {
   box-shadow: none;
 }
 
+/* Fumadocs insets each line, but the <pre> has padding already, and the
+   inset only reaches the first row of a wrapped line. */
+.site-code pre.shiki {
+  --padding-left: 0px;
+  --padding-right: 0px;
+}
+
+/* On phones wrapped code loses its shape, so long lines scroll in the block. */
+@container (max-width: 720px) {
+  .site-code pre,
+  .prose .site-code pre {
+    white-space: pre;
+    overflow-wrap: normal;
+  }
+  .site-code pre code {
+    display: block;
+    inline-size: max-content;
+    min-inline-size: 100%;
+  }
+  /* Move a short name to the next row whole, and still wrap a long one. */
+  .prose :not(pre) > code {
+    display: inline-block;
+    max-inline-size: 100%;
+    overflow-wrap: anywhere;
+    line-height: 1.5;
+  }
+}
+
 /* Shiki colours arrive as classes, because the strict style policy drops
    inline style attributes. app/shiki.css maps each class to a colour. */
 .site-code pre.shiki code span {
@@ -1427,6 +1463,8 @@ html.dark .site-code pre.shiki code span {
 }
 
 :where(dialog:not(.site-search-dialog)) {
+  /* The reset drops the margin that centres a modal dialog. */
+  margin: auto;
   padding: 1.5rem;
   max-width: min(26rem, calc(100vw - 2rem));
 }
@@ -1439,6 +1477,11 @@ html.dark .site-code pre.shiki code span {
 .drawer h3 {
   margin: 0 0 1rem;
   font-size: 1.15rem;
+}
+
+:where(dialog:not(.site-search-dialog)) p,
+.dialog-content > p {
+  margin: 0 0 1rem;
 }
 
 :where(dialog:not(.site-search-dialog)) label,
@@ -1489,6 +1532,16 @@ html.dark .site-code pre.shiki code span {
   min-block-size: 8rem;
 }
 
+/* An open drawer or dialog overlay covers the sticky header. The header steps down, not the
+   drawer up, so help badges and the panel still sit over the drawer. The
+   hero's own stacking context would hold its Notes drawer under the header. */
+:root:has(.drawer, .dialog-overlay) .site-header {
+  z-index: auto;
+}
+.hero-grid:has(.drawer) {
+  isolation: auto;
+}
+
 .issue-list {
   margin: 0;
   padding: 0.75rem 0.75rem 0.75rem 2rem;
@@ -1508,6 +1561,61 @@ html.dark .site-code pre.shiki code span {
   .stack {
     gap: 4rem;
   }
+
+  .hero,
+  .why-hero {
+    padding-block-start: 0;
+  }
+
+  .hero .cta-row > .btn,
+  .not-found .cta-row > .btn {
+    flex: 1 1 auto;
+  }
+
+  .site-footer-inner {
+    padding-inline: 1rem;
+  }
+}
+
+/* The Radix dialogs render at the end of <body>, outside the container. */
+@media (max-width: 640px) {
+  .dialog-content {
+    box-sizing: border-box;
+    inline-size: min(26rem, calc(100vw - 2rem));
+  }
+
+  .dialog-content > button {
+    display: block;
+    inline-size: 100%;
+  }
+
+  .dialog-content > button + button {
+    margin-block-start: 0.6rem;
+  }
+}
+
+/* iOS zooms the page into a focused field set in anything under 16px. */
+@media (pointer: coarse) {
+  .site-content :is(input:not([type="checkbox"]), textarea),
+  .kit .kit-filter input,
+  .dialog-content input,
+  .registry-editor textarea,
+  [data-docent-part="panel"] input {
+    font-size: 16px;
+  }
+}
+
+/* The 404 page */
+
+.not-found {
+  padding-block-start: clamp(3rem, 10cqi, 7rem);
+}
+
+.not-found h1 {
+  margin: 0 0 1rem;
+  font-size: clamp(2.2rem, 6cqi, 3.4rem);
+  font-weight: 720;
+  letter-spacing: -0.045em;
 }
 
 @container (max-width: 720px) {
@@ -1516,28 +1624,7 @@ html.dark .site-code pre.shiki code span {
   }
 
   .compare-cards {
-    display: grid;
-    gap: 0.75rem;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  .compare-cards > li {
-    padding: 1rem;
-    border: 1px solid var(--docent-color-line);
-    border-radius: 14px;
-  }
-
-  .compare-cards h3 {
-    margin: 0 0 0.75rem;
-    font-size: 1.05rem;
-  }
-
-  .compare-cards dl {
-    display: grid;
-    gap: 0.65rem;
-    margin: 0;
+    display: block;
   }
 
   .compare-cards dl > div {

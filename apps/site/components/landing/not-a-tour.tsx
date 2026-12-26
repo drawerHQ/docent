@@ -49,8 +49,10 @@ export function NotATour(): ReactElement {
       </div>
       <p className="contrast-more">
         <a href="/why">
-          Why docent, and how it compares with tours and product guides{" "}
-          <LuArrowRight aria-hidden />
+          Why docent, and how it compares with tours and product{" "}
+          <span className="nowrap">
+            guides <LuArrowRight aria-hidden />
+          </span>
         </a>
       </p>
     </section>
