@@ -685,6 +685,11 @@
   display: none;
 }
 
+/* Room at the end of the page, so its last control can scroll above the bar. */
+[data-docent-part="presentation"]:has(> [data-docent-sheet="bar"]) {
+  block-size: 96px;
+}
+
 [data-docent-part="scope-index"] {
   display: flex;
   flex-direction: column;

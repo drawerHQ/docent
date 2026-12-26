@@ -19,7 +19,7 @@ function emit(state: HoverState): void {
   for (const listener of state.listeners) listener();
 }
 
-export function setHover(session: SessionHandle, id: string | null): void {
+function setHover(session: SessionHandle, id: string | null): void {
   const state = stateFor(session);
   if (state.id === id) return;
   state.id = id;
@@ -42,5 +42,29 @@ export function subscribeHover(
   state.listeners.add(listener);
   return () => {
     state.listeners.delete(listener);
+  };
+}
+
+/** Hover and focus on a topic row both point at its control. */
+export function rowHoverHandlers(session: SessionHandle): {
+  enter: EventListener;
+  leave: EventListener;
+} {
+  const rowOf = (target: EventTarget | null) =>
+    target instanceof Element
+      ? target.closest("[data-docent-part='row']")
+      : null;
+  return {
+    enter(event) {
+      const row = rowOf(event.target);
+      if (row) setHover(session, row.getAttribute("data-docent-id"));
+    },
+    leave(event) {
+      const row = rowOf(event.target);
+      if (!row) return;
+      const related = (event as PointerEvent | FocusEvent).relatedTarget;
+      if (related instanceof Node && row.contains(related)) return;
+      setHover(session, null);
+    },
   };
 }

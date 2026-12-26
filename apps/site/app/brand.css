@@ -95,12 +95,6 @@ html {
   );
 }
 
-/* Picking a row folds the phone sheet to a bar at the foot of the screen, and
-   the control then scrolls just into view. Keep it clear of that bar. */
-html:has([data-docent-part="panel"][data-docent-mode="sheet"]) {
-  scroll-padding-block-end: 88px;
-}
-
 body {
   margin: 0;
   background: var(--site-bg);

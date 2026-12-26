@@ -93,7 +93,7 @@ const DOC_EL = (): Element | null => {
   return document.documentElement;
 };
 
-function composedParent(el: Element): Element | null {
+export function composedParent(el: Element): Element | null {
   const slot = el.assignedSlot;
   if (slot) {
     return slot;
@@ -960,6 +960,19 @@ function isVisibilityShown(el: Element): boolean {
   return tagged.checkVisibility({ visibilityProperty: true });
 }
 
+/** A `display: contents` element has no box, so its children decide. */
+function isShown(element: Element, display: string): boolean {
+  if (display !== "contents") {
+    return isVisibilityShown(element);
+  }
+  for (const child of element.children) {
+    if (isVisibilityShown(child)) {
+      return true;
+    }
+  }
+  return false;
+}
+
 function classifyElement(
   element: Element,
   rectOverride: Rect | null | undefined,
@@ -967,22 +980,7 @@ function classifyElement(
   stored: StoredClipper[],
   boxes: BoxCache,
 ): { state: InstanceState; clip: Rect | null; rect: Rect } {
-  if (display === "contents") {
-    let visibleChild = false;
-    for (const child of element.children) {
-      if (child instanceof Element && isVisibilityShown(child)) {
-        visibleChild = true;
-        break;
-      }
-    }
-    if (!visibleChild) {
-      return {
-        state: "hidden",
-        clip: null,
-        rect: { top: 0, left: 0, width: 0, height: 0 },
-      };
-    }
-  } else if (!isVisibilityShown(element)) {
+  if (!isShown(element, display)) {
     return {
       state: "hidden",
       clip: null,
@@ -1064,7 +1062,11 @@ function classifyRectStored(
   return { state: "visible", clip: inView };
 }
 
-/** Re-reads geometry for a prior scan without style reads (uses stored clip metadata). */
+/**
+ * Re-reads geometry and visibility for a prior scan, with its stored clip
+ * metadata. A `visibility: hidden` element keeps its box, so geometry alone
+ * would list it again.
+ */
 export function repositionScan(scan: ScanResult): ScanResult {
   const instances: ControlInstance[] = [];
   const boxes: BoxCache = new Map();
@@ -1077,7 +1079,9 @@ export function repositionScan(scan: ScanResult): ScanResult {
       continue;
     }
     const rectOverride = meta.getRect ? meta.getRect() : undefined;
-    const rect = measureRectForReposition(inst.element, meta, rectOverride);
+    const rect = isShown(inst.element, meta.display)
+      ? measureRectForReposition(inst.element, meta, rectOverride)
+      : null;
     if (!rect || rect.width === 0 || rect.height === 0) {
       instances.push({
         ...inst,

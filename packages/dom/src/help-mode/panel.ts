@@ -16,8 +16,8 @@ import {
   guidesSignature,
   guidesSpec,
 } from "./guides.js";
-import { setHover } from "./hover.js";
-import { node, patchChildren, text } from "./patch.js";
+import { rowHoverHandlers } from "./hover.js";
+import { node, patchChildren, setAttr, text } from "./patch.js";
 import { emptyCopy, moveListCursor, topicListSpec } from "./rows.js";
 
 function listEntries(runtime: HelpRuntime): readonly HelpEntry[] {
@@ -45,14 +45,6 @@ function tabDelta(key: string, direction: "ltr" | "rtl"): number {
   if (key === "ArrowRight") return direction === "rtl" ? -1 : 1;
   if (key === "ArrowLeft") return direction === "rtl" ? 1 : -1;
   return 0;
-}
-
-function setAttr(el: Element, name: string, value: string | null): void {
-  if (value === null) {
-    el.removeAttribute(name);
-    return;
-  }
-  if (el.getAttribute(name) !== value) el.setAttribute(name, value);
 }
 
 export function mountPanel(
@@ -247,30 +239,7 @@ export function mountPanel(
       },
     );
   };
-  const onTopicsOver: EventListener = (event) => {
-    const row = rowOf(event.target);
-    if (!row) return;
-    setHover(runtime.session, row.getAttribute("data-docent-id"));
-  };
-  const onTopicsOut: EventListener = (event) => {
-    const row = rowOf(event.target);
-    if (!row) return;
-    const related = event instanceof PointerEvent ? event.relatedTarget : null;
-    if (related instanceof Node && row.contains(related)) return;
-    setHover(runtime.session, null);
-  };
-  const onTopicsFocus: EventListener = (event) => {
-    const row = rowOf(event.target);
-    if (!row) return;
-    setHover(runtime.session, row.getAttribute("data-docent-id"));
-  };
-  const onTopicsBlur: EventListener = (event) => {
-    const row = rowOf(event.target);
-    if (!row) return;
-    const related = event instanceof FocusEvent ? event.relatedTarget : null;
-    if (related instanceof Node && row.contains(related)) return;
-    setHover(runtime.session, null);
-  };
+  const rowHover = rowHoverHandlers(runtime.session);
   const onTabKey: EventListener = (event) => {
     if (!(event instanceof KeyboardEvent)) return;
     const delta = tabDelta(event.key, runtime.direction);
@@ -418,10 +387,10 @@ export function mountPanel(
                 handlers: {
                   onClick: onTopicsClick,
                   onKeyDown: onTopicsKey,
-                  onPointerOver: onTopicsOver,
-                  onPointerOut: onTopicsOut,
-                  onFocusIn: onTopicsFocus,
-                  onFocusOut: onTopicsBlur,
+                  onPointerOver: rowHover.enter,
+                  onPointerOut: rowHover.leave,
+                  onFocusIn: rowHover.enter,
+                  onFocusOut: rowHover.leave,
                 },
               })
             : null,
@@ -607,10 +576,4 @@ function tabButton(
     [text("t", label)],
     { props: { tabIndex: selected ? 0 : -1 } },
   );
-}
-
-function rowOf(target: EventTarget | null): HTMLElement | null {
-  if (!(target instanceof Element)) return null;
-  const row = target.closest("[data-docent-part='row']");
-  return row instanceof HTMLElement ? row : null;
 }
