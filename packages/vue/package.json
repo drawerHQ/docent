@@ -1,6 +1,6 @@
 {
   "name": "@drawerhq/docent-vue",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "private": false,
   "description": "Vue plugin and components that show docent help for the current screen.",
   "keywords": [

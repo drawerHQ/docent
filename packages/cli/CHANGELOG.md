@@ -1,5 +1,12 @@
 # @drawerhq/docent-cli
 
+## 1.0.2
+
+### Patch Changes
+
+- Updated dependencies [8197ee6]
+  - @drawerhq/docent-core@1.0.2
+
 ## 1.0.1
 
 ### Patch Changes

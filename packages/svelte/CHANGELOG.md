@@ -1,5 +1,12 @@
 # @drawerhq/docent-svelte
 
+## 1.0.2
+
+### Patch Changes
+
+- Updated dependencies [8197ee6]
+  - @drawerhq/docent-dom@1.0.2
+
 ## 1.0.1
 
 ### Patch Changes
