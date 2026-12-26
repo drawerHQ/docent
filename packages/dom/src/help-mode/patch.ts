@@ -51,7 +51,7 @@ function sameKind(node: ChildNode, child: PatchChild): boolean {
   return node instanceof Element && node.tagName === child.tag.toUpperCase();
 }
 
-function setAttr(el: Element, name: string, value: string | null): void {
+export function setAttr(el: Element, name: string, value: string | null): void {
   if (value === null) {
     el.removeAttribute(name);
     return;

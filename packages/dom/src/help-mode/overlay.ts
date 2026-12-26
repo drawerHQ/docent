@@ -10,8 +10,8 @@ import { placeBadgesClearOf, sameRect, watchPanels } from "./badges.js";
 import { bindCatalogue } from "./catalogue.js";
 import { handleDocentClick } from "./clicks.js";
 import { mountDescriptions } from "./describe.js";
-import { currentHover, setHover, subscribeHover } from "./hover.js";
-import { node, patchChildren, text } from "./patch.js";
+import { currentHover, rowHoverHandlers, subscribeHover } from "./hover.js";
+import { node, patchChildren, setAttr, text } from "./patch.js";
 import { moveListCursor, topicListSpec } from "./rows.js";
 import { ensureScopeIndex, type ScopeIndexSlot } from "./scope-index.js";
 
@@ -30,14 +30,6 @@ function highlightedClip(
     ? (row.instances[highlightIndex] ?? row.primary)
     : row.primary;
   return inst.clip;
-}
-
-function setAttr(el: Element, name: string, value: string | null): void {
-  if (value === null) {
-    el.removeAttribute(name);
-    return;
-  }
-  if (el.getAttribute(name) !== value) el.setAttribute(name, value);
 }
 
 /** One read per session. The stylesheet default is 24px. */
@@ -173,28 +165,7 @@ export function mountOverlay(
       render();
     });
   };
-  const onOver: EventListener = (event) => {
-    const row = rowOf(event.target);
-    if (row) setHover(runtime.session, row.getAttribute("data-docent-id"));
-  };
-  const onOut: EventListener = (event) => {
-    const row = rowOf(event.target);
-    if (!row) return;
-    const related = event instanceof PointerEvent ? event.relatedTarget : null;
-    if (related instanceof Node && row.contains(related)) return;
-    setHover(runtime.session, null);
-  };
-  const onFocus: EventListener = (event) => {
-    const row = rowOf(event.target);
-    if (row) setHover(runtime.session, row.getAttribute("data-docent-id"));
-  };
-  const onBlur: EventListener = (event) => {
-    const row = rowOf(event.target);
-    if (!row) return;
-    const related = event instanceof FocusEvent ? event.relatedTarget : null;
-    if (related instanceof Node && row.contains(related)) return;
-    setHover(runtime.session, null);
-  };
+  const rowHover = rowHoverHandlers(runtime.session);
 
   function paint() {
     const view = runtime.getView();
@@ -351,10 +322,10 @@ export function mountOverlay(
                 handlers: {
                   onClick: onScopeTopicsClick,
                   onKeyDown: onScopeKey,
-                  onPointerOver: onOver,
-                  onPointerOut: onOut,
-                  onFocusIn: onFocus,
-                  onFocusOut: onBlur,
+                  onPointerOver: rowHover.enter,
+                  onPointerOut: rowHover.leave,
+                  onFocusIn: rowHover.enter,
+                  onFocusOut: rowHover.leave,
                 },
               })
             : null,
@@ -426,10 +397,4 @@ function outlineSpec(clip: Rect, host: Host) {
       },
     },
   );
-}
-
-function rowOf(target: EventTarget | null): HTMLElement | null {
-  if (!(target instanceof Element)) return null;
-  const row = target.closest("[data-docent-part='row']");
-  return row instanceof HTMLElement ? row : null;
 }

@@ -1,4 +1,9 @@
-import type { ControlTopic, HelpState, IndexRow } from "@drawerhq/docent-core";
+import {
+  type ControlTopic,
+  type HelpState,
+  type IndexRow,
+  scrollClearOf,
+} from "@drawerhq/docent-core";
 
 export function findTopic(
   rows: readonly IndexRow[],
@@ -17,11 +22,14 @@ function scrollBehavior(): ScrollBehavior {
     : "smooth";
 }
 
-function scrollTarget(element: Element): void {
-  element.scrollIntoView({
-    block: "nearest",
-    inline: "nearest",
-    behavior: scrollBehavior(),
+/** A pick folds the phone sheet to a bar. Wait for that, then scroll clear of it. */
+function scrollToControl(element: Element): void {
+  requestAnimationFrame(() => {
+    scrollClearOf(
+      element,
+      document.querySelector("[data-docent-sheet]"),
+      scrollBehavior(),
+    );
   });
 }
 
@@ -32,14 +40,14 @@ export function activateRow(
 ): void {
   selectTopic(row);
   const inst = row.instances[getState().highlightIndex] ?? row.primary;
-  scrollTarget(inst.element);
+  scrollToControl(inst.element);
 }
 
 export function scrollPanelRow(id: string): void {
   const rowEl = document.querySelector(
     `[data-docent-part="panel"] [data-docent-part="row"][data-docent-id="${CSS.escape(id)}"]`,
   );
-  if (rowEl) scrollTarget(rowEl);
+  if (rowEl) scrollClearOf(rowEl, null, scrollBehavior());
 }
 
 /** Move focus into the app. Only the explicit go-to action calls this. */
@@ -47,6 +55,7 @@ export function focusControl(row: ControlTopic, index: number): void {
   const inst = row.instances[index] ?? row.primary;
   const el = inst.element;
   if (el instanceof HTMLElement) el.focus();
+  scrollToControl(el);
 }
 
 export function activateBadge(

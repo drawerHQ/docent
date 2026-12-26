@@ -71,6 +71,7 @@ export {
   parseHelpJSON,
   validateHelp,
 } from "./registry.js";
+export { scrollClearOf } from "./reveal.js";
 export { createScopeTracker, type ScopeTracker } from "./scope.js";
 export { placeScopeIndex } from "./scope-index-place.js";
 export { createHelpStore, type HelpState, type HelpStore } from "./store.js";

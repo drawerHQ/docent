@@ -282,13 +282,8 @@ function topicRow(
       ? readGuide(article, options.articles, options.t)
       : null,
   ];
-  return node("topic", "div", { "data-docent-part": "topic" }, children, {
-    // The wrapper key is the topic id so the row button inside is reused.
-  });
-}
-
-function keyedRow(row: IndexRow, spec: PatchEl): PatchEl {
-  return { ...spec, key: rowKey(row) };
+  // The wrapper key is the topic id so the row button inside is reused.
+  return node(rowKey(row), "div", { "data-docent-part": "topic" }, children);
 }
 
 export function topicListSpec(options: TopicListOptions): PatchEl {
@@ -297,11 +292,9 @@ export function topicListSpec(options: TopicListOptions): PatchEl {
   const activeId = ordered.includes(options.cursor ?? "")
     ? options.cursor
     : (ordered[0] ?? null);
-  const pageRows = page.map((row) =>
-    keyedRow(row, topicRow(row, options, activeId)),
-  );
+  const pageRows = page.map((row) => topicRow(row, options, activeId));
   const globalRows = options.globalExpanded
-    ? global.map((row) => keyedRow(row, topicRow(row, options, activeId)))
+    ? global.map((row) => topicRow(row, options, activeId))
     : [];
   return node(
     "topics",

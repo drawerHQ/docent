@@ -1,7 +1,6 @@
 "use client";
 
 import { HelpButton } from "@drawerhq/docent-react";
-import { useSidebar } from "fumadocs-ui/components/sidebar/base";
 import { buttonVariants } from "fumadocs-ui/components/ui/button";
 import { Header } from "fumadocs-ui/layouts/docs/slots/header";
 import {
@@ -69,7 +68,6 @@ const sidebarLink =
    links inside it the badge had no free corner. Fumadocs renders the scroll
    area itself, so the tag is set after render. */
 export function SiteSidebar(props: SidebarProps): ReactElement {
-  const { open } = useSidebar();
   useEffect(() => {
     // The scroll area's content box, inset like the rest of the sidebar, so
     // its badge has room on the start side.
@@ -78,11 +76,6 @@ export function SiteSidebar(props: SidebarProps): ReactElement {
         "[data-site-sidebar] [data-radix-scroll-area-viewport] > div",
       )
       ?.setAttribute("data-help", "site.docs.sidebar");
-    // The phone drawer stays mounted while closed, only made invisible, and
-    // docent 1.0 still lists what is in it. Keep it out of the index.
-    document
-      .getElementById("nd-sidebar-mobile")
-      ?.toggleAttribute("data-help-ignore", !open);
   });
   return (
     <Sidebar

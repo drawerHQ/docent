@@ -813,3 +813,71 @@ test("nothing runs after stop", async () => {
     tracker.dispose();
   }
 }, 15_000);
+
+test("a control hidden by visibility stays out of the rows after the settle frames", async () => {
+  installStyle(".closed-menu { visibility: hidden; }");
+  const root = mount(`
+    <button type="button" data-help="shown" style="display:block;width:80px;height:24px">Shown</button>
+    <div class="closed-menu">
+      <button type="button" data-help="menu.item" style="display:block;width:80px;height:24px">Item</button>
+    </div>
+  `);
+  const menu = root.querySelector("div") as HTMLElement;
+  const seen: string[][] = [];
+  const watcher = createWatcher({
+    tracker: createScopeTracker(),
+    onChange: (snapshot) => {
+      seen.push(snapshot.rows.map((row) => row.id));
+    },
+  });
+  watcher.start();
+  try {
+    // Every scan is followed by a few position-only frames.
+    await wait(200);
+    expect(seen).toEqual([["shown"]]);
+
+    window.dispatchEvent(new Event("resize"));
+    await wait(100);
+    expect(seen).toEqual([["shown"]]);
+
+    menu.classList.remove("closed-menu");
+    await expect.poll(() => seen.at(-1)).toEqual(["shown", "menu.item"]);
+    menu.classList.add("closed-menu");
+    await expect.poll(() => seen.at(-1)).toEqual(["shown"]);
+    await wait(200);
+    expect(seen.at(-1)).toEqual(["shown"]);
+  } finally {
+    watcher.stop();
+  }
+});
+
+test("a control follows its visibility through a transition", async () => {
+  installStyle(`
+    .drawer { visibility: hidden; transition: visibility 400ms linear; }
+    .drawer[data-state="open"] { visibility: visible; }
+  `);
+  const root = mount(`
+    <button type="button" data-help="shown" style="display:block;width:80px;height:24px">Shown</button>
+    <div class="drawer" data-state="open">
+      <button type="button" data-help="drawer.item" style="display:block;width:80px;height:24px">Item</button>
+    </div>
+  `);
+  const drawer = root.querySelector(".drawer") as HTMLElement;
+  const watcher = createWatcher({
+    tracker: createScopeTracker(),
+    onChange: () => {},
+  });
+  const ids = () => watcher.current()?.rows.map((row) => row.id);
+  watcher.start();
+  try {
+    await expect.poll(ids).toEqual(["shown", "drawer.item"]);
+    // Still visible when the attribute changes, hidden when the transition ends.
+    drawer.dataset.state = "closed";
+    await wait(600);
+    await expect.poll(ids).toEqual(["shown"]);
+    drawer.dataset.state = "open";
+    await expect.poll(ids).toEqual(["shown", "drawer.item"]);
+  } finally {
+    watcher.stop();
+  }
+});
